@@ -4,20 +4,67 @@ project:
 website:
   title: "kyh991222"
   site-url: https://kyh991222.github.io
-
+  search:
+    location: navbar
+    type: textbox
+  page-navigation: true
+  bread-crumbs: true
+  reader-mode: true
+  google-analytics: "G-6QP3JYMKLH"
+  # Social Metadata
+  open-graph: true
+  twitter-card: true
+  # Navigation bar
   navbar:
     left:
       - href: index.qmd
         text: Home
       - about.qmd
+  sidebar:
+    - title: test
+      contents:
+      - about.qmd
+      - index.qmd
+
+bibliography: references.bib
+crossref:
+  fig-title: "Fig."
+  tbl-title: "Table"
+  eq-prefix: "Eq."
+  fig-prefix: "Fig."
+  tbl-prefix: "Table"
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      # 1. yeti
+      # 2. flatly, journal, lumen, lux, materia, minty, zephyr
+      light: yeti
+      # darkly, vapor
+      dark: darkly
+    respect-user-color-scheme: true
     css: styles.css
+    # toc options
     toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    # code block
+    code-copy: true
+    code-overflow: wrap
+    # latex math
+    html-math-method: katex
+    # anchors
+    anchor-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    # etc.
+    link-external-icon: true
+    link-external-newwindow: true
+    smooth-scroll: true
 
-
-
+execute:
+  echo: true
+  warning: false
+  message: false
+  # freeze: auto
