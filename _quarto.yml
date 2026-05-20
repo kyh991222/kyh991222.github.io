@@ -17,9 +17,14 @@ website:
   # Navigation bar
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+      - text: Home
+        href: index.qmd
+      - text: Basics
+      - text: Advanced
+      - text: Research
+      - text: Concept
+      - text: Sources
+      - text: Blog
   sidebar:
     - title: test
       contents:
