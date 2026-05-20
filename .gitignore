@@ -1,0 +1,5 @@
+# Ignore Quarto output and generated files
+/.quarto/
+**/*.quarto_ipynb
+/_site/
+/_freeze/
