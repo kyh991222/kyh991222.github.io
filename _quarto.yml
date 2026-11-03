@@ -38,11 +38,11 @@ website:
             href: sources/index.qmd
           - text: Blog
             href: blog/index.qmd
-    sidebar:
-    - title: test
-      contents:
-      - about.qmd
-      - index.qmd
+  sidebar:
+  - title: test
+    contents:
+    - about.qmd
+    - index.qmd
 
 bibliography: references.bib
 crossref:
