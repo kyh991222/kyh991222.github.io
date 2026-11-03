@@ -4,28 +4,41 @@ project:
 website:
   title: "kyh991222"
   site-url: https://kyh991222.github.io
+
   search:
     location: navbar
     type: textbox
+
   page-navigation: true
   bread-crumbs: true
   reader-mode: true
+
   google-analytics: "G-6QP3JYMKLH"
+
   # Social Metadata
   open-graph: true
   twitter-card: true
+
   # Navigation bar
   navbar:
     left:
       - text: Home
         href: index.qmd
       - text: Basics
+        href: basics/index.qmd
       - text: Advanced
+        href: advanced/index.qmd
+      - text: Books
+        href: books/index.qmd
       - text: Research
-      - text: Concept
-      - text: Sources
-      - text: Blog
-  sidebar:
+        menu:
+          - text: Research Notes
+            href: research/index.qmd
+          - text: Sources
+            href: sources/index.qmd
+          - text: Blog
+            href: blog/index.qmd
+    sidebar:
     - title: test
       contents:
       - about.qmd
