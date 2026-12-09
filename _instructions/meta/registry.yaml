@@ -1,0 +1,39 @@
+version: 1
+domains:
+  writing:
+    status: active
+    global: writing/global.md
+    audience: writing/audience.md
+    subject: writing/subject.md
+    task: writing/task.md
+    content:
+      concept:
+        path: writing/content/concept.md
+        applies_when: "Concept explanation; not primarily a procedure"
+      tutorial:
+        path: writing/content/tutorial.md
+        applies_when: "Sequential learning or reproducible procedure"
+      paper-analysis:
+        path: writing/content/paper-analysis.md
+        applies_when: "Analysis centered on one paper"
+      book-analysis:
+        path: writing/content/book-analysis.md
+        applies_when: "Analysis centered on a book or chapter"
+      literature-synthesis:
+        path: writing/content/literature-synthesis.md
+        applies_when: "Comparison or synthesis across sources"
+      philosophy:
+        path: writing/content/philosophy.md
+        applies_when: "Foundations, meaning or philosophical argument"
+      research:
+        path: writing/content/research.md
+        applies_when: "Author's own research"
+      software:
+        path: writing/content/software.md
+        applies_when: "Documentation of software, not modification of site code"
+      essay:
+        path: writing/content/essay.md
+        applies_when: "Exploratory reflection or informal post"
+  development:
+    status: reserved
+    path: development/
