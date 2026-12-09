@@ -121,11 +121,8 @@ crossref:
 format:
   html:
     theme:
-      # 1. yeti
-      # 2. flatly, journal, lumen, lux, materia, minty, zephyr
-      light: yeti
-      # darkly, vapor
-      dark: darkly
+      light: [default, theme/common.scss, theme/slate-blue/light.scss]
+      dark: [default, theme/common.scss, theme/slate-blue/dark.scss]
     respect-user-color-scheme: true
     css: styles.css
     # toc options
