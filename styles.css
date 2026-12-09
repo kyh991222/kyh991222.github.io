@@ -60,8 +60,7 @@ main.content ol li+li,
 }
 
 /* Math-heavy documents */
-.math.display,
-.katex-display {
+.math.display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.35rem 0;
