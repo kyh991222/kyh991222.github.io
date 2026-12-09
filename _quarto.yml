@@ -55,7 +55,53 @@ website:
           - text: About This Site
             href: about/site.qmd
 
+  # Section navigation
+  sidebar:
+    - id: basics
+      title: Basics
+      style: docked
+      contents: basics
+    - id: advanced
+      title: Advanced
+      style: docked
+      contents: advanced
+    - id: tutorials
+      title: Tutorials
+      style: docked
+      contents: tutorials
+    - id: literature
+      title: Literature
+      style: docked
+      contents:
+        - literature/index.qmd
+        - section: Books
+          href: literature/books/index.qmd
+          contents: literature/books
+        - section: Papers
+          href: literature/papers/index.qmd
+          contents: literature/papers
+        - section: Research Notes
+          href: literature/research-notes/index.qmd
+          contents: literature/research-notes
+    - id: about
+      title: About
+      style: docked
+      contents:
+        - about/index.qmd
+        - section: Philosophy of Physics
+          href: about/philosophy/index.qmd
+          contents: about/philosophy
+        - section: My Research
+          href: about/research/index.qmd
+          contents: about/research
+        - section: Software
+          href: about/software/index.qmd
+          contents: about/software
+        - about/site.qmd
+
+# Shared bibliography (project-relative; inherited by nested documents)
 bibliography: references.bib
+link-citations: true
 crossref:
   fig-title: "Fig."
   tbl-title: "Table"
