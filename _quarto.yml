@@ -60,15 +60,18 @@ website:
     - id: basics
       title: Basics
       style: docked
-      contents: basics
+      contents:
+        - auto: "basics/**/*"
     - id: advanced
       title: Advanced
       style: docked
-      contents: advanced
+      contents:
+        - auto: "advanced/**/*"
     - id: tutorials
       title: Tutorials
       style: docked
-      contents: tutorials
+      contents:
+        - auto: "tutorials/**/*"
     - id: literature
       title: Literature
       style: docked
@@ -76,13 +79,16 @@ website:
         - literature/index.qmd
         - section: Books
           href: literature/books/index.qmd
-          contents: literature/books
+          contents:
+            - auto: "literature/books/**/*"
         - section: Papers
           href: literature/papers/index.qmd
-          contents: literature/papers
+          contents:
+            - auto: "literature/papers/**/*"
         - section: Research Notes
           href: literature/research-notes/index.qmd
-          contents: literature/research-notes
+          contents:
+            - auto: "literature/research-notes/**/*"
     - id: about
       title: About
       style: docked
@@ -90,13 +96,16 @@ website:
         - about/index.qmd
         - section: Philosophy of Physics
           href: about/philosophy/index.qmd
-          contents: about/philosophy
+          contents:
+            - auto: "about/philosophy/**/*"
         - section: My Research
           href: about/research/index.qmd
-          contents: about/research
+          contents:
+            - auto: "about/research/**/*"
         - section: Software
           href: about/software/index.qmd
-          contents: about/software
+          contents:
+            - auto: "about/software/**/*"
         - about/site.qmd
 
 # Shared bibliography (project-relative; inherited by nested documents)
