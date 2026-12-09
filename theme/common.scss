@@ -1,0 +1,13 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Inter", "Noto Sans KR", system-ui, sans-serif;
+$headings-font-weight: 600;
+$font-size-root: 16px;
+$h1-font-size: 2rem;
+$h2-font-size: 1.5rem;
+$h3-font-size: 1.25rem;
+$line-height-base: 1.7;
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 1px solid var(--bs-border-color);
+}

@@ -1,3 +1,29 @@
 ---
 title: "Literature"
+toc: false
+number-sections: false
 ---
+
+Notes organized by the unit of analysis: individual books, individual papers, and synthesis across sources.
+
+:::: {.section-grid}
+
+::: {.section-card}
+## [Books](books/index.qmd)
+
+Notes and analysis organized by book.
+:::
+
+::: {.section-card}
+## [Papers](papers/index.qmd)
+
+Analysis of individual research papers.
+:::
+
+::: {.section-card}
+## [Research Notes](research-notes/index.qmd)
+
+Comparisons and synthesis across multiple sources.
+:::
+
+::::

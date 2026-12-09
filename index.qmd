@@ -1,7 +1,49 @@
 ---
 title: "kyh991222"
+toc: false
+number-sections: false
+page-navigation: false
+sidebar: false
 ---
 
-This is a Quarto website.
+A collection of notes on physics, mathematics, computational methods, and research.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+:::: {.section-grid}
+
+::: {.section-card}
+## [Basics](basics/index.qmd)
+
+Foundational physics and mathematical concepts.
+:::
+
+::: {.section-card}
+## [Advanced](advanced/index.qmd)
+
+Specialized topics and deeper theoretical treatments.
+:::
+
+::: {.section-card}
+## [Tutorials](tutorials/index.qmd)
+
+Practical, step-by-step guides.
+:::
+
+::: {.section-card}
+## [Literature](literature/index.qmd)
+
+Books, papers, and comparative research notes.
+:::
+
+::: {.section-card}
+## [Blog](blog/index.qmd)
+
+Informal reflections and developing ideas.
+:::
+
+::: {.section-card}
+## [About](about/index.qmd)
+
+Research, philosophy, software, and the purpose of this site.
+:::
+
+::::

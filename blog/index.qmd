@@ -1,3 +1,17 @@
 ---
 title: "Blog"
+toc: false
+number-sections: false
+listing:
+  contents: "**/*.qmd"
+  type: default
+  fields: [title, description, date]
+  sort: "date desc"
+  sort-ui: false
+  filter-ui: false
 ---
+
+Informal reflections and developing ideas.
+
+## Posts
+

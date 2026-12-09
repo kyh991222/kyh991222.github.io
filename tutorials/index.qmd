@@ -1,4 +1,19 @@
 ---
 title: "Tutorials"
 order: 0
+toc: false
+number-sections: false
+listing:
+  contents: "**/*.qmd"
+  type: grid
+  fields: [title, description]
+  sort: "title asc"
+  sort-ui: false
+  filter-ui: false
+  grid-columns: 2
 ---
+
+Practical guides organized around reproducible procedures and learning objectives.
+
+## Documents
+

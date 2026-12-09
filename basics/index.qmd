@@ -1,4 +1,18 @@
 ---
 title: "Basics"
 order: 0
+toc: false
+number-sections: false
+listing:
+  contents: "**/*.qmd"
+  type: default
+  fields: [title, description]
+  sort: "title asc"
+  sort-ui: false
+  filter-ui: false
 ---
+
+Foundational concepts in physics and mathematics. Use the sidebar to navigate topics and related learning paths.
+
+## Documents
+
