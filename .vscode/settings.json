@@ -1,9 +1,0 @@
-{
-  "terminal.integrated.env.windows": {
-    "LOCALAPPDATA": "C:\\Project\\AppData\\Local",
-    "APPDATA": "C:\\Project\\AppData\\Roaming",
-    "TEMP": "C:\\Project\\Temp",
-    "TMP": "C:\\Project\\Temp",
-    "PATH": "C:\\Project\\Quarto\\bin;${env:PATH}"
-  }
-}

@@ -1,0 +1,69 @@
+name: Validate Quarto Site
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Create temporary authoring smoke test
+        shell: bash
+        run: |
+          mkdir -p basics/validation
+          cat >> references.bib <<'BIB'
+
+          @misc{phase2smoketest,
+            author = {Validation, Test},
+            title = {Temporary citation fixture},
+            year = {2000}
+          }
+          BIB
+          cat > basics/validation/smoke.qmd <<'QMD'
+          ---
+          title: "Authoring smoke test"
+          order: 10
+          ---
+
+          Inline math: $H = H_0 + H_{\\mathrm{SOC}}$.
+
+          $$
+          \\hat H \\lvert \\psi \\rangle = E \\lvert \\psi \\rangle
+          $$ {#eq-energy}
+
+          See @eq-energy and [@phase2smoketest].
+
+          $$
+          \\begin{aligned}
+          a &= b+c \\\\
+          d &= e+f
+          \\end{aligned}
+          $$
+
+          $$
+          \\begin{pmatrix}0 & -i \\\\ i & 0\\end{pmatrix}
+          $$
+
+          ## References {.unnumbered}
+          QMD
+      - name: Render site
+        uses: quarto-dev/quarto-actions/render@v2
+      - name: Check rendered smoke test
+        shell: bash
+        run: |
+          page=_site/basics/validation/smoke.html
+          test -f "$page"
+          grep -qi 'mathjax' "$page"
+          grep -q 'id="eq-energy"' "$page"
+          grep -q 'href="#eq-energy"' "$page"
+          grep -q 'id="ref-phase2smoketest"' "$page"
+          grep -q 'quarto-sidebar' "$page"
+          test -f _site/literature/papers/index.html
+          test -f _site/about/software/index.html
