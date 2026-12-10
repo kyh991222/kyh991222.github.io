@@ -1,0 +1,399 @@
+---
+title: "2.4 Schrödinger's Wave Equation"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 2, Section 2.4"
+order: 204
+number-sections: false
+---
+
+앞 절까지 양자역학의 시간 변화를 추상적인 state ket과 operator를 이용하여 기술하였다. 이 절에서는 Schrödinger equation을 position representation에서 표현하고, wave function의 확률밀도 및 위상이 갖는 물리적 의미와 고전역학으로의 연결을 살펴본다.
+
+## 2.4.1 Time-Dependent Wave Equation
+
+Schrödinger picture에서 시간에 따라 변화하는 state ket의 position-space wave function을
+
+$$
+\psi(\mathbf x',t)
+=\langle\mathbf x'|\alpha,t_0;t\rangle
+$$
+
+로 정의한다. Position eigenbra $\langle\mathbf x'|$는 시간에 무관하다.
+
+질량 $m$인 입자가 시간에 무관한 local potential에 놓여 있는 경우를 고려한다. Hamiltonian은
+
+$$
+H=\frac{\mathbf p^2}{2m}+V(\mathbf x)
+$$
+
+이다. 여기서 potential operator는 Hermitian이며, position representation에서
+
+$$
+\langle\mathbf x''|V(\mathbf x)|\mathbf x'\rangle
+=V(\mathbf x')\delta^{(3)}(\mathbf x''-\mathbf x')
+$$
+
+을 만족한다. 따라서 $V(\mathbf x')$는 실수 함수이며 서로 다른 위치 사이를 직접 연결하는 nonlocal matrix element는 존재하지 않는다.
+
+### Derivation
+
+State ket에 대한 Schrödinger equation은
+
+$$
+i\hbar\frac{\partial}{\partial t}|\alpha,t_0;t\rangle
+=H|\alpha,t_0;t\rangle
+$$
+
+이다. 양변에 position eigenbra를 작용시키면
+
+$$
+i\hbar\frac{\partial}{\partial t}
+\langle\mathbf x'|\alpha,t_0;t\rangle
+=\langle\mathbf x'|H|\alpha,t_0;t\rangle.
+$$
+
+1.7절에서 운동량 연산자의 position representation을 구하였다. 이를 이용하면 kinetic energy에 대한 항은
+
+$$
+\left\langle\mathbf x'\left|
+\frac{\mathbf p^2}{2m}
+\right|\alpha,t_0;t\right\rangle
+=-\frac{\hbar^2}{2m}\nabla'^2\psi(\mathbf x',t)
+$$
+
+이고, potential energy에 대한 항은
+
+$$
+\langle\mathbf x'|V(\mathbf x)|\alpha,t_0;t\rangle
+=V(\mathbf x')\psi(\mathbf x',t)
+$$
+
+이다.
+
+따라서 time-dependent wave equation은
+
+$$
+\boxed{
+i\hbar\frac{\partial\psi(\mathbf x',t)}{\partial t}
+=\left[-\frac{\hbar^2}{2m}\nabla'^2+V(\mathbf x')\right]
+\psi(\mathbf x',t)
+}
+$$
+
+으로 주어진다.
+
+이 방정식을 바탕으로 양자역학을 기술하는 형식을 wave mechanics라 한다. 여기서는 이를 독립적인 공리로 도입하지 않는다. 이미 구축한 추상적인 Schrödinger equation을 특정 Hamiltonian에 대해 position basis로 표현한 결과이다.
+
+## 2.4.2 The Time-Independent Wave Equation
+
+시간에 무관한 Hamiltonian의 energy eigenket은
+
+$$
+H|E\rangle=E|E\rangle
+$$
+
+을 만족한다. 2.1절에 따르면 energy eigenstate의 시간 변화는 전체 위상의 변화로 주어진다.
+
+$$
+|\alpha,t\rangle=e^{-iEt/\hbar}|E\rangle.
+$$
+
+따라서 position-space wave function은
+
+$$
+\psi_E(\mathbf x',t)
+=u_E(\mathbf x')e^{-iEt/\hbar},\qquad
+u_E(\mathbf x')\equiv\langle\mathbf x'|E\rangle
+$$
+
+로 분리된다.
+
+이를 time-dependent wave equation에 대입하면
+
+$$
+\boxed{
+\left[-\frac{\hbar^2}{2m}\nabla'^2+V(\mathbf x')\right]
+u_E(\mathbf x')=Eu_E(\mathbf x')
+}
+$$
+
+을 얻는다. 이것이 time-independent wave equation이다. 즉, Hamiltonian의 eigenvalue equation을 position representation에서 표현한 것이다.
+
+### Boundary Conditions and Quantization
+
+미분방정식으로부터 물리적으로 허용되는 eigenfunction을 구하려면 적절한 boundary condition이 필요하다.
+
+예를 들어 모든 방향에서 무한히 멀어질 때의 potential보다 에너지가 낮은 bound state를 고려하자.
+
+$$
+E<\lim_{|\mathbf x'|\to\infty}V(\mathbf x').
+$$
+
+이 경우 원서에서 고려하는 boundary condition은
+
+$$
+u_E(\mathbf x')\to0
+\qquad (|\mathbf x'|\to\infty)
+$$
+
+이다. 정규화 가능한 bound-state solution이 존재할 수 있는 $E$는 이 boundary-value problem에 의해 결정되며, 이산적인 energy spectrum이 나타난다.
+
+이는 에너지의 양자화(quantization)가 eigenvalue problem의 결과로 나타나는 방식이다.
+
+반대로 공간적으로 구속되지 않는 입자의 해는 continuous spectrum을 형성할 수 있다. 2.5절에서는 이러한 미분방정식의 구체적인 해를 다룬다.
+
+### Relation to Matrix Mechanics
+
+역사적으로 matrix mechanics와 wave mechanics는 서로 다른 접근에서 출발하였다. 그러나 두 형식은 동일한 eigenvalue problem을 서로 다른 방식으로 표현한다.
+
+앞 절에서 harmonic oscillator의 energy spectrum을 operator algebra로 구한 것은 matrix mechanics의 접근에 가깝다. 동일한 spectrum을 time-independent wave equation의 boundary-value problem으로부터 구할 수도 있다.
+
+## 2.4.3 Interpretations of the Wave Function
+
+Wave function은 position basis에 대한 state ket의 전개 계수이다. 따라서 측정 공리에 따라
+
+$$
+\rho(\mathbf x',t)
+\equiv|\psi(\mathbf x',t)|^2
+$$
+
+는 probability density로 해석된다. 시각 $t$에서 위치 $\mathbf x'$ 주변의 미소 부피 $d^3x'$ 안에 입자가 검출될 확률은
+
+$$
+dP=\rho(\mathbf x',t)d^3x'
+$$
+
+이다.
+
+이하에서는 위치 연산자 자체가 아니라 그 eigenvalue를 다루므로 간단히 $\mathbf x'$ 대신 $\mathbf x$로 표기한다.
+
+### Continuity Equation and Probability Flux
+
+시간에 따른 probability density의 변화를 계산하면
+
+$$
+\frac{\partial\rho}{\partial t}
+=\psi^*\frac{\partial\psi}{\partial t}
++\psi\frac{\partial\psi^*}{\partial t}.
+$$
+
+Time-dependent wave equation과 그 complex conjugate를 이용하면 실수 potential $V(\mathbf x)$에 대한 항이 서로 상쇄되어
+
+$$
+\frac{\partial\rho}{\partial t}
+=\frac{i\hbar}{2m}
+\left(\psi^*\nabla^2\psi-\psi\nabla^2\psi^*\right).
+$$
+
+우변을 divergence의 형태로 표현하면
+
+$$
+\boxed{
+\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf j=0
+}
+$$
+
+을 얻는다. 이를 continuity equation이라 한다. 여기서 probability flux는
+
+$$
+\boxed{
+\mathbf j(\mathbf x,t)
+=\frac{\hbar}{2mi}
+\left[\psi^*\nabla\psi-(\nabla\psi^*)\psi\right]
+=\frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)
+}
+$$
+
+이다.
+
+임의의 공간 영역 $\mathcal V$에 대해 continuity equation을 적분하면
+
+$$
+\frac{d}{dt}\int_{\mathcal V}d^3x\,\rho
+=-\oint_{\partial\mathcal V}\mathbf j\cdot d\mathbf A.
+$$
+
+즉, 영역 내부의 확률 변화는 그 경계를 통해 유출입하는 probability flux에 의해 결정된다.
+
+전체 공간에 대해서는 적절한 경계 조건 아래 확률의 총합이 보존된다. 이는 time-evolution operator의 unitarity가 위치 공간에서 나타나는 방식이다.
+
+위 유도에서 potential이 실수라는 조건이 중요하다. 원서에서는 복소 potential을 입자의 흡수나 소실을 현상론적으로 기술하는 데 사용할 수 있다고 설명한다.
+
+### Relation to Momentum
+
+Probability flux를 전체 공간에 대해 적분하면
+
+$$
+\begin{aligned}
+\int d^3x\,\mathbf j(\mathbf x,t)
+&=\frac{\hbar}{m}
+\operatorname{Im}\int d^3x\,\psi^*\nabla\psi\\
+&=\frac{\langle\mathbf p\rangle_t}{m}.
+\end{aligned}
+$$
+
+여기서 운동량 연산자의 position representation 및 적절한 경계 조건을 이용하였다.
+
+따라서 probability flux의 공간 적분은 이 Hamiltonian에서 velocity의 expectation value에 해당한다.
+
+### Probability Density and Matter Density
+
+Continuity equation은 유체의 질량 보존을 나타내는 방정식과 유사한 형태이다. 그러나 이 유사성이 wave function의 절댓값 제곱을 입자 자체가 공간에 연속적으로 분포한 물질의 밀도로 해석해야 한다는 의미는 아니다.
+
+원서에서는 Schrödinger가 초기에 고려한 matter-density interpretation과 Born의 statistical interpretation을 대비한다. 단일 입자가 특정 위치에서 검출된다는 사실과 측정 공리를 고려하면, $|\psi|^2$는 위치 측정의 probability density로 해석된다.
+
+### Physical Meaning of the Phase
+
+Wave function의 절댓값만으로는 그 물리적 정보를 모두 기술할 수 없다. 이를 살펴보기 위해 wave function을 amplitude와 phase로 분리한다.
+
+$$
+\psi(\mathbf x,t)
+=\sqrt{\rho(\mathbf x,t)}
+\exp\left[\frac{i}{\hbar}S(\mathbf x,t)\right],
+$$
+
+여기서 $S$는 실수 함수이며 action의 차원을 갖는다. 이 표현은 $\rho>0$인 영역에서 국소적으로 사용할 수 있다.
+
+공간 미분을 계산하면
+
+$$
+\psi^*\nabla\psi
+=\sqrt\rho\,\nabla\sqrt\rho
++\frac{i}{\hbar}\rho\nabla S.
+$$
+
+따라서 probability flux는
+
+$$
+\boxed{\mathbf j=\frac{\rho}{m}\nabla S}
+$$
+
+로 표현된다.
+
+Probability density는 wave function의 amplitude에 의해 결정되고 probability flux는 phase의 공간적 변화에도 의존한다. 동일한 probability density를 갖더라도 phase distribution이 서로 다르면 probability flux는 달라질 수 있다.
+
+또한 $\mathbf j$의 방향은 $S$의 gradient 방향이며, $\nabla S\ne0$인 곳에서는 constant-phase surface에 수직이다.
+
+### Plane Wave
+
+Plane wave의 경우
+
+$$
+\psi(\mathbf x,t)
+\propto\exp\left[\frac{i}{\hbar}
+(\mathbf p'\cdot\mathbf x-Et)\right]
+$$
+
+이므로
+
+$$
+S(\mathbf x,t)=\mathbf p'\cdot\mathbf x-Et,\qquad
+\nabla S=\mathbf p'.
+$$
+
+이에 따라 $\mathbf j=\rho\mathbf p'/m$이다.
+
+일반적인 wave function에서도
+
+$$
+\mathbf v_{\mathrm{flux}}\equiv\frac{\nabla S}{m}
+$$
+
+를 도입하여 continuity equation을
+
+$$
+\frac{\partial\rho}{\partial t}
++\nabla\cdot(\rho\mathbf v_{\mathrm{flux}})=0
+$$
+
+으로 쓸 수 있다.
+
+다만 원서는 이를 고전적인 입자가 각 위치에서 확정적인 속도를 갖는다는 의미로 해석하지 않도록 주의한다. 위치와 운동량을 동시에 임의의 정밀도로 측정할 수 없다는 uncertainty relation은 여전히 적용된다.
+
+## 2.4.4 The Classical Limit
+
+앞에서 도입한 wave function의 phase와 고전역학의 action 사이의 관계를 살펴본다.
+
+$$
+\psi(\mathbf x,t)=R(\mathbf x,t)e^{iS(\mathbf x,t)/\hbar},
+\qquad R=\sqrt\rho.
+$$
+
+이를 time-dependent wave equation에 대입하기 위해 공간 및 시간 미분을 계산하면
+
+$$
+\begin{aligned}
+\nabla^2\psi
+&=e^{iS/\hbar}\left[
+\nabla^2R+\frac{2i}{\hbar}\nabla R\cdot\nabla S
++\frac{i}{\hbar}R\nabla^2S
+-\frac{R}{\hbar^2}|\nabla S|^2
+\right],\\
+\frac{\partial\psi}{\partial t}
+&=e^{iS/\hbar}
+\left(\frac{\partial R}{\partial t}
++\frac{i}{\hbar}R\frac{\partial S}{\partial t}\right).
+\end{aligned}
+$$
+
+### Classical Hamilton–Jacobi Equation
+
+Wave equation에 대입한 뒤 $\hbar$가 명시적으로 포함되지 않는 항을 정리하면
+
+$$
+\frac{\partial S}{\partial t}
++\frac{|\nabla S|^2}{2m}+V(\mathbf x)
+$$
+
+이라는 조합을 얻는다.
+
+원서에서는 $\hbar$를 상대적으로 작은 양으로 취급할 수 있는 regime을 고려한다. 예를 들어 phase에 대해
+
+$$
+\hbar|\nabla^2S|\ll|\nabla S|^2
+$$
+
+와 같은 조건을 가정한다. 이러한 semiclassical approximation에서 위 식의 leading-order 부분은
+
+$$
+\boxed{
+\frac{\partial S}{\partial t}
++\frac{|\nabla S|^2}{2m}+V(\mathbf x)=0
+}
+$$
+
+을 만족한다.
+
+이는 고전역학의 Hamilton–Jacobi equation이다. 따라서 semiclassical limit에서 wave function의 phase에 $\hbar$를 곱한 $S$는 Hamilton's principal function에 대응한다.
+
+여기서 $\hbar\to0$은 단순히 물리 상수의 수치를 영으로 놓는 과정이 아니라, 관련 action scale에 비해 양자역학적 효과를 무시할 수 있는 근사로 이해해야 한다.
+
+### Stationary States and Hamilton's Characteristic Function
+
+시간에 무관한 classical Hamiltonian에 대해 Hamilton's principal function은
+
+$$
+S(\mathbf x,t)=W(\mathbf x)-Et
+$$
+
+로 분리될 수 있다. 여기서 $W(\mathbf x)$는 Hamilton's characteristic function이다.
+
+이는 stationary-state wave function의 시간 의존성 $e^{-iEt/\hbar}$와 대응한다.
+
+고전적인 운동량은
+
+$$
+\mathbf p_{\mathrm{class}}=\nabla S=\nabla W
+$$
+
+로 표현되며, 이는 앞 절에서 probability flux를 이용하여 얻은 $\nabla S/m$의 velocity-like interpretation과 연결된다.
+
+### Optical–Mechanical Analogy
+
+Constant-phase surface는 wave optics의 wave front에 해당한다. $\nabla S$는 이러한 surface에 수직이며, 고전적인 운동량의 방향을 결정한다. 따라서 고전적인 입자의 trajectory는 wave front에 수직인 방향을 따라가는 geometric-optics ray와 유사하다.
+
+이러한 관점에서 classical mechanics와 wave mechanics의 관계는 geometrical optics와 wave optics의 관계에 대응한다.
+
+원서에서는 이러한 optical–mechanical analogy가 wave mechanics의 역사적 형성 과정과도 관련됨을 지적한다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 2, Section 2.4.
