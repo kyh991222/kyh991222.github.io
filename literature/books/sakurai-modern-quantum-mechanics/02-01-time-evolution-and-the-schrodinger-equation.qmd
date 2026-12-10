@@ -1,0 +1,256 @@
+---
+title: "2.1 Time Evolution and the Schrödinger Equation"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 2, Section 2.1"
+order: 201
+number-sections: false
+---
+
+양자역학에서 시간은 상태와 관측가능량의 변화를 기술하는 매개변수이다. 이 절에서는 시간 병진의 생성자로 Hamiltonian을 도입하고, 상태의 시간 변화를 기술한다.
+
+## 2.1.1 Time-Evolution Operator
+
+초기 상태 $|\alpha,t_0\rangle$의 시간 변화는 time-evolution operator $\mathcal U(t,t_0)$로 표현된다.
+
+$$
+|\alpha,t_0;t\rangle=\mathcal U(t,t_0)|\alpha,t_0\rangle.
+$$
+
+확률 보존과 시간 변화의 연속성 및 합성에 대응하여 다음 조건을 설정한다.
+
+$$
+\begin{aligned}
+\mathcal U^\dagger(t,t_0)\mathcal U(t,t_0)&=1,\\
+\mathcal U(t_2,t_0)&=\mathcal U(t_2,t_1)\mathcal U(t_1,t_0),\\
+\mathcal U(t_0,t_0)&=1.
+\end{aligned}
+$$
+
+무한소 시간 변화에 대한 연산자를 $1-i\Omega(t)dt+O(dt^2)$로 놓으면 unitarity로부터 $\Omega^\dagger=\Omega$를 얻는다. Hamiltonian을 시간 병진의 생성자로 설정하면
+
+$$
+\mathcal U(t+dt,t)=1-\frac{i}{\hbar}H(t)dt+O(dt^2).
+$$
+
+## 2.1.2 The Schrödinger Equation
+
+합성법칙을 이용하면
+
+$$
+\mathcal U(t+dt,t_0)-\mathcal U(t,t_0)
+=-\frac{i}{\hbar}H(t)\mathcal U(t,t_0)dt+O(dt^2).
+$$
+
+따라서 시간 변화 연산자와 상태에 대한 Schrödinger equation은 각각
+
+$$
+\begin{aligned}
+i\hbar\partial_t\mathcal U(t,t_0)&=H(t)\mathcal U(t,t_0),\\
+i\hbar\partial_t|\alpha,t_0;t\rangle&=H(t)|\alpha,t_0;t\rangle
+\end{aligned}
+$$
+
+이다. 연산자의 해는 Hamiltonian의 시간 의존성과 서로 다른 시간에서의 교환 관계에 따라 구분된다.
+
+| Condition | Solution |
+|---|---|
+| Time-independent $H$ | $e^{-iH(t-t_0)/\hbar}$ |
+| $[H(t),H(t')]=0$ for all $t,t'$ | $\exp[-(i/\hbar)\int_{t_0}^t H(t')dt']$ |
+| General time dependence | Dyson series |
+
+일반적인 경우에는 적분방정식
+
+$$
+\mathcal U(t,t_0)=1-\frac{i}{\hbar}\int_{t_0}^t H(t_1)\mathcal U(t_1,t_0)dt_1
+$$
+
+을 반복 대입하여
+
+$$
+\mathcal U(t,t_0)=1+\sum_{n=1}^{\infty}
+\left(-\frac{i}{\hbar}\right)^n
+\int_{t_0}^t dt_1\int_{t_0}^{t_1}dt_2\cdots
+\int_{t_0}^{t_{n-1}}dt_n\,H(t_1)\cdots H(t_n)
+$$
+
+을 얻는다. 시간 순서가 연산자 곱의 순서에 반영된다는 점이 중요하다.
+
+## 2.1.3 Energy Eigenkets
+
+이후에는 시간에 무관한 Hamiltonian을 고려한다. 정규직교 energy eigenket $|n\rangle$에 대해 $H|n\rangle=E_n|n\rangle$이면
+
+$$
+\mathcal U(t,0)=\sum_n e^{-iE_nt/\hbar}|n\rangle\langle n|.
+$$
+
+초기 상태 $\sum_n c_n|n\rangle$은
+
+$$
+|\alpha,t\rangle=\sum_n c_ne^{-iE_nt/\hbar}|n\rangle
+$$
+
+로 변화한다. 각 계수의 절댓값은 유지되지만 에너지가 다른 성분 사이의 상대 위상은 변한다. Hamiltonian과 교환하는 관측가능량의 공통 eigenbasis를 이용하면 상태의 시간 변화를 이러한 위상 변화로 환원할 수 있다.
+
+## 2.1.4 Time Dependence of Expectation Values
+
+명시적인 시간 의존성이 없는 관측가능량 $B$에 대하여
+
+$$
+\langle B\rangle_t=\sum_{mn}c_m^*c_n B_{mn}e^{-i(E_n-E_m)t/\hbar}.
+$$
+
+에너지 고유상태에서는 전체 위상이 상쇄되어 기댓값이 시간에 무관하다. 이를 stationary state라 한다. 서로 다른 에너지 고유상태의 중첩에서는 Bohr frequency $(E_n-E_m)/\hbar$에 해당하는 진동 항이 나타날 수 있다.
+
+## 2.1.5 Spin Precession
+
+균일한 정자기장이 $z$ 방향을 향하는 전자 spin-$1/2$ 계를 고려한다. 원서의 Gaussian 단위계와 $g=2$ 근사에서 $H=\omega S_z$, $\omega=|e|B/(m_ec)$이다.
+
+초기 상태가 $|S_x;+\rangle$이면
+
+$$
+|\alpha,t\rangle=\frac{1}{\sqrt2}
+(e^{-i\omega t/2}|+\rangle+e^{i\omega t/2}|-\rangle).
+$$
+
+따라서 $S_x$ 측정 확률은
+
+$$
+P_x(+)=\cos^2(\omega t/2),\qquad P_x(-)=\sin^2(\omega t/2).
+$$
+
+스핀 기댓값은
+
+$$
+\langle\mathbf S\rangle_t=\frac{\hbar}{2}(\cos\omega t,\sin\omega t,0)
+$$
+
+으로 변화한다. 이는 두 에너지 성분의 상대 위상 변화가 spin precession으로 나타나는 예이다.
+
+## 2.1.6 Neutrino Oscillations
+
+Spin precession에서 서로 다른 energy eigenket 사이의 상대 위상 변화가 관측가능량의 진동으로 나타나는 것을 확인하였다. Neutrino oscillation 역시 동일한 원리에 의해 설명할 수 있다.
+
+두 가지 flavor만을 고려하는 근사에서 electron neutrino와 muon neutrino의 flavor eigenket은 mass eigenket $|\nu_1\rangle$, $|\nu_2\rangle$의 선형결합으로 표현된다.
+
+$$
+\begin{aligned}
+|\nu_e\rangle&=\cos\theta|\nu_1\rangle-\sin\theta|\nu_2\rangle,\\
+|\nu_\mu\rangle&=\sin\theta|\nu_1\rangle+\cos\theta|\nu_2\rangle.
+\end{aligned}
+$$
+
+여기서 $\theta$는 mixing angle이다. Mass eigenket과 flavor eigenket은 일반적으로 일치하지 않는다.
+
+초기에 electron neutrino로 준비된 상태는
+
+$$
+|\nu_e(t)\rangle
+=\cos\theta\,e^{-iE_1t/\hbar}|\nu_1\rangle
+-\sin\theta\,e^{-iE_2t/\hbar}|\nu_2\rangle
+$$
+
+로 변화한다. 따라서 muon neutrino로 검출될 probability amplitude는
+
+$$
+\langle\nu_\mu|\nu_e(t)\rangle
+=\sin\theta\cos\theta
+(e^{-iE_1t/\hbar}-e^{-iE_2t/\hbar})
+$$
+
+이다. 두 성분 사이의 간섭으로부터
+
+$$
+P(\nu_e\rightarrow\nu_\mu)
+=\sin^2(2\theta)\sin^2\left(\frac{(E_1-E_2)t}{2\hbar}\right)
+$$
+
+를 얻는다. 두 flavor만을 고려하므로 survival probability는 $1-P(\nu_e\rightarrow\nu_\mu)$이다.
+
+원서의 단순화된 설명에서는 두 mass eigenstate가 동일한 운동량 $p$를 갖는다고 가정한다. 상대론적 에너지는
+
+$$
+E_j=\sqrt{p^2c^2+m_j^2c^4}
+\simeq pc+\frac{m_j^2c^3}{2p}
+$$
+
+이다. 초상대론적 근사에서 $E\simeq pc$, 이동 거리 $L\simeq ct$를 이용하면
+
+$$
+\boxed{
+P(\nu_e\rightarrow\nu_e)
+=1-\sin^2(2\theta)
+\sin^2\left(\frac{\Delta m^2c^4 L}{4E\hbar c}\right)
+}
+$$
+
+이며 $\Delta m^2=m_1^2-m_2^2$이다.
+
+Oscillation의 amplitude는 mixing angle에, 주기는 mass-squared difference와 neutrino energy에 의존한다. Flavor의 변화는 시간에 따라 mass eigenstate의 확률 자체가 변화해서 발생하는 것이 아니라 두 성분 사이의 상대 위상이 변화하기 때문에 발생한다.
+
+## 2.1.7 Correlation Amplitude and the Energy-Time Uncertainty Relation
+
+시간에 따라 변화하는 상태가 초기 상태와 어느 정도 유사한지 정량적으로 기술하기 위해 correlation amplitude를 정의한다.
+
+$$
+C(t)\equiv\langle\alpha|\mathcal U(t,0)|\alpha\rangle.
+$$
+
+$|C(t)|^2$는 시간 $t$에서 상태가 초기 상태로 투영될 확률이다.
+
+초기 상태가 energy eigenket $|n\rangle$이라면
+
+$$
+C(t)=e^{-iE_nt/\hbar},\qquad |C(t)|=1.
+$$
+
+반면 서로 다른 energy eigenket들의 중첩으로 이루어진 상태에 대해서는
+
+$$
+|\alpha\rangle=\sum_n c_n|n\rangle,\qquad
+C(t)=\sum_n|c_n|^2e^{-iE_nt/\hbar}.
+$$
+
+각 성분의 위상이 서로 다른 속도로 변화하므로 간섭에 의해 correlation amplitude의 크기가 감소할 수 있다. 다만 유한한 이산 spectrum에서 이러한 감소가 항상 단조로운 것은 아니다.
+
+### Quasi-Continuous Energy Spectrum
+
+초기 상태가 매우 많은 energy eigenket으로 구성되어 spectrum을 준연속적으로 다룰 수 있다면, 상태 밀도 $\rho(E)$와 전개 계수 $g(E)$를 이용하여
+
+$$
+C(t)=\int dE\,|g(E)|^2\rho(E)e^{-iEt/\hbar}
+$$
+
+로 표현할 수 있다. 에너지 분포 $|g(E)|^2\rho(E)$는
+
+$$
+\int dE\,|g(E)|^2\rho(E)=1
+$$
+
+을 만족한다. 따라서 correlation amplitude는 에너지 확률분포의 Fourier transformation이다.
+
+에너지 분포가 $E_0$ 주변에서 폭 $\Delta E$를 갖는다고 하자.
+
+$$
+C(t)=e^{-iE_0t/\hbar}
+\int dE\,|g(E)|^2\rho(E)
+e^{-i(E-E_0)t/\hbar}.
+$$
+
+$E_0$에 의한 전체 위상은 $|C(t)|$에 영향을 주지 않는다. 시간이 증가하여 분포의 폭에 걸친 상대 위상 변화 $\Delta E\,t/\hbar$가 충분히 커지면 서로 다른 에너지 성분들의 기여가 상쇄되기 시작한다.
+
+따라서 초기 상태와의 유사성이 유의미하게 감소하는 characteristic time $\Delta t$는 대략
+
+$$
+\Delta t\sim\frac{\hbar}{\Delta E}
+$$
+
+이다. 원서에서는 이를 energy-time uncertainty relation으로 표현한다.
+
+$$
+\Delta t\,\Delta E\sim\hbar.
+$$
+
+이는 위치와 운동량 사이의 uncertainty relation과 성격이 다르다. 여기서 $\Delta t$는 시간 연산자의 dispersion이 아니라 상태가 유의미하게 변화하는 시간 척도이다. 또한 $\Delta E$는 위 논의에서 에너지 분포의 대표적인 폭으로 도입되므로 이 식은 정확한 보편적 등식이 아니라 시간 척도에 관한 추정이다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 2, Section 2.1.
