@@ -1,0 +1,642 @@
+---
+title: "3.4 Density Operators and Pure Versus Mixed Ensembles"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.4"
+order: 304
+number-sections: false
+---
+
+지금까지는 하나의 state ket으로 기술되는 물리계를 대상으로 양자역학의 formalism을 구축하였다. 그러나 실제로는 서로 다른 상태로 준비된 계들의 집합을 다루어야 하는 경우도 있다. 이 절에서는 이러한 ensemble을 기술하기 위해 density operator를 도입하고, 이를 quantum statistical mechanics로 연결한다.
+
+## 3.4.1 Polarized Versus Unpolarized Beams
+
+Stern–Gerlach apparatus를 통과한 spin-$1/2$ 입자의 beam을 생각하자. 특정 spin component의 eigenstate만 선택하였다면 beam의 모든 입자는 동일한 state ket으로 기술된다.
+
+반면 oven에서 방출되어 아직 spin filtering을 거치지 않은 은 원자들의 beam은 특정한 spin orientation을 선호하지 않는다.
+
+일반적인 정규화된 spin-$1/2$ state ket은
+
+$$
+|\alpha\rangle=c_+|+\rangle+c_-|-\rangle,\qquad
+|c_+|^2+|c_-|^2=1
+$$
+
+이다. 그러나 3.2절에서 확인한 것처럼 이 ket은 spin이 특정한 방향으로 정렬된 상태를 나타낸다. 따라서 하나의 state ket만으로는 모든 방향에 대해 편향되지 않은 beam을 기술할 수 없다.
+
+### Incoherent Mixture and Coherent Superposition
+
+Unpolarized beam은 spin-up state와 spin-down state로 준비된 입자들이 각각 절반씩 포함된 ensemble로 표현할 수 있다. 이를 위해 fractional population 또는 probability weight를 도입한다.
+
+$$
+w_+=w_-=\frac12.
+$$
+
+이러한 표현에서는 두 상태 사이의 relative phase를 지정하지 않는다. 이를 incoherent mixture라 한다.
+
+반면
+
+$$
+|S_x;+\rangle=\frac{1}{\sqrt2}
+(|+\rangle+|-\rangle)
+$$
+
+는 spin-up 및 spin-down state의 coherent superposition이다. 두 성분의 relative phase에 의해 spin orientation이 결정되며, 이 상태에서 spin은 양의 $x$축 방향으로 정렬되어 있다.
+
+따라서 $w_\pm$와 $|c_\pm|^2$를 동일한 종류의 확률로 이해해서는 안 된다.
+
+- $w_\pm$는 ensemble의 구성원이 각각의 상태로 준비되어 있을 확률이다.
+- $|c_\pm|^2$는 하나의 state ket에 대해 $S_z$를 측정했을 때 각 eigenvalue를 얻을 quantum-mechanical probability이다.
+
+### Polarization
+
+완전히 unpolarized된 beam을 임의의 방향의 Stern–Gerlach apparatus에 통과시키면 두 출력 beam의 intensity는 항상 동일하다.
+
+반면 동일한 spin state로 준비된 polarized beam의 경우, 초기 spin orientation과 측정축 사이의 각도가 $\beta$라면 두 출력의 상대적인 intensity는
+
+$$
+P_+=\cos^2\frac{\beta}{2},\qquad
+P_-=\sin^2\frac{\beta}{2}
+$$
+
+이다.
+
+모든 구성원이 동일한 state ket으로 기술되는 ensemble을 pure ensemble이라 한다. 서로 다른 state ket으로 준비된 구성원들이 섞여 있는 경우에는 mixed ensemble을 고려해야 한다.
+
+Mixed ensemble을 구성하는 state ket들이 반드시 서로 직교할 필요는 없다. 예를 들어 양의 $x$축 방향으로 spin이 정렬된 입자가 70%, 음의 $z$축 방향으로 정렬된 입자가 30%인 ensemble도 가능하다.
+
+원서에서는 이러한 집합에 대해 pure state와 mixed state라는 표현 대신 pure ensemble과 mixed ensemble이라는 용어를 사용한다.
+
+## 3.4.2 Ensemble Averages and Density Operator
+
+일반적인 ensemble에서 정규화된 state ket $|\alpha^{(i)}\rangle$으로 준비된 구성원의 비율을 $w_i$라 하자.
+
+$$
+w_i\ge0,\qquad \sum_iw_i=1.
+$$
+
+이때 $|\alpha^{(i)}\rangle$들의 집합은 orthonormal basis일 필요가 없다. 또한 ensemble을 구성하는 서로 다른 state ket의 수는 ket space의 dimensionality보다 클 수도 있다.
+
+### Ensemble Average
+
+관측가능량 $A$를 ensemble의 구성원들에 대해 측정하면 평균값은
+
+$$
+[A]\equiv\sum_iw_i
+\langle\alpha^{(i)}|A|\alpha^{(i)}\rangle
+$$
+
+이다. 원서에서는 이 값을 ensemble average라 하고, 하나의 pure ensemble에 대한 평균을 expectation value라 하여 구분한다.
+
+$A$의 eigenbasis를 삽입하면
+
+$$
+[A]=\sum_i\sum_{a'}w_i a'
+|\langle a'|\alpha^{(i)}\rangle|^2.
+$$
+
+이 표현에서는 두 종류의 확률이 등장한다. 먼저 ensemble에서 특정 state ket으로 준비된 구성원을 선택할 확률 $w_i$가 있고, 다음으로 그 상태에 대해 측정값 $a'$를 얻을 quantum-mechanical probability가 있다.
+
+### Density Operator
+
+임의의 orthonormal basis $\{|b'\rangle\}$를 사용하면
+
+$$
+\begin{aligned}
+[A]&=\sum_{b',b''}\sum_iw_i
+\langle b''|\alpha^{(i)}\rangle
+\langle\alpha^{(i)}|b'\rangle
+\langle b'|A|b''\rangle.
+\end{aligned}
+$$
+
+이 표현에서 ensemble 자체에 대한 정보를 관측가능량 $A$와 분리할 수 있다. 이를 위해 density operator를
+
+$$
+\boxed{\rho\equiv\sum_iw_i
+|\alpha^{(i)}\rangle\langle\alpha^{(i)}|}
+$$
+
+로 정의한다.
+
+특정 basis에서의 matrix representation은 density matrix라 하며
+
+$$
+\rho_{b''b'}=\langle b''|\rho|b'\rangle
+=\sum_iw_i\langle b''|\alpha^{(i)}\rangle
+\langle\alpha^{(i)}|b'\rangle
+$$
+
+이다.
+
+따라서 ensemble average는
+
+$$
+\boxed{[A]=\operatorname{Tr}(\rho A)}
+$$
+
+로 표현된다. Trace는 representation에 의존하지 않으므로 편리한 basis를 선택하여 계산할 수 있다.
+
+Density operator에는 ensemble에 대해 가능한 측정 결과를 결정하는 정보가 포함되어 있다. 서로 다른 방식으로 pure ensemble들을 혼합하더라도 동일한 density operator를 얻을 수 있다.
+
+### Properties of the Density Operator
+
+정의로부터 density operator는 Hermitian이다.
+
+$$
+\rho^\dagger=\rho.
+$$
+
+또한 임의의 ket $|\beta\rangle$에 대해
+
+$$
+\langle\beta|\rho|\beta\rangle
+=\sum_iw_i|\langle\beta|\alpha^{(i)}\rangle|^2\ge0
+$$
+
+이므로 positive semidefinite이다.
+
+Trace는
+
+$$
+\operatorname{Tr}\rho
+=\sum_iw_i\langle\alpha^{(i)}|\alpha^{(i)}\rangle
+=\sum_iw_i=1
+$$
+
+이다. 따라서 $\rho$의 eigenvalue $\lambda_k$는
+
+$$
+0\le\lambda_k\le1,\qquad\sum_k\lambda_k=1
+$$
+
+을 만족한다.
+
+### Pure and Mixed Ensembles
+
+Pure ensemble의 모든 구성원이 $|\alpha\rangle$으로 기술되면
+
+$$
+\rho=|\alpha\rangle\langle\alpha|.
+$$
+
+State ket의 normalization에 의해
+
+$$
+\rho^2=|\alpha\rangle\langle\alpha|\alpha\rangle
+\langle\alpha|=\rho
+$$
+
+이다. 즉, pure ensemble의 density operator는 idempotent이다.
+
+따라서 diagonal representation에서 density operator는
+
+$$
+\rho_{\mathrm{pure}}\doteq
+\operatorname{diag}(1,0,\ldots,0)
+$$
+
+의 형태를 갖는다.
+
+일반적인 density operator에 대해서는
+
+$$
+\operatorname{Tr}(\rho^2)=\sum_k\lambda_k^2
+\le\left(\sum_k\lambda_k\right)^2=1
+$$
+
+이며, equality가 성립하려면 하나의 eigenvalue만 1이고 나머지는 모두 0이어야 한다.
+
+따라서 pure ensemble과 mixed ensemble을 다음 조건으로 구분할 수 있다.
+
+$$
+\boxed{
+\begin{aligned}
+\operatorname{Tr}(\rho^2)&=1 &&\text{pure ensemble},\\
+\operatorname{Tr}(\rho^2)&<1 &&\text{mixed ensemble}.
+\end{aligned}
+}
+$$
+
+### Examples of Spin-1/2 Density Matrices
+
+$S_z$ eigenbasis에서 몇 가지 density matrix를 구성한다.
+
+**Example 1: Completely polarized beam with $S_z=+\hbar/2$**
+
+$$
+\rho=|+\rangle\langle+|
+\doteq\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$$
+
+**Example 2: Completely polarized beam with $S_x=\pm\hbar/2$**
+
+$$
+|S_x;\pm\rangle=\frac{|+\rangle\pm|-\rangle}{\sqrt2}
+$$
+
+이므로
+
+$$
+\rho=|S_x;\pm\rangle\langle S_x;\pm|
+\doteq\frac12
+\begin{pmatrix}1&\pm1\\\pm1&1\end{pmatrix}.
+$$
+
+두 예는 모두 pure ensemble이다. 두 번째 density matrix는 $S_z$ basis에서 off-diagonal elements를 갖지만 여전히 $\rho^2=\rho$를 만족한다.
+
+**Example 3: Unpolarized beam**
+
+Spin-up과 spin-down ensemble을 동일한 비율로 혼합하면
+
+$$
+\rho=\frac12|+\rangle\langle+|
++\frac12|-\rangle\langle-|
+=\frac12I.
+$$
+
+또한 $S_x$의 eigenstates를 동일한 비율로 혼합하더라도
+
+$$
+\frac12|S_x;+\rangle\langle S_x;+|
++\frac12|S_x;-\rangle\langle S_x;-|
+=\frac12I
+$$
+
+이다.
+
+따라서 동일한 mixed ensemble을 서로 다른 pure ensembles의 혼합으로 표현할 수 있다.
+
+Pauli matrix의 trace가 영이므로
+
+$$
+[S_i]=\operatorname{Tr}(\rho S_i)
+=\frac{\hbar}{4}\operatorname{Tr}\sigma_i=0.
+$$
+
+즉, 특정한 spin orientation이 선호되지 않는다.
+
+**Example 4: Partially polarized beam**
+
+$S_z=+\hbar/2$ ensemble과 $S_x=+\hbar/2$ ensemble을 75:25의 비율로 혼합하자.
+
+$$
+\begin{aligned}
+\rho
+&=\frac34|+\rangle\langle+|
++\frac14|S_x;+\rangle\langle S_x;+|\\
+&\doteq\frac18\begin{pmatrix}7&1\\1&1\end{pmatrix}.
+\end{aligned}
+$$
+
+이에 대해
+
+$$
+[S_x]=\frac{\hbar}{8},\qquad
+[S_y]=0,\qquad
+[S_z]=\frac{3\hbar}{8}
+$$
+
+이다.
+
+이와 같이 spin-$1/2$의 density operator는 Hermiticity와 unit trace 조건에 의해 세 개의 독립적인 실수 parameter로 기술된다. 이 세 parameter는 $[S_x]$, $[S_y]$, $[S_z]$로 선택할 수 있다.
+
+## 3.4.3 Time Evolution of Ensembles
+
+시각 $t_0$에서 density operator가
+
+$$
+\rho(t_0)=\sum_iw_i
+|\alpha^{(i)},t_0\rangle\langle\alpha^{(i)},t_0|
+$$
+
+라고 하자.
+
+Ensemble에 대해 외부의 측정이나 상태 준비 과정이 추가로 개입하지 않으면 fractional population $w_i$는 유지되며, 각 state ket은 Schrödinger equation에 따라 시간발전한다.
+
+따라서
+
+$$
+\boxed{
+\rho(t)=\mathcal U(t,t_0)\rho(t_0)\mathcal U^\dagger(t,t_0)
+}
+$$
+
+이다.
+
+각 state ket과 bra의 운동방정식을 이용하면
+
+$$
+\begin{aligned}
+i\hbar\frac{\partial\rho}{\partial t}
+&=\sum_iw_i\left(
+H|\alpha^{(i)},t\rangle\langle\alpha^{(i)},t|
+-|\alpha^{(i)},t\rangle\langle\alpha^{(i)},t|H
+\right)\\
+&=H\rho-\rho H.
+\end{aligned}
+$$
+
+따라서 density operator의 equation of motion은
+
+$$
+\boxed{
+i\hbar\frac{\partial\rho}{\partial t}
+=[H,\rho]=-[\rho,H]
+}
+$$
+
+이다.
+
+이 관계는 Heisenberg equation of motion과 유사한 형태를 갖지만 commutator의 순서가 반대이다.
+
+Density operator는 여기서 Heisenberg picture의 observable이 아니라 시간에 따라 변화하는 Schrödinger picture의 state ket과 bra로 구성되기 때문이다.
+
+### Relation to Classical Statistical Mechanics
+
+고전적인 phase-space density $\rho_{\mathrm{cl}}(q,p,t)$의 시간 변화에 대한 Liouville equation은
+
+$$
+\frac{\partial\rho_{\mathrm{cl}}}{\partial t}
+=-\{\rho_{\mathrm{cl}},H\}_{\mathrm{PB}}
+$$
+
+이다.
+
+이는 앞의 density operator equation과 대응한다. 또한 고전적인 ensemble average는
+
+$$
+A_{\mathrm{average}}
+=\frac{\int d\Gamma\,\rho_{\mathrm{cl}}(q,p)A(q,p)}
+{\int d\Gamma\,\rho_{\mathrm{cl}}(q,p)}
+$$
+
+로 주어지며, 양자역학의 $\operatorname{Tr}(\rho A)$에 대응한다.
+
+## 3.4.4 Continuum Generalizations
+
+지금까지는 discrete basis를 중심으로 density matrix를 표현하였다. 동일한 formalism을 continuous basis에도 적용할 수 있다.
+
+Position representation에서 density operator의 matrix element는 두 위치를 독립적인 변수로 갖는 함수이다.
+
+$$
+\begin{aligned}
+\rho(\mathbf x'',\mathbf x')
+&\equiv\langle\mathbf x''|\rho|\mathbf x'\rangle\\
+&=\sum_iw_i\psi_i(\mathbf x'')
+\psi_i^*(\mathbf x'),
+\end{aligned}
+$$
+
+여기서 $\psi_i(\mathbf x')=\langle\mathbf x'|\alpha^{(i)}\rangle$이다.
+
+Ensemble average는
+
+$$
+[A]=\int d^3x'\int d^3x''\,
+\rho(\mathbf x'',\mathbf x')
+\langle\mathbf x'|A|\mathbf x''\rangle
+$$
+
+로 표현된다.
+
+특히 diagonal element는
+
+$$
+\rho(\mathbf x',\mathbf x')
+=\sum_iw_i|\psi_i(\mathbf x')|^2
+$$
+
+이므로 ensemble의 위치에 대한 probability density에 해당한다. Normalization condition은
+
+$$
+\int d^3x'\,\rho(\mathbf x',\mathbf x')=1
+$$
+
+이다.
+
+Continuous basis에서도 같은 density operator를 서로 다른 pure ensembles의 혼합으로 표현할 수 있다. 원서에서는 실제 particle beam을 plane-wave states의 혼합 또는 wave-packet states의 혼합으로 기술하는 경우를 예로 든다.
+
+## 3.4.5 Quantum Statistical Mechanics
+
+Density operator formalism을 이용하면 thermal equilibrium에 놓인 ensemble을 기술할 수 있다.
+
+### Entropy of an Ensemble
+
+$N$차원의 ket space에서 완전히 random한 ensemble은 모든 orthonormal basis state가 동일한 비율로 포함된 ensemble이다. 따라서
+
+$$
+\rho_{\mathrm{random}}=\frac1NI.
+$$
+
+반면 pure ensemble의 eigenvalue는 하나만 1이고 나머지는 모두 영이다.
+
+원서에서는 이 두 경우의 차이를 정량적으로 기술하기 위해
+
+$$
+\boxed{\sigma=-\operatorname{Tr}(\rho\ln\rho)}
+$$
+
+를 정의한다.
+
+Density operator의 diagonal representation을 이용하면
+
+$$
+\sigma=-\sum_k\lambda_k\ln\lambda_k
+$$
+
+이며, $\lambda_k=0$인 항은 $-\lambda_k\ln\lambda_k\to0$의 극한으로 정의한다.
+
+Pure ensemble에 대해서는
+
+$$
+\sigma_{\mathrm{pure}}=0
+$$
+
+이고, 완전히 random한 ensemble에 대해서는
+
+$$
+\sigma_{\mathrm{random}}
+=-N\frac1N\ln\frac1N=\ln N
+$$
+
+이다.
+
+Quantum statistical mechanics에서 entropy는
+
+$$
+S=k_B\sigma=-k_B\operatorname{Tr}(\rho\ln\rho)
+$$
+
+로 주어진다.
+
+### Canonical Ensemble
+
+Thermal equilibrium에서는 내부 에너지의 평균값이 주어진 상태에서 entropy가 최대가 된다고 가정한다.
+
+시간에 무관한 Hamiltonian 아래에서 equilibrium density operator는
+
+$$
+\frac{\partial\rho}{\partial t}=0
+$$
+
+이므로
+
+$$
+[H,\rho]=0
+$$
+
+이다.
+
+따라서 Hamiltonian과 density operator를 동시에 대각화하는 basis를 선택할 수 있다.
+
+$$
+H|k\rangle=E_k|k\rangle,\qquad
+\rho|k\rangle=p_k|k\rangle.
+$$
+
+이때 entropy를 최대화하는 문제는
+
+$$
+\sigma=-\sum_kp_k\ln p_k
+$$
+
+에 대해 다음 두 constraint를 부과하는 것이다.
+
+$$
+\sum_kp_k=1,\qquad
+\sum_kp_kE_k=U.
+$$
+
+여기서 $U=[H]$는 internal energy이다.
+
+Lagrange multipliers $\beta,\gamma$를 도입하여
+
+$$
+\delta\left[
+-\sum_kp_k\ln p_k
+-\beta\left(\sum_kp_kE_k-U\right)
+-\gamma\left(\sum_kp_k-1\right)
+\right]=0
+$$
+
+을 요구하면
+
+$$
+\ln p_k+1+\beta E_k+\gamma=0
+$$
+
+이다. 따라서 $p_k=e^{-\beta E_k-\gamma-1}$이며 normalization으로부터
+
+$$
+\boxed{p_k=\frac{e^{-\beta E_k}}{Z}}
+$$
+
+를 얻는다. 여기서 partition function은
+
+$$
+Z=\sum_ke^{-\beta E_k}=\operatorname{Tr}(e^{-\beta H})
+$$
+
+이다. Degeneracy가 존재할 경우 서로 다른 energy eigenstate를 각각 포함해야 한다.
+
+따라서 canonical ensemble의 density operator는
+
+$$
+\boxed{\rho=\frac{e^{-\beta H}}{Z}}
+$$
+
+이고 $\beta=1/(k_BT)$이다.
+
+### Ensemble Averages in Thermal Equilibrium
+
+임의의 observable $A$에 대한 canonical ensemble average는
+
+$$
+[A]=\frac{\operatorname{Tr}(e^{-\beta H}A)}{Z}
+=\frac{\sum_ke^{-\beta E_k}\langle k|A|k\rangle}
+{\sum_ke^{-\beta E_k}}
+$$
+
+이다.
+
+특히 internal energy는
+
+$$
+U=\frac{\sum_kE_ke^{-\beta E_k}}{Z}
+=-\frac{\partial\ln Z}{\partial\beta}.
+$$
+
+유한차원 ket space에서 high-temperature limit $\beta\to0$을 취하면
+
+$$
+\rho\to\frac1NI
+$$
+
+이다. Low-temperature limit $\beta\to\infty$에서는 가장 낮은 에너지의 상태만 populate된다. 원서의 pure-ensemble limit는 ground state가 하나인 경우에 해당한다.
+
+### Example: Spin-1/2 Systems in a Magnetic Field
+
+3.2절에서 고려한 Hamiltonian
+
+$$
+H=\omega S_z
+$$
+
+을 갖는 spin-$1/2$ systems의 canonical ensemble을 생각하자. 두 energy eigenvalue는
+
+$$
+E_\pm=\pm\frac{\hbar\omega}{2}
+$$
+
+이다.
+
+따라서
+
+$$
+Z=e^{-\beta\hbar\omega/2}
++e^{\beta\hbar\omega/2}
+=2\cosh\frac{\beta\hbar\omega}{2}
+$$
+
+이며 density matrix는
+
+$$
+\rho\doteq\frac1Z
+\begin{pmatrix}
+e^{-\beta\hbar\omega/2}&0\\
+0&e^{\beta\hbar\omega/2}
+\end{pmatrix}.
+$$
+
+이에 대해
+
+$$
+[S_x]=[S_y]=0
+$$
+
+이고
+
+$$
+\begin{aligned}
+[S_z]
+&=\frac{\hbar}{2Z}
+\left(e^{-\beta\hbar\omega/2}
+-e^{\beta\hbar\omega/2}\right)\\
+&=-\frac{\hbar}{2}
+\tanh\frac{\beta\hbar\omega}{2}.
+\end{aligned}
+$$
+
+원서의 Gaussian unit convention에서 전자에 대한 magnetic moment의 $z$ component는 $\mu_z=eS_z/(m_ec)$이고, $\omega=|e|B/(m_ec)$이다.
+
+따라서 원서에서 $[\mu_z]=\chi B$로 정의한 paramagnetic susceptibility는
+
+$$
+\chi=\frac{|e|\hbar}{2m_ecB}
+\tanh\frac{\beta\hbar\omega}{2}
+$$
+
+이다. 이 예는 개별 spin state의 expectation value와 각 energy eigenstate의 thermal population을 density operator를 통해 함께 고려할 수 있음을 보여준다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.4.
