@@ -1,0 +1,564 @@
+---
+title: "3.5 Eigenvalues and Eigenstates of Angular Momentum"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.5"
+order: 305
+number-sections: false
+---
+
+앞 절까지는 주로 spin-$1/2$ system을 대상으로 회전의 성질을 살펴보았다. 이 절에서는 angular momentum의 fundamental commutation relations로부터 일반적인 angular momentum eigenvalue와 eigenket을 구성하고, 이에 대한 rotation operator의 matrix representation을 구한다.
+
+## 3.5.1 Commutation Relations and the Ladder Operators
+
+3.1절에서 angular momentum을 infinitesimal rotation의 generator로 정의하고 다음의 commutation relations를 얻었다.
+
+$$
+[J_i,J_j]=i\hbar\epsilon_{ijk}J_k.
+$$
+
+Angular momentum의 제곱에 해당하는 연산자를
+
+$$
+J^2\equiv J_x^2+J_y^2+J_z^2
+$$
+
+로 정의하자.
+
+### Simultaneous Eigenkets of $J^2$ and $J_z$
+
+Commutation relations를 이용하면 $J^2$가 모든 angular momentum component와 교환함을 보일 수 있다.
+
+예를 들어
+
+$$
+\begin{aligned}
+[J^2,J_z]
+&=J_x[J_x,J_z]+[J_x,J_z]J_x\\
+&\quad+J_y[J_y,J_z]+[J_y,J_z]J_y\\
+&=-i\hbar(J_xJ_y+J_yJ_x)
++i\hbar(J_yJ_x+J_xJ_y)\\
+&=0.
+\end{aligned}
+$$
+
+나머지 성분에 대해서도 순환 치환을 적용하면
+
+$$
+\boxed{[J^2,J_i]=0}
+$$
+
+이다.
+
+따라서 $J^2$와 angular momentum의 한 성분을 동시에 대각화할 수 있다. 관례적으로 그 성분으로 $J_z$를 선택한다. 아직 가능한 eigenvalue를 알지 못하므로 각각을 $a,b$로 나타내면
+
+$$
+J^2|a,b\rangle=a|a,b\rangle,\qquad
+J_z|a,b\rangle=b|a,b\rangle
+$$
+
+이다.
+
+### Ladder Operators
+
+$J_x$와 $J_y$ 대신 다음의 non-Hermitian operators를 도입한다.
+
+$$
+\boxed{J_\pm=J_x\pm iJ_y}
+$$
+
+이때 $J_+^\dagger=J_-$이며 fundamental commutation relations로부터
+
+$$
+[J_+,J_-]=2\hbar J_z,\qquad
+[J_z,J_\pm]=\pm\hbar J_\pm
+$$
+
+을 얻는다. 또한
+
+$$
+[J^2,J_\pm]=0.
+$$
+
+$J_\pm$를 simultaneous eigenket에 작용시킨 뒤 $J_z$를 작용시키면
+
+$$
+\begin{aligned}
+J_z(J_\pm|a,b\rangle)
+&=([J_z,J_\pm]+J_\pm J_z)|a,b\rangle\\
+&=(b\pm\hbar)J_\pm|a,b\rangle.
+\end{aligned}
+$$
+
+한편
+
+$$
+J^2(J_\pm|a,b\rangle)
+=aJ_\pm|a,b\rangle.
+$$
+
+따라서 $J_\pm|a,b\rangle$가 null ket이 아니라면 이는 $J^2$에 대해 동일한 eigenvalue $a$를 가지며, $J_z$의 eigenvalue는 각각 $\hbar$만큼 증가하거나 감소한다.
+
+$$
+J_\pm|a,b\rangle=c_\pm|a,b\pm\hbar\rangle.
+$$
+
+이를 ladder operator라 부르며, $J_+$와 $J_-$를 각각 raising operator와 lowering operator라 한다.
+
+### Relation to Other Operators
+
+이러한 commutator의 구조는 앞서 다룬 translation operator와 harmonic oscillator의 ladder operator에서도 나타났다.
+
+$$
+[x_i,\mathcal J(\mathbf l)]=l_i\mathcal J(\mathbf l),
+$$
+
+$$
+[N,a^\dagger]=a^\dagger,\qquad [N,a]=-a.
+$$
+
+각각 위치의 eigenvalue를 $l_i$만큼 변화시키거나 number eigenvalue를 한 단위만큼 변화시킨다. Angular momentum의 ladder operator도 같은 대수적 구조를 갖는다.
+
+## 3.5.2 Eigenvalues of $J^2$ and $J_z$
+
+Ladder operator를 반복 적용하면 $J^2$의 eigenvalue를 유지하면서 $J_z$의 eigenvalue를 변화시킬 수 있다. 가능한 eigenvalue가 어떤 조건을 만족해야 하는지 살펴본다.
+
+### Bounds on the Eigenvalue of $J_z$
+
+Ladder operators의 정의로부터
+
+$$
+J^2-J_z^2
+=\frac12(J_+J_-+J_-J_+)
+=\frac12(J_+J_+^\dagger+J_+^\dagger J_+)
+$$
+
+이다.
+
+임의의 정규화된 simultaneous eigenket에 대해
+
+$$
+\begin{aligned}
+a-b^2
+&=\langle a,b|J^2-J_z^2|a,b\rangle\\
+&=\frac12\left(
+\|J_-|a,b\rangle\|^2+
+\|J_+|a,b\rangle\|^2
+\right)\ge0.
+\end{aligned}
+$$
+
+따라서
+
+$$
+a\ge b^2.
+$$
+
+고정된 $a$에 대해 $b$는 유한한 범위에 존재해야 한다. 그러나 $J_\pm$를 한 번 적용할 때마다 $b$는 $\pm\hbar$만큼 변화하므로 raising 및 lowering 과정은 반드시 종료되어야 한다.
+
+### Highest and Lowest Eigenvalues
+
+고정된 $a$에 대해 ladder의 가장 높은 eigenvalue를 $b_{\max}$라 하면
+
+$$
+J_+|a,b_{\max}\rangle=0.
+$$
+
+따라서
+
+$$
+J_-J_+|a,b_{\max}\rangle=0.
+$$
+
+Ladder operators의 곱을 전개하면
+
+$$
+J_-J_+=J^2-J_z^2-\hbar J_z
+$$
+
+이므로
+
+$$
+(a-b_{\max}^2-\hbar b_{\max})
+|a,b_{\max}\rangle=0.
+$$
+
+이로부터
+
+$$
+a=b_{\max}(b_{\max}+\hbar)
+$$
+
+를 얻는다.
+
+마찬가지로 가장 낮은 eigenvalue에서는
+
+$$
+J_-|a,b_{\min}\rangle=0
+$$
+
+이고,
+
+$$
+J_+J_-=J^2-J_z^2+\hbar J_z
+$$
+
+이므로
+
+$$
+a=b_{\min}(b_{\min}-\hbar).
+$$
+
+두 결과를 비교하면
+
+$$
+(b_{\max}+b_{\min})
+(b_{\max}-b_{\min}+\hbar)=0.
+$$
+
+$b_{\max}\ge b_{\min}$이므로
+
+$$
+b_{\max}=-b_{\min}.
+$$
+
+### Quantization of Angular Momentum
+
+Ladder의 가장 낮은 eigenket에 $J_+$를 유한한 횟수 $n$만큼 적용하여 가장 높은 eigenket에 도달할 수 있다.
+
+$$
+b_{\max}=b_{\min}+n\hbar,
+\qquad n=0,1,2,\ldots.
+$$
+
+따라서
+
+$$
+b_{\max}=\frac{n\hbar}{2}.
+$$
+
+Dimensionless quantum number $j$를
+
+$$
+j\equiv\frac{b_{\max}}{\hbar}=\frac n2
+$$
+
+로 정의하면 가능한 값은
+
+$$
+j=0,\frac12,1,\frac32,\ldots
+$$
+
+이다. 한편 $J^2$의 eigenvalue는
+
+$$
+a=b_{\max}(b_{\max}+\hbar)
+=\hbar^2j(j+1).
+$$
+
+또 다른 dimensionless quantum number $m$을 $b=m\hbar$로 정의하면 주어진 $j$에 대해
+
+$$
+m=-j,-j+1,\ldots,j-1,j
+$$
+
+이다. 가능한 $m$의 수는 $2j+1$이다.
+
+이에 따라 simultaneous eigenket을 $|j,m\rangle$으로 나타내면
+
+$$
+\boxed{
+\begin{aligned}
+J^2|j,m\rangle&=\hbar^2j(j+1)|j,m\rangle,\\
+J_z|j,m\rangle&=\hbar m|j,m\rangle.
+\end{aligned}
+}
+$$
+
+이 결과를 얻는 데 특정한 angular momentum의 형태나 wave function은 필요하지 않았다. Angular momentum의 양자화는 회전의 generator들이 만족하는 fundamental commutation relations로부터 도출된다.
+
+## 3.5.3 Matrix Elements of Angular-Momentum Operators
+
+이하에서는 정규화된 angular momentum eigenket을 고려한다. 동일한 $j$에 해당하는 독립적인 multiplet이 여러 개 존재하는 경우에는 추가적인 label이 필요하지만, 여기서는 원서와 같이 이를 생략한다.
+
+$J^2$와 $J_z$의 matrix element는 각각
+
+$$
+\begin{aligned}
+\langle j',m'|J^2|j,m\rangle
+&=\hbar^2j(j+1)\delta_{j'j}\delta_{m'm},\\
+\langle j',m'|J_z|j,m\rangle
+&=\hbar m\delta_{j'j}\delta_{m'm}.
+\end{aligned}
+$$
+
+이다.
+
+### Matrix Elements of Ladder Operators
+
+앞 절의 ladder relation을
+
+$$
+J_+|j,m\rangle=c_{jm}^{(+)}|j,m+1\rangle
+$$
+
+으로 나타낸다. Norm을 계산하면
+
+$$
+\begin{aligned}
+|c_{jm}^{(+)}|^2
+&=\langle j,m|J_-J_+|j,m\rangle\\
+&=\langle j,m|J^2-J_z^2-\hbar J_z|j,m\rangle\\
+&=\hbar^2[j(j+1)-m(m+1)]\\
+&=\hbar^2(j-m)(j+m+1).
+\end{aligned}
+$$
+
+따라서 eigenket의 상대적인 phase를 적절히 선택하여 $c_{jm}^{(+)}$를 real and nonnegative로 놓으면
+
+$$
+\boxed{
+J_+|j,m\rangle
+=\hbar\sqrt{(j-m)(j+m+1)}|j,m+1\rangle
+}
+$$
+
+이다.
+
+$J_-$에 대해서도 동일하게 norm을 계산하거나 $J_-=J_+^\dagger$를 이용하면
+
+$$
+\boxed{
+J_-|j,m\rangle
+=\hbar\sqrt{(j+m)(j-m+1)}|j,m-1\rangle
+}
+$$
+
+을 얻는다.
+
+$m=j$ 또는 $m=-j$에서는 각각 $J_+|j,j\rangle=0$, $J_-|j,-j\rangle=0$이다.
+
+따라서 일반적인 matrix element는
+
+$$
+\boxed{
+\langle j',m'|J_\pm|j,m\rangle
+=\hbar\sqrt{(j\mp m)(j\pm m+1)}
+\delta_{j'j}\delta_{m',m\pm1}
+}
+$$
+
+이다.
+
+$J_x$와 $J_y$는
+
+$$
+J_x=\frac{J_++J_-}{2},\qquad
+J_y=\frac{J_+-J_-}{2i}
+$$
+
+로부터 구성할 수 있다. 이 phase convention에서 $J_x$의 matrix element는 실수이며 $J_y$의 matrix element는 순허수이다.
+
+## 3.5.4 Representations of the Rotation Operator
+
+Angular momentum operator의 matrix element를 구하였으므로 이제 임의의 rotation operator의 matrix representation을 구성할 수 있다.
+
+회전축 $\hat{\mathbf n}$ 및 회전각 $\phi$로 지정되는 회전에 대해
+
+$$
+\mathcal D(R)=\exp\left(
+-\frac{i\phi}{\hbar}\mathbf J\cdot\hat{\mathbf n}
+\right)
+$$
+
+이다.
+
+### Fixed-$j$ Subspace
+
+$J^2$는 모든 $J_i$와 교환하므로 rotation operator와도 교환한다.
+
+$$
+[J^2,\mathcal D(R)]=0.
+$$
+
+따라서
+
+$$
+J^2\mathcal D(R)|j,m\rangle
+=\hbar^2j(j+1)\mathcal D(R)|j,m\rangle.
+$$
+
+즉, 회전에 의해 $j$는 유지되지만 $m$은 일반적으로 유지되지 않는다.
+
+고정된 $j$에 대해 rotation operator의 matrix elements를
+
+$$
+\boxed{
+D_{m'm}^{(j)}(R)
+=\langle j,m'|\mathcal D(R)|j,m\rangle
+}
+$$
+
+로 정의한다. 이를 Wigner functions라고도 한다.
+
+회전된 state ket은
+
+$$
+\mathcal D(R)|j,m\rangle
+=\sum_{m'=-j}^{j}
+|j,m'\rangle D_{m'm}^{(j)}(R)
+$$
+
+로 전개할 수 있다.
+
+따라서 $D_{m'm}^{(j)}(R)$는 초기 상태 $|j,m\rangle$을 회전시킨 뒤 $|j,m'\rangle$에서 발견할 probability amplitude이다.
+
+### Irreducible Representations
+
+고정된 $j$에 대해 $2j+1$개의 eigenket은 회전에 대해 닫힌 subspace를 구성한다. Rotation operator의 matrix representation은 $(2j+1)\times(2j+1)$ matrix이다.
+
+서로 다른 $j$의 상태들을 포함하는 전체 ket space에서는 rotation operator를 적절한 basis에서 block-diagonal form으로 나타낼 수 있다.
+
+$$
+D(R)\doteq
+\begin{pmatrix}
+D^{(j_1)}(R)&0&\cdots\\
+0&D^{(j_2)}(R)&\cdots\\
+\vdots&\vdots&\ddots
+\end{pmatrix}.
+$$
+
+각각의 고정된 $j$에 해당하는 block은 모든 회전에 대해 동시에 더 작은 block으로 분해할 수 없다. 따라서 $D^{(j)}(R)$를 $(2j+1)$-dimensional irreducible representation이라 한다.
+
+각 representation에서 rotation operator의 composition과 inverse는 matrix multiplication 및 Hermitian conjugation으로 구현된다.
+
+$$
+\sum_{m'}
+D_{m''m'}^{(j)}(R_1)
+D_{m'm}^{(j)}(R_2)
+=D_{m''m}^{(j)}(R_1R_2),
+$$
+
+$$
+D_{m'm}^{(j)}(R^{-1})
+=D_{mm'}^{(j)*}(R).
+$$
+
+여기서 half-integer $j$에 대해서는 3.3절에서 확인한 $SU(2)$와 $SO(3)$ 사이의 two-to-one correspondence를 고려하여 rotation operator의 부호를 일관되게 선택해야 한다.
+
+### Euler Angles and Wigner Matrices
+
+3.3절의 Euler angle convention에 따라
+
+$$
+\mathcal D(\alpha,\beta,\gamma)
+=e^{-iJ_z\alpha/\hbar}
+e^{-iJ_y\beta/\hbar}
+e^{-iJ_z\gamma/\hbar}.
+$$
+
+$J_z$는 선택된 basis에서 대각화되어 있으므로
+
+$$
+\begin{aligned}
+D_{m'm}^{(j)}(\alpha,\beta,\gamma)
+&=\langle j,m'|
+e^{-iJ_z\alpha/\hbar}
+e^{-iJ_y\beta/\hbar}
+e^{-iJ_z\gamma/\hbar}|j,m\rangle\\
+&=e^{-im'\alpha}
+\langle j,m'|e^{-iJ_y\beta/\hbar}|j,m\rangle
+e^{-im\gamma}.
+\end{aligned}
+$$
+
+중간 회전의 matrix element를
+
+$$
+\boxed{
+d_{m'm}^{(j)}(\beta)
+\equiv\langle j,m'|
+e^{-iJ_y\beta/\hbar}|j,m\rangle
+}
+$$
+
+로 정의하면
+
+$$
+\boxed{
+D_{m'm}^{(j)}(\alpha,\beta,\gamma)
+=e^{-i(m'\alpha+m\gamma)}
+d_{m'm}^{(j)}(\beta)
+}
+$$
+
+이다.
+
+즉, 첫 번째와 마지막의 $z$축 회전은 phase factor만 제공하고 서로 다른 $m$의 상태들을 혼합하는 것은 중간의 $y$축 회전이다.
+
+### Example: $j=1/2$
+
+3.3절에서 이미 구한 결과는 $m=1/2,-1/2$ 순서의 basis에서
+
+$$
+d^{(1/2)}(\beta)=
+\begin{pmatrix}
+\cos(\beta/2)&-\sin(\beta/2)\\
+\sin(\beta/2)&\cos(\beta/2)
+\end{pmatrix}
+$$
+
+이다.
+
+### Example: $j=1$
+
+이번에는 $m=1,0,-1$ 순서로 basis를 정한다. Ladder operator의 matrix elements를 이용하면
+
+$$
+J_y^{(1)}=\frac{\hbar}{\sqrt2}
+\begin{pmatrix}
+0&-i&0\\
+i&0&-i\\
+0&i&0
+\end{pmatrix}.
+$$
+
+$j=1/2$의 경우와 달리 $(J_y^{(1)})^2$는 identity 및 $J_y^{(1)}$만으로 표현할 수 없다.
+
+그러나
+
+$$
+\left(\frac{J_y^{(1)}}{\hbar}\right)^3
+=\frac{J_y^{(1)}}{\hbar}
+$$
+
+이므로 exponential series의 고차항들을 제곱항 및 일차항으로 정리할 수 있다.
+
+$$
+e^{-iJ_y^{(1)}\beta/\hbar}
+=I-\left(\frac{J_y^{(1)}}{\hbar}\right)^2
+(1-\cos\beta)
+-i\frac{J_y^{(1)}}{\hbar}\sin\beta.
+$$
+
+Matrix multiplication을 수행하면
+
+$$
+\boxed{
+d^{(1)}(\beta)=
+\begin{pmatrix}
+\dfrac{1+\cos\beta}{2}&-\dfrac{\sin\beta}{\sqrt2}
+&\dfrac{1-\cos\beta}{2}\\[5pt]
+\dfrac{\sin\beta}{\sqrt2}&\cos\beta
+&-\dfrac{\sin\beta}{\sqrt2}\\[5pt]
+\dfrac{1-\cos\beta}{2}&\dfrac{\sin\beta}{\sqrt2}
+&\dfrac{1+\cos\beta}{2}
+\end{pmatrix}
+}
+$$
+
+이다.
+
+이러한 방식으로 임의의 $j$에 대해 angular momentum matrix를 구성한 뒤 rotation matrix를 구할 수 있다. 다만 $j$가 증가할수록 matrix exponential의 직접 계산은 복잡해진다. 원서에서는 일반적인 $j$에 대한 보다 효율적인 계산법은 여기서 다루지 않는다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.5.
