@@ -1,0 +1,322 @@
+---
+title: "3.10 Spin Correlation Measurements and Bell's Inequality"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.10"
+order: 310
+number-sections: false
+---
+
+3.8절에서 두 spin-$1/2$ 입자의 angular momenta를 결합하여 singlet 및 triplet states를 구성하였다. 이 절에서는 spin-singlet state의 measurement correlation을 이용하여 quantum mechanics와 local hidden-variable model의 예측을 비교한다.
+
+## 3.10.1 Correlations in Spin-Singlet States
+
+두 spin-$1/2$ 입자의 spin-singlet state는
+
+$$
+|\Psi_0\rangle=\frac1{\sqrt2}
+(|\hat{\mathbf z}+;\hat{\mathbf z}-\rangle-
+|\hat{\mathbf z}-;\hat{\mathbf z}+\rangle)
+$$
+
+이다. 세미콜론 앞뒤는 각각 particle 1과 particle 2의 spin state를 나타낸다.
+
+이 상태는 total spin이 영인 상태이다.
+
+$$
+S^2|\Psi_0\rangle=0,\qquad
+S_z|\Psi_0\rangle=0.
+$$
+
+### Measurements along the Same Axis
+
+Observer A가 particle 1의 $S_z$를 측정하고 observer B가 particle 2의 $S_z$를 측정한다고 하자.
+
+각 입자에 대한 측정 결과는 확률적으로 결정된다. A가 얻을 수 있는 두 결과의 확률은 각각 $1/2$이다. 그러나 A가 양의 결과를 얻었다면 B는 반드시 음의 결과를 얻는다. 반대의 경우에도 동일하다.
+
+$$
+P(+,+)=P(-,-)=0,\qquad
+P(+,-)=P(-,+)=\frac12.
+$$
+
+이러한 perfect anticorrelation은 입자들이 공간적으로 멀리 떨어져 상호작용하지 않더라도 spin-singlet state가 유지되는 한 존재한다.
+
+### Measurements along Different Axes
+
+Spin-singlet state의 중요한 성질은 특정한 quantization axis를 선호하지 않는다는 것이다.
+
+$S_x$와 $S_z$ eigenkets 사이의 관계는
+
+$$
+|\hat{\mathbf x}\pm\rangle
+=\frac1{\sqrt2}
+(|\hat{\mathbf z}+\rangle\pm|\hat{\mathbf z}-\rangle)
+$$
+
+이다. 이를 singlet state에 대입하면
+
+$$
+|\Psi_0\rangle=\frac1{\sqrt2}
+(|\hat{\mathbf x}-;\hat{\mathbf x}+\rangle-
+|\hat{\mathbf x}+;\hat{\mathbf x}-\rangle).
+$$
+
+전체 부호를 제외하면 $z$축을 quantization axis로 선택했을 때와 동일한 구조를 갖는다.
+
+A가 $S_z$를 측정하고 B가 $S_x$를 측정한다면, A의 결과가 주어지더라도 B의 두 결과는 동일한 확률로 나타난다. 반면 두 observer가 모두 $S_x$를 측정한다면 perfect anticorrelation이 나타난다.
+
+| A의 측정 | B의 측정 | Correlation |
+|---|---|---|
+| $S_z$ | $S_z$ | Perfect anticorrelation |
+| $S_x$ | $S_x$ | Perfect anticorrelation |
+| $S_z$ | $S_x$ | Uncorrelated |
+| $S_x$ | $S_z$ | Uncorrelated |
+
+A가 측정하지 않는 경우에도 B의 각 결과는 $1/2$의 확률로 나타난다.
+
+### Interpretation of the Correlation
+
+고전적인 두 물체가 서로 반대되는 값을 가지고 있다는 가정은 하나의 고정된 측정축에 대한 anticorrelation을 설명할 수 있다. 그러나 quantum mechanics에서는 observer가 서로 다른 측정축을 선택할 수 있으며, 그 선택에 따라 joint probability가 달라진다.
+
+원서에서는 orthodox interpretation에 따라 measurement를 전체 composite system에 대한 selection 또는 filtration으로 설명한다.
+
+예를 들어 A가 $S_{1z}=+\hbar/2$를 얻으면 singlet state에서
+
+$$
+|\hat{\mathbf z}+;\hat{\mathbf z}-\rangle
+$$
+
+에 해당하는 성분이 선택된다. 이후 B가 $S_{2z}$를 측정하면 음의 결과를 확실하게 얻는다.
+
+이러한 correlation은 composite system의 state ket에 의해 기술된다. 개별 입자에 대한 측정 결과의 상관관계와 한 observer가 다른 observer의 측정 결과를 제어할 수 있는지는 별개의 문제이다.
+
+## 3.10.2 Einstein's Locality Principle and Bell's Inequality
+
+Einstein은 공간적으로 분리된 두 계 중 하나에 대해 수행하는 조작이 다른 계의 물리적 실재를 결정해서는 안 된다는 locality principle을 제시하였다.
+
+이 문제는 Einstein–Podolsky–Rosen (EPR) paradox와 관련된다. 원래 EPR 논문에서는 position 및 momentum을 사용하였으며, 원서에서 다루는 spin system을 이용한 formulation은 Bohm에 의한 것이다.
+
+Quantum mechanics의 probabilistic nature가 아직 지정되지 않은 hidden variables에서 비롯된다고 가정할 수도 있다. Bell의 중요한 결과는 locality를 만족하는 이러한 대안적 설명과 quantum mechanics의 예측을 실험적으로 구분할 수 있다는 것이다.
+
+### Predetermined Measurement Outcomes
+
+원서에서는 Wigner가 제안한 단순한 model을 이용한다.
+
+예를 들어 하나의 입자가 $(\hat{\mathbf z}+,\hat{\mathbf x}-)$라는 type에 속한다고 가정한다. 이는 다음의 두 가정을 나타낸다.
+
+- $S_z$를 측정하면 반드시 양의 결과를 얻는다.
+- $S_x$를 측정하면 반드시 음의 결과를 얻는다.
+
+두 noncommuting observables를 동시에 측정할 수 있다고 주장하는 것은 아니다. 어떤 측정을 선택하더라도 그 결과가 미리 정해져 있다고 가정하는 것이다.
+
+Singlet state의 perfect anticorrelation을 재현하려면 particle 2에는 particle 1의 각 측정축에 대해 반대되는 값이 할당되어야 한다.
+
+Locality assumption에 의해 A의 결과는 B가 어떤 측정축을 선택하는지에 의존하지 않으며, B의 결과도 A의 선택에 의존하지 않는다.
+
+두 측정축만 고려할 경우 네 가지 가능한 type에 동일한 population을 할당하여 앞 소절의 correlation을 재현할 수 있다. 따라서 그 결과만으로는 이 model과 quantum mechanics를 구분할 수 없다.
+
+### Three Measurement Directions
+
+이제 일반적으로 서로 직교하지 않는 세 측정축 $\hat{\mathbf a},\hat{\mathbf b},\hat{\mathbf c}$를 고려한다.
+
+각 particle pair의 가능한 type을 다음과 같이 분류한다. 각 부호의 순서는 $\hat{\mathbf a},\hat{\mathbf b},\hat{\mathbf c}$이다.
+
+| Population | Particle 1 | Particle 2 |
+|---|---|---|
+| $N_1$ | $(+,+,+)$ | $(-,-,-)$ |
+| $N_2$ | $(+,+,-)$ | $(-,-,+)$ |
+| $N_3$ | $(+,-,+)$ | $(-,+,-)$ |
+| $N_4$ | $(+,-,-)$ | $(-,+,+)$ |
+| $N_5$ | $(-,+,+)$ | $(+,-,-)$ |
+| $N_6$ | $(-,+,-)$ | $(+,-,+)$ |
+| $N_7$ | $(-,-,+)$ | $(+,+,-)$ |
+| $N_8$ | $(-,-,-)$ | $(+,+,+)$ |
+
+각 population은 nonnegative이며 전체 population은
+
+$$
+N=\sum_{i=1}^8N_i
+$$
+
+이다. 이 model에서는 동일한 type distribution을 서로 다른 analyzer settings에 대해 사용할 수 있다고 가정한다.
+
+### Derivation of Bell's Inequality
+
+$P(\hat{\mathbf a}+;\hat{\mathbf b}+)$를 A가 $\mathbf S_1\cdot\hat{\mathbf a}$를 측정하여 양의 결과를 얻고, B가 $\mathbf S_2\cdot\hat{\mathbf b}$를 측정하여 양의 결과를 얻을 joint probability라 하자.
+
+위 표에서 해당하는 type은 $N_3,N_4$이므로
+
+$$
+P(\hat{\mathbf a}+;\hat{\mathbf b}+)
+=\frac{N_3+N_4}{N}.
+$$
+
+같은 방식으로
+
+$$
+P(\hat{\mathbf a}+;\hat{\mathbf c}+)
+=\frac{N_2+N_4}{N},
+$$
+
+$$
+P(\hat{\mathbf c}+;\hat{\mathbf b}+)
+=\frac{N_3+N_7}{N}.
+$$
+
+각 population이 nonnegative라는 사실로부터
+
+$$
+N_3+N_4\le
+(N_2+N_4)+(N_3+N_7)
+$$
+
+이다. 따라서
+
+$$
+\boxed{
+P(\hat{\mathbf a}+;\hat{\mathbf b}+)
+\le
+P(\hat{\mathbf a}+;\hat{\mathbf c}+)
++
+P(\hat{\mathbf c}+;\hat{\mathbf b}+)
+}
+$$
+
+를 얻는다.
+
+이것이 원서에서 다루는 Wigner 형태의 Bell's inequality이다. 이 유도는 predetermined outcomes, perfect anticorrelation, locality 및 측정축 선택에 공통으로 적용되는 type distribution을 전제로 한다.
+
+따라서 inequality는 단순히 spin measurement의 통계적 성질만을 이용한 결과가 아니라 위와 같은 물리적 가정에 의해 도출된 제약이다.
+
+## 3.10.3 Quantum Mechanics and Bell's Inequality
+
+Quantum mechanics에서는 모든 particle pairs가 동일한 spin-singlet ket으로 기술되는 pure ensemble을 고려한다. 앞의 model과 같이 각 입자에 여러 방향의 predetermined spin values를 동시에 할당하지 않는다.
+
+### Joint Probability Predicted by Quantum Mechanics
+
+두 측정축 $\hat{\mathbf a},\hat{\mathbf b}$ 사이의 각도를 $\theta_{ab}$라 하자.
+
+A가 $\mathbf S_1\cdot\hat{\mathbf a}$를 측정하여 양의 결과를 얻을 확률은 $1/2$이다. 이 결과가 주어졌다면 particle 2는 $\hat{\mathbf a}$에 대한 spin-down state로 기술된다.
+
+Particle 2의 spin orientation인 $-\hat{\mathbf a}$와 B의 measurement axis $\hat{\mathbf b}$ 사이의 각도는 $\pi-\theta_{ab}$이다.
+
+3.2절의 spinor rotation으로부터 B가 양의 결과를 얻을 conditional probability는
+
+$$
+P(\hat{\mathbf b}+|\hat{\mathbf a}+)
+=\cos^2\frac{\pi-\theta_{ab}}2
+=\sin^2\frac{\theta_{ab}}2.
+$$
+
+따라서 joint probability는
+
+$$
+\boxed{
+P(\hat{\mathbf a}+;\hat{\mathbf b}+)
+=\frac12\sin^2\frac{\theta_{ab}}2
+}
+$$
+
+이다. 같은 방향에서는 이 값이 영이며, 서로 반대 방향에서는 $1/2$이다.
+
+### Violation of Bell's Inequality
+
+Quantum-mechanical probabilities를 Bell's inequality에 대입하면
+
+$$
+\sin^2\frac{\theta_{ab}}2
+\le
+\sin^2\frac{\theta_{ac}}2+
+\sin^2\frac{\theta_{cb}}2
+$$
+
+이어야 한다.
+
+세 방향을 동일한 평면에 놓고 $\hat{\mathbf c}$가 $\hat{\mathbf a}$와 $\hat{\mathbf b}$ 사이의 각도를 이등분하도록 선택하자.
+
+$$
+\theta_{ab}=2\theta,\qquad
+\theta_{ac}=\theta_{cb}=\theta.
+$$
+
+그러면 inequality는
+
+$$
+\sin^2\theta\le2\sin^2\frac\theta2
+$$
+
+가 된다.
+
+그러나
+
+$$
+\begin{aligned}
+\sin^2\theta-2\sin^2\frac\theta2
+&=2\sin^2\frac\theta2\cos\theta
+\end{aligned}
+$$
+
+이므로 $0<\theta<\pi/2$에서는 좌변이 우변보다 크다.
+
+예를 들어 $\theta=\pi/4$를 선택하면
+
+$$
+\sin^2\frac\pi4=\frac12,
+$$
+
+$$
+2\sin^2\frac\pi8
+=1-\frac1{\sqrt2}\simeq0.293.
+$$
+
+따라서 Bell's inequality는 성립하지 않는다.
+
+이 결과는 quantum mechanics의 예측을 위에서 가정한 local predetermined-outcome model로 재현할 수 없음을 보여준다.
+
+### Experimental Tests
+
+원서에서는 proton–proton scattering에서의 spin correlation과 atomic cascade transition 및 positronium decay에서의 photon polarization correlation을 이용한 실험을 소개한다.
+
+1.1절에서 논의한 spin-$1/2$ measurement와 photon polarization measurement 사이의 유사성을 이용하면 photon pair의 polarization correlation으로도 Bell-type inequality를 검증할 수 있다.
+
+원서에 소개된 실험 결과는 Bell's inequality의 위반과 quantum-mechanical predictions를 지지한다.
+
+특히 Aspect 등의 실험에서는 두 analyzer의 설정을 빠르게 변경하여 측정축의 선택에 관한 정보가 빛보다 느린 신호로 다른 observer에게 전달되는 설명을 제한하였다.
+
+### Correlation and Communication
+
+Bell's inequality의 위반이 곧 superluminal communication을 허용한다는 의미는 아니다.
+
+두 observer가 모두 $S_z$를 측정한다면 각 결과는 완전히 anticorrelated되어 있다. 그러나 각각의 observer는 자신의 결과만 보면 무작위적인 양과 음의 결과를 동일한 확률로 얻는다.
+
+A가 측정축을 변경하더라도 B의 marginal probability는 변하지 않는다. 예를 들어 B가 $S_x$를 측정하는 동안 A가 측정축을 $z$에서 $x$로 변경하면 두 결과 사이의 correlation은 변화하지만 B 자신의 결과 분포는 동일하다.
+
+Density operator를 이용하여 이 사실을 표현할 수 있다. Singlet state의 density operator는
+
+$$
+\rho_{12}=|\Psi_0\rangle\langle\Psi_0|
+$$
+
+이며 particle 2에 대한 reduced density operator는
+
+$$
+\begin{aligned}
+\rho_2
+&=\operatorname{Tr}_1\rho_{12}\\
+&=\frac12
+\left(
+|\hat{\mathbf z}+\rangle\langle\hat{\mathbf z}+|
++
+|\hat{\mathbf z}-\rangle\langle\hat{\mathbf z}-|
+\right)\\
+&=\frac12I.
+\end{aligned}
+$$
+
+이는 3.4절에서 다룬 unpolarized ensemble의 density operator와 같다.
+
+A의 측정 결과를 조건으로 선택하면 particle 2에 대한 conditional state는 달라질 수 있다. 그러나 A의 결과에 대한 정보가 B에게 제공되지 않는다면 B가 관측하는 marginal state는 여전히 $I/2$이다.
+
+따라서 두 observer는 각자의 측정 기록을 비교함으로써 correlation을 확인할 수 있지만, 한쪽의 analyzer setting 변경만으로 다른 쪽에 정보를 전달할 수 없다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.10.
