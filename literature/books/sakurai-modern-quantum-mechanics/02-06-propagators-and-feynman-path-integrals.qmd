@@ -1,0 +1,501 @@
+---
+title: "2.6 Propagators and Feynman Path Integrals"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 2, Section 2.6"
+order: 206
+number-sections: false
+---
+
+2.1절에서는 time-evolution operator를 이용하여 초기 상태로부터 이후의 상태를 구하였다. 이 절에서는 그 연산자의 position representation을 propagator로 도입하고, 이를 가능한 모든 경로의 contribution을 합하는 Feynman path integral로 표현한다.
+
+## 2.6.1 Propagators in Wave Mechanics
+
+시간에 무관한 Hamiltonian을 고려하자. Energy eigenket $|n\rangle$의 completeness를 이용하면 time-evolution operator는
+
+$$
+\mathcal U(t,t_0)=\sum_n|n\rangle
+e^{-iE_n(t-t_0)/\hbar}\langle n|
+$$
+
+로 표현된다. 초기 wave function $\psi(\mathbf x',t_0)$를 energy eigenfunction $u_n(\mathbf x')=\langle\mathbf x'|n\rangle$으로 전개하면
+
+$$
+\begin{aligned}
+\psi(\mathbf x'',t)
+&=\sum_n c_n(t_0)u_n(\mathbf x'')
+e^{-iE_n(t-t_0)/\hbar},\\
+c_n(t_0)&=\int d^3x'\,u_n^*(\mathbf x')\psi(\mathbf x',t_0).
+\end{aligned}
+$$
+
+두 식을 결합하면 wave function의 시간 변화를 하나의 integral operator로 표현할 수 있다.
+
+$$
+\boxed{
+\psi(\mathbf x'',t)
+=\int d^3x'\,K(\mathbf x'',t;\mathbf x',t_0)
+\psi(\mathbf x',t_0)
+}
+$$
+
+여기서 integral kernel $K$를 propagator라 한다.
+
+$$
+\begin{aligned}
+K(\mathbf x'',t;\mathbf x',t_0)
+&=\sum_n u_n(\mathbf x'')u_n^*(\mathbf x')
+e^{-iE_n(t-t_0)/\hbar}\\
+&=\langle\mathbf x''|\mathcal U(t,t_0)|\mathbf x'\rangle.
+\end{aligned}
+$$
+
+Propagator는 Hamiltonian에 의해 결정되며 초기 wave function에는 의존하지 않는다. 따라서 propagator를 알면 임의의 초기 상태에 대한 시간 변화를 계산할 수 있다.
+
+### Basic Properties
+
+고정된 $\mathbf x',t_0$에 대해 propagator는 $t>t_0$에서 time-dependent wave equation을 만족한다.
+
+$$
+i\hbar\frac{\partial K}{\partial t}
+=\left[-\frac{\hbar^2}{2m}\nabla_{\mathbf x''}^2
++V(\mathbf x'')\right]K.
+$$
+
+또한 $\mathcal U(t_0,t_0)=1$과 position eigenket의 orthogonality로부터
+
+$$
+\lim_{t\to t_0^+}K(\mathbf x'',t;\mathbf x',t_0)
+=\delta^{(3)}(\mathbf x''-\mathbf x')
+$$
+
+이다.
+
+따라서 propagator는 이상적으로 위치 $\mathbf x'$에 국소화된 초기 상태의 이후 wave function으로 해석할 수 있다. 일반적인 초기 wave function은 서로 다른 초기 위치에 대한 이러한 해의 중첩으로 시간발전한다.
+
+### Green Function
+
+Propagator를 $t<t_0$에서 영으로 연장하여 retarded kernel을 정의하면
+
+$$
+K_{\mathrm R}(\mathbf x'',t;\mathbf x',t_0)
+=\Theta(t-t_0)K(\mathbf x'',t;\mathbf x',t_0)
+$$
+
+이다. 이때
+
+$$
+\left[
+-\frac{\hbar^2}{2m}\nabla_{\mathbf x''}^2
++V(\mathbf x'')-i\hbar\frac{\partial}{\partial t}
+\right]K_{\mathrm R}
+=-i\hbar\delta^{(3)}(\mathbf x''-\mathbf x')\delta(t-t_0)
+$$
+
+이므로 retarded propagator는 time-dependent wave equation의 Green function과 연결된다. 시간에 대한 delta function은 초기 시각에서 kernel의 불연속성으로부터 발생한다.
+
+### Free-Particle Propagator
+
+1차원 자유입자의 Hamiltonian은 $H=p^2/(2m)$이다. Momentum eigenket이 energy eigenket이므로 momentum completeness를 이용하면
+
+$$
+\begin{aligned}
+K(x'',t;x',t_0)
+&=\int dp'\,\langle x''|p'\rangle
+e^{-ip'^2(t-t_0)/(2m\hbar)}
+\langle p'|x'\rangle\\
+&=\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}dp'\,
+\exp\left[
+\frac{ip'(x''-x')}{\hbar}
+-\frac{ip'^2(t-t_0)}{2m\hbar}
+\right].
+\end{aligned}
+$$
+
+Gaussian integral을 평가하면 $\tau=t-t_0>0$에 대해
+
+$$
+\boxed{
+K_0(x'',t;x',t_0)
+=\sqrt{\frac{m}{2\pi i\hbar\tau}}
+\exp\left[\frac{im(x''-x')^2}{2\hbar\tau}\right]
+}
+$$
+
+이다. 이 propagator를 이용하여 자유입자 Gaussian wave packet의 시간에 따른 확산 등을 계산할 수 있다.
+
+### Harmonic-Oscillator Propagator
+
+2.3절 및 2.5절에서 구한 harmonic oscillator의 energy eigenvalue와 eigenfunction을 spectral representation에 대입하면
+
+$$
+K_{\mathrm{HO}}(x'',t;x',t_0)
+=\sum_{n=0}^\infty u_n(x'')u_n^*(x')
+e^{-i(n+1/2)\omega\tau}.
+$$
+
+Hermite polynomial에 대한 summation formula를 이용하여 다음과 같은 closed form을 얻을 수 있다.
+
+$$
+K_{\mathrm{HO}}
+=\sqrt{\frac{m\omega}{2\pi i\hbar\sin\omega\tau}}
+\exp\left[
+\frac{im\omega}{2\hbar\sin\omega\tau}
+\left\{(x''^2+x'^2)\cos\omega\tau-2x''x'\right\}
+\right].
+$$
+
+이 표현은 $\sin\omega\tau=0$인 시각에서는 적절한 극한으로 해석해야 하며, 시간 구간에 따라 제곱근의 위상을 연속적인 time evolution에 맞게 선택해야 한다.
+
+Spectral representation으로부터 한 주기 $T=2\pi/\omega$에 대해
+
+$$
+\mathcal U(T,0)|n\rangle
+=e^{-2\pi i(n+1/2)}|n\rangle=-|n\rangle
+$$
+
+임을 알 수 있다. 따라서 전체 위상을 제외한 물리적 상태는 한 주기마다 되돌아온다.
+
+### Trace and Energy Spectrum
+
+Propagator에서 두 위치를 동일하게 놓고 전체 공간에 대해 적분하면
+
+$$
+G(t)\equiv\int d^3x'\,K(\mathbf x',t;\mathbf x',0)
+=\operatorname{Tr}\mathcal U(t,0)
+=\sum_n e^{-iE_nt/\hbar}.
+$$
+
+Trace는 representation에 무관하므로 energy eigenbasis에서 동일한 결과를 얻을 수 있다.
+
+시간을 복소평면으로 연장하여 $\beta=it/\hbar>0$으로 놓으면
+
+$$
+Z(\beta)=\sum_n e^{-\beta E_n}
+=\operatorname{Tr}e^{-\beta H}
+$$
+
+이다. 이는 statistical mechanics의 partition function에 해당한다.
+
+또한 $G(t)$의 Laplace–Fourier transformation을 고려하면
+
+$$
+\begin{aligned}
+\widetilde G(E+i\epsilon)
+&=-\frac{i}{\hbar}\int_0^\infty dt\,
+G(t)e^{i(E+i\epsilon)t/\hbar}\\
+&=\sum_n\frac{1}{E-E_n+i\epsilon},
+\qquad \epsilon>0.
+\end{aligned}
+$$
+
+따라서 이산적인 energy spectrum은 resolvent trace의 pole로 나타난다. 이 관계는 해당 trace와 적분이 정의되는 경우에 적용하며, 필요한 경우 convergence를 위한 regularization을 고려한다.
+
+## 2.6.2 Propagator as a Transition Amplitude
+
+2.2절에서는 Heisenberg picture에서 state ket은 유지되는 반면 관측가능량의 base ket은 $\mathcal U^\dagger$에 의해 변화한다는 것을 확인하였다.
+
+기준 시각을 0으로 두면 Heisenberg picture의 position eigenket은
+
+$$
+|\mathbf x',t'\rangle_H
+=e^{iHt'/\hbar}|\mathbf x'\rangle
+$$
+
+이다. 따라서 서로 다른 시각에서의 position eigenket 사이의 inner product는
+
+$$
+\begin{aligned}
+{}_H\langle\mathbf x'',t''|\mathbf x',t'\rangle_H
+&=\langle\mathbf x''|
+e^{-iH(t''-t')/\hbar}|\mathbf x'\rangle\\
+&=K(\mathbf x'',t'';\mathbf x',t').
+\end{aligned}
+$$
+
+즉, propagator는 초기 space-time point $(\mathbf x',t')$에서 최종 space-time point $(\mathbf x'',t'')$로의 transition amplitude이다. 동시에 Heisenberg picture에서 서로 다른 시각의 position bases를 연결하는 transformation function으로도 해석할 수 있다.
+
+### Composition Property
+
+임의의 시각 $t''$에서 Heisenberg picture의 position eigenket은 completeness relation
+
+$$
+\int d^3x''\,|\mathbf x'',t''\rangle_H
+{}_H\langle\mathbf x'',t''|=1
+$$
+
+을 만족한다.
+
+따라서 $t'''>t''>t'$에 대해
+
+$$
+\boxed{
+K(\mathbf x''',t''';\mathbf x',t')
+=\int d^3x''\,
+K(\mathbf x''',t''';\mathbf x'',t'')
+K(\mathbf x'',t'';\mathbf x',t')
+}
+$$
+
+이다.
+
+이 관계는 time-evolution operator의 composition property를 position representation으로 표현한 것이다.
+
+중간 위치에 대해 transition amplitude를 곱한 뒤 적분한다는 점이 중요하다. 확률을 직접 합하는 것이 아니라 복소수 amplitude를 합하므로 서로 다른 중간 위치에 해당하는 contribution 사이의 interference가 나타날 수 있다.
+
+시간 구간을 더욱 세분화하면 유한한 시간 간격의 propagator를 infinitesimal propagator들의 곱과 중간 위치에 대한 적분으로 구성할 수 있다.
+
+## 2.6.3 Path Integrals as the Sum over Paths
+
+이하에서는 1차원 계를 고려한다. 초기 및 최종 space-time point를 $(x_1,t_1)$과 $(x_N,t_N)$으로 놓고 전체 시간 구간을 $N-1$개의 동일한 구간으로 나눈다.
+
+$$
+\Delta t=\frac{t_N-t_1}{N-1},\qquad
+t_j-t_{j-1}=\Delta t.
+$$
+
+Composition property를 반복 적용하면
+
+$$
+\boxed{
+K(x_N,t_N;x_1,t_1)
+=\int dx_2\cdots dx_{N-1}
+\prod_{j=2}^{N}K(x_j,t_j;x_{j-1},t_{j-1})
+}
+$$
+
+이다.
+
+초기 위치와 최종 위치는 고정되어 있지만 중간의 $x_2,\ldots,x_{N-1}$은 적분 변수이다. 각 변수의 특정한 조합은 두 끝점을 연결하는 하나의 discretized path에 대응한다.
+
+따라서 위 적분은 가능한 모든 중간 위치를 고려하며, 시간 간격을 영으로 보내는 극한에서는 가능한 모든 경로의 contribution을 합하는 것으로 이해할 수 있다.
+
+### Classical Action
+
+고전역학에서는 potential $V(x)$에 놓인 입자의 Lagrangian을
+
+$$
+L_{\mathrm{cl}}(x,\dot x)=\frac12m\dot x^2-V(x)
+$$
+
+로 정의한다.
+
+두 끝점이 고정된 경로 $x(t)$에 대해 classical action은
+
+$$
+S[x(t)]
+=\int_{t_1}^{t_N}dt\,L_{\mathrm{cl}}(x,\dot x)
+$$
+
+이다. Hamilton's principle에 따르면 고전적인 운동방정식을 만족하는 경로는 action의 stationary condition
+
+$$
+\delta S=0
+$$
+
+을 만족한다.
+
+반면 양자역학의 composition property는 하나의 고전적인 경로만을 선택하지 않고 가능한 모든 경로의 contribution을 고려하도록 요구한다. Feynman formulation의 핵심은 각 경로의 contribution을 classical action과 연결하는 것이다.
+
+## 2.6.4 Feynman’s Formulation
+
+원서에서는 Dirac이 제시한 infinitesimal transition amplitude와 action 사이의 대응 관계로부터 Feynman formulation의 동기를 설명한다.
+
+특정 경로의 한 segment에 해당하는 action을
+
+$$
+S(j,j-1)=
+\int_{t_{j-1}}^{t_j}dt\,L_{\mathrm{cl}}(x,\dot x)
+$$
+
+로 정의한다. 해당 segment에 $e^{iS(j,j-1)/\hbar}$라는 phase factor를 부여하면, 전체 경로의 phase factor는
+
+$$
+\prod_{j=2}^N e^{iS(j,j-1)/\hbar}
+=\exp\left[\frac{i}{\hbar}\sum_{j=2}^NS(j,j-1)\right]
+=e^{iS[x(t)]/\hbar}
+$$
+
+이다.
+
+이에 따라 propagator는 형식적으로
+
+$$
+K(x_N,t_N;x_1,t_1)
+\sim\sum_{\text{all paths}}e^{iS[x(t)]/\hbar}
+$$
+
+로 표현될 것으로 예상할 수 있다.
+
+### Classical Limit and Stationary Action
+
+Action이 $\hbar$보다 충분히 큰 척도를 갖는 경우에는 경로가 조금만 변화하더라도 phase $S/\hbar$가 크게 변화할 수 있다. 따라서 서로 인접한 경로들의 contribution이 빠르게 진동하며 상쇄된다.
+
+그러나 $\delta S=0$을 만족하는 경로의 주변에서는 경로 변형에 대한 action의 일차 변화가 영이다. 이러한 경로 근처에서는 phase의 변화가 상대적으로 작으므로 constructive interference가 가능하다.
+
+결과적으로 semiclassical limit에서는 classical stationary path 주변의 contribution이 주요한 역할을 한다. 고전적인 운동방정식은 양자역학에서 다른 모든 경로가 처음부터 배제되기 때문에 등장하는 것이 아니라, 경로 사이의 interference를 고려한 극한으로 이해할 수 있다.
+
+### Infinitesimal Transition Amplitude
+
+Infinitesimal time interval에 대한 propagator를
+
+$$
+K(x_j,t_j;x_{j-1},t_{j-1})
+\simeq\frac{1}{w(\Delta t)}
+\exp\left[\frac{i}{\hbar}S(j,j-1)\right]
+$$
+
+로 놓는다.
+
+Prefactor $1/w(\Delta t)$는 potential에 의존하지 않으며 시간 간격에 의해 결정된다고 가정한다. 1차원 propagator의 차원이 inverse length이므로 이 prefactor가 필요하다.
+
+충분히 작은 시간 간격에서 두 점 사이의 경로를 직선으로 근사하면
+
+$$
+\dot x\simeq\frac{x_j-x_{j-1}}{\Delta t}.
+$$
+
+Potential을 segment의 midpoint에서 평가하여
+
+$$
+S(j,j-1)\simeq
+\frac{m(x_j-x_{j-1})^2}{2\Delta t}
+-\Delta t\,V\left(\frac{x_j+x_{j-1}}{2}\right)
+$$
+
+를 얻는다.
+
+자유입자의 경우에는 앞 절의 정확한 propagator와 비교할 수 있다.
+
+$$
+K_0(x_j,t_j;x_{j-1},t_{j-1})
+=\sqrt{\frac{m}{2\pi i\hbar\Delta t}}
+\exp\left[
+\frac{im(x_j-x_{j-1})^2}{2\hbar\Delta t}
+\right].
+$$
+
+따라서 prefactor는
+
+$$
+\frac{1}{w(\Delta t)}
+=\sqrt{\frac{m}{2\pi i\hbar\Delta t}}
+$$
+
+이다. 이는 $\Delta t\to0^+$에서 propagator가 delta function으로 수렴하기 위한 조건과도 일치한다.
+
+### Feynman Path Integral
+
+Infinitesimal propagator를 composition property에 대입하면
+
+$$
+\begin{aligned}
+K(x_N,t_N;x_1,t_1)
+&=\lim_{N\to\infty}
+\left(\frac{m}{2\pi i\hbar\Delta t}\right)^{(N-1)/2}\\
+&\quad\times\int dx_2\cdots dx_{N-1}
+\exp\left[\frac{i}{\hbar}
+\sum_{j=2}^NS(j,j-1)\right].
+\end{aligned}
+$$
+
+여기서 극한을 취할 때 초기 및 최종 space-time point는 고정한다.
+
+이러한 time-slicing limit를 path integration measure
+
+$$
+\int_{x_1}^{x_N}\mathcal D[x(t)]
+\equiv\lim_{N\to\infty}
+\left(\frac{m}{2\pi i\hbar\Delta t}\right)^{(N-1)/2}
+\int dx_2\cdots dx_{N-1}
+$$
+
+로 형식적으로 표현하면
+
+$$
+\boxed{
+K(x_N,t_N;x_1,t_1)
+=\int_{x_1}^{x_N}\mathcal D[x(t)]\,
+\exp\left[\frac{i}{\hbar}S[x(t)]\right]
+}
+$$
+
+이다. 이를 Feynman path integral이라 한다.
+
+여기서 $\mathcal D[x(t)]$는 일반적인 유한차원 적분 measure가 아니라 위 time-slicing prescription을 나타내는 기호이다. 또한 각 경로는 복소수 amplitude를 제공하므로 path integral은 경로에 대한 고전적인 probability distribution과 구분된다.
+
+원서에서는 여기까지의 전개를 기존 wave mechanics로부터의 엄밀한 유도가 아니라 superposition principle, composition property 및 classical correspondence에 기초한 새로운 formulation으로 제시한다.
+
+### Equivalence to Schrödinger’s Wave Equation
+
+Path integral formulation이 wave mechanics와 동일한 시간발전을 기술한다는 것을 infinitesimal propagator로부터 확인할 수 있다.
+
+초기 끝점을 고정하고 $K(x,t)\equiv K(x,t;x_1,t_1)$로 표기한다. 마지막 시간 구간에서 composition property를 적용하고 $\xi=x-x_{N-1}$로 놓으면
+
+$$
+\begin{aligned}
+K(x,t+\Delta t)
+&\simeq \sqrt{\frac{m}{2\pi i\hbar\Delta t}}
+\int_{-\infty}^\infty d\xi\,
+e^{im\xi^2/(2\hbar\Delta t)}\\
+&\quad\times e^{-iV(x-\xi/2)\Delta t/\hbar}
+K(x-\xi,t).
+\end{aligned}
+$$
+
+$\Delta t\to0$의 극한에서 Gaussian kernel의 유효한 공간 척도는 $\xi\sim\sqrt{\Delta t}$이다. 따라서 필요한 차수까지
+
+$$
+\begin{aligned}
+K(x,t+\Delta t)&=K+\Delta t\,\partial_tK+\cdots,\\
+K(x-\xi,t)&=K-\xi\partial_xK
++\frac{\xi^2}{2}\partial_x^2K+\cdots,\\
+e^{-iV(x-\xi/2)\Delta t/\hbar}
+&=1-\frac{i}{\hbar}V(x)\Delta t+\cdots
+\end{aligned}
+$$
+
+로 전개한다.
+
+Normalized Fresnel kernel을
+
+$$
+F(\xi,\Delta t)=\sqrt{\frac{m}{2\pi i\hbar\Delta t}}
+e^{im\xi^2/(2\hbar\Delta t)}
+$$
+
+로 정의하면 oscillatory integral에 대한 적절한 convergence prescription 아래
+
+$$
+\int d\xi\,F=1,\qquad
+\int d\xi\,\xi F=0,\qquad
+\int d\xi\,\xi^2F=\frac{i\hbar\Delta t}{m}
+$$
+
+이다.
+
+이를 이용하여 일차 항을 비교하면
+
+$$
+\Delta t\,\partial_tK
+=\frac{i\hbar\Delta t}{2m}\partial_x^2K
+-\frac{i\Delta t}{\hbar}V(x)K.
+$$
+
+따라서
+
+$$
+\boxed{
+i\hbar\frac{\partial K}{\partial t}
+=\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}
++V(x)\right]K
+}
+$$
+
+이다.
+
+이는 propagator가 만족해야 하는 Schrödinger의 time-dependent wave equation과 동일하다. 초기 조건 역시 infinitesimal kernel의 delta-function limit로부터 얻어지므로 두 formulation은 동일한 propagator를 제공한다.
+
+Feynman formulation은 비상대론적 양자역학의 모든 문제에서 반드시 더 간편한 계산법인 것은 아니다. 그러나 시간발전을 가능한 경로들의 interference로 기술하며, classical limit와의 관계를 명확히 보여준다는 점에서 개념적으로 중요하다. 원서에서는 이후 Aharonov–Bohm effect를 논의할 때 이 formulation을 다시 사용한다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 2, Section 2.6.
