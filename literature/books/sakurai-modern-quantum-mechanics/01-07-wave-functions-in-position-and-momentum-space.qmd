@@ -1,0 +1,305 @@
+---
+title: "1.7 Wave Functions in Position and Momentum Space"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 1, Section 1.7"
+order: 7
+number-sections: false
+---
+
+Dirac의 bra-ket formalism에서 wave function은 특정 기저에 대한 state ket의 전개 계수이다. 이 절에서는 위치와 운동량 표현을 구성하고 두 표현이 Fourier transformation으로 연결됨을 보인다.
+
+## 1.7.1 Position-Space Wave Function
+
+위치 eigenket은
+
+$$
+x|x'\rangle=x'|x'\rangle,\qquad
+\langle x''|x'\rangle=\delta(x''-x')
+$$
+
+를 만족한다. 위치 표현에서 state ket의 전개 계수를 position-space wave function으로 정의한다.
+
+$$
+\psi_\alpha(x')\equiv\langle x'|\alpha\rangle,\qquad
+|\alpha\rangle=\int dx'\,|x'\rangle\psi_\alpha(x').
+$$
+
+앞 절의 측정 공리에 의해 $|\psi_\alpha(x')|^2dx'$는 위치가 $x'$ 주변의 미소 구간에서 측정될 확률이다. 이 확률 해석은 이산적인 eigenbasis에서의 전개 계수에 대한 확률 해석과 동일한 원리에서 나온다.
+
+두 상태의 inner product는 completeness relation을 이용하여
+
+$$
+\langle\beta|\alpha\rangle
+=\int dx'\,\psi_\beta^*(x')\psi_\alpha(x')
+$$
+
+로 표현된다. 즉, wave function의 overlap integral은 추상적인 inner product의 위치 표현이다.
+
+관측가능량 $A$의 이산적인 eigenket으로 상태를 전개할 수 있다면
+
+$$
+|\alpha\rangle=\sum_{a'}c_{a'}|a'\rangle
+$$
+
+에 위치 eigenbra를 작용시켜
+
+$$
+\psi_\alpha(x')=\sum_{a'}c_{a'}u_{a'}(x'),\qquad
+u_{a'}(x')=\langle x'|a'\rangle
+$$
+
+를 얻는다. 여기서 $u_{a'}$는 $A$의 eigenfunction이다.
+
+### Operator Representation
+
+일반적인 연산자 $A$의 matrix element는
+
+$$
+\langle\beta|A|\alpha\rangle
+=\int dx'\,dx''\,
+\psi_\beta^*(x')\langle x'|A|x''\rangle\psi_\alpha(x'')
+$$
+
+로 표현된다. 연산자가 위치 연산자의 함수 $f(x)$라면
+
+$$
+\langle x'|f(x)|x''\rangle
+=f(x')\delta(x'-x'')
+$$
+
+이므로
+
+$$
+\langle\beta|f(x)|\alpha\rangle
+=\int dx'\,\psi_\beta^*(x')f(x')\psi_\alpha(x').
+$$
+
+따라서 위치 표현에서 $f(x)$는 wave function에 $f(x')$를 곱하는 연산으로 표현된다. 좌변의 $f(x)$는 연산자이고 우변의 $f(x')$는 수의 함수이다.
+
+## 1.7.2 Momentum Operator in the Position Basis
+
+운동량을 translation의 generator로 정의한 앞 절의 결과를 이용한다. 미소 병진 $\delta a$에 대해
+
+$$
+\mathcal J(\delta a)=1-\frac{ip\delta a}{\hbar}+O(\delta a^2)
+$$
+
+이다. 한편 병진된 상태의 위치 표현은
+
+$$
+\begin{aligned}
+\langle x'|\mathcal J(\delta a)|\alpha\rangle
+&=\psi_\alpha(x'-\delta a)\\
+&=\psi_\alpha(x')-\delta a\frac{\partial\psi_\alpha(x')}{\partial x'}
++O(\delta a^2).
+\end{aligned}
+$$
+
+두 전개식의 일차 항을 비교하면
+
+$$
+\boxed{
+\langle x'|p|\alpha\rangle
+=-i\hbar\frac{\partial}{\partial x'}\psi_\alpha(x')
+}
+$$
+
+를 얻는다. 따라서 위치 표현의 momentum operator는 $-i\hbar\partial/\partial x'$이다. 이 표현은 별도의 공리가 아니라 병진의 성질로부터 유도된다.
+
+Momentum operator의 kernel과 matrix element는 각각
+
+$$
+\begin{aligned}
+\langle x'|p|x''\rangle
+&=-i\hbar\frac{\partial}{\partial x'}\delta(x'-x''),\\
+\langle\beta|p|\alpha\rangle
+&=\int dx'\,\psi_\beta^*(x')
+\left(-i\hbar\frac{\partial}{\partial x'}\right)\psi_\alpha(x').
+\end{aligned}
+$$
+
+반복적으로 적용하면
+
+$$
+\langle x'|p^n|\alpha\rangle
+=(-i\hbar)^n\frac{\partial^n}{\partial x'^n}\psi_\alpha(x')
+$$
+
+이다.
+
+## 1.7.3 Momentum-Space Wave Function
+
+운동량 eigenket을 기저로 사용할 수도 있다.
+
+$$
+p|p'\rangle=p'|p'\rangle,\qquad
+\langle p''|p'\rangle=\delta(p''-p').
+$$
+
+Momentum-space wave function을
+
+$$
+\phi_\alpha(p')=\langle p'|\alpha\rangle
+$$
+
+로 정의하면
+
+$$
+|\alpha\rangle=\int dp'\,|p'\rangle\phi_\alpha(p'),\qquad
+\int dp'\,|\phi_\alpha(p')|^2=1
+$$
+
+이다. $|\phi_\alpha(p')|^2dp'$는 운동량이 $p'$ 주변에서 측정될 확률이다.
+
+### Transformation Function
+
+이산적인 기저 사이의 transformation matrix에 대응하는 연속적인 transformation function은 $\langle x'|p'\rangle$이다.
+
+운동량 eigenket에 대해 앞의 미분 연산자 표현을 적용하면
+
+$$
+p'\langle x'|p'\rangle
+=-i\hbar\frac{\partial}{\partial x'}\langle x'|p'\rangle.
+$$
+
+따라서
+
+$$
+\langle x'|p'\rangle=N\exp(ip'x'/\hbar).
+$$
+
+즉, 운동량 eigenstate의 위치 표현은 plane wave이다. 이 결과는 Schrödinger equation을 사용하지 않고 얻어진다.
+
+정규화 계수는 운동량 기저의 completeness에서 구한다.
+
+$$
+\begin{aligned}
+\delta(x'-x'')
+&=\int dp'\,\langle x'|p'\rangle\langle p'|x''\rangle\\
+&=|N|^2\int dp'\,e^{ip'(x'-x'')/\hbar}\\
+&=2\pi\hbar|N|^2\delta(x'-x'').
+\end{aligned}
+$$
+
+위상 convention에 따라 $N$을 양의 실수로 선택하면
+
+$$
+\boxed{\langle x'|p'\rangle
+=\frac{1}{\sqrt{2\pi\hbar}}e^{ip'x'/\hbar}}.
+$$
+
+### Fourier Transformation
+
+각각의 completeness relation을 삽입하여
+
+$$
+\begin{aligned}
+\psi_\alpha(x')
+&=\frac{1}{\sqrt{2\pi\hbar}}\int dp'\,
+e^{ip'x'/\hbar}\phi_\alpha(p'),\\
+\phi_\alpha(p')
+&=\frac{1}{\sqrt{2\pi\hbar}}\int dx'\,
+e^{-ip'x'/\hbar}\psi_\alpha(x')
+\end{aligned}
+$$
+
+를 얻는다.
+
+따라서 두 wave function은 독립적인 상태가 아니라 동일한 state ket의 서로 다른 표현이며, Fourier transformation은 두 기저 사이의 change of representation이다.
+
+## 1.7.4 Gaussian Wave Packets
+
+위치 표현에서 정규화된 Gaussian wave packet을 고려한다.
+
+$$
+\psi_\alpha(x')
+=\frac{1}{\pi^{1/4}\sqrt d}
+\exp\left(ikx'-\frac{x'^2}{2d^2}\right),\qquad d>0.
+$$
+
+이는 wave number $k$를 갖는 plane wave에 Gaussian envelope가 곱해진 형태이다.
+
+위치에 대한 expectation value는
+
+$$
+\langle x\rangle=0,\qquad
+\langle x^2\rangle=\frac{d^2}{2}
+$$
+
+이다. 운동량에 대해서는 $p=-i\hbar\partial_{x'}$를 적용하면
+
+$$
+\langle p\rangle=\hbar k,\qquad
+\langle p^2\rangle=\hbar^2 k^2+\frac{\hbar^2}{2d^2}
+$$
+
+이다. 따라서 dispersion은
+
+$$
+\langle(\Delta x)^2\rangle=\frac{d^2}{2},\qquad
+\langle(\Delta p)^2\rangle=\frac{\hbar^2}{2d^2}.
+$$
+
+그 곱은
+
+$$
+\langle(\Delta x)^2\rangle\langle(\Delta p)^2\rangle
+=\frac{\hbar^2}{4}
+$$
+
+로 Heisenberg uncertainty relation의 하한과 정확히 일치한다. 이러한 상태를 minimum uncertainty wave packet이라 한다.
+
+Fourier transformation을 적용하면
+
+$$
+\phi_\alpha(p')
+=\sqrt{\frac{d}{\hbar\sqrt{\pi}}}
+\exp\left[-\frac{d^2(p'-\hbar k)^2}{2\hbar^2}\right].
+$$
+
+운동량 표현 역시 Gaussian이며 중심은 $\hbar k$이다. 위치 분포의 폭을 줄이면 운동량 분포의 폭은 증가한다.
+
+## 1.7.5 Generalization to Three Dimensions
+
+3차원에서는 위치 및 운동량의 각 성분이 각각 서로 교환하므로 simultaneous eigenket $|\mathbf x'\rangle$과 $|\mathbf p'\rangle$을 사용한다.
+
+$$
+\begin{aligned}
+\langle\mathbf x''|\mathbf x'\rangle
+&=\delta^{(3)}(\mathbf x''-\mathbf x'),\\
+\langle\mathbf p''|\mathbf p'\rangle
+&=\delta^{(3)}(\mathbf p''-\mathbf p'),\\
+\int d^3x'\,|\mathbf x'\rangle\langle\mathbf x'|&=1,\\
+\int d^3p'\,|\mathbf p'\rangle\langle\mathbf p'|&=1.
+\end{aligned}
+$$
+
+위치 표현의 momentum operator는
+
+$$
+\langle\mathbf x'|\mathbf p|\alpha\rangle
+=-i\hbar\nabla'\psi_\alpha(\mathbf x')
+$$
+
+이며 transformation function은
+
+$$
+\langle\mathbf x'|\mathbf p'\rangle
+=\frac{1}{(2\pi\hbar)^{3/2}}e^{i\mathbf p'\cdot\mathbf x'/\hbar}.
+$$
+
+따라서 두 wave function의 관계는
+
+$$
+\begin{aligned}
+\psi_\alpha(\mathbf x')&=
+\frac{1}{(2\pi\hbar)^{3/2}}
+\int d^3p'\,e^{i\mathbf p'\cdot\mathbf x'/\hbar}\phi_\alpha(\mathbf p'),\\
+\phi_\alpha(\mathbf p')&=
+\frac{1}{(2\pi\hbar)^{3/2}}
+\int d^3x'\,e^{-i\mathbf p'\cdot\mathbf x'/\hbar}\psi_\alpha(\mathbf x').
+\end{aligned}
+$$
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 1, Section 1.7.
