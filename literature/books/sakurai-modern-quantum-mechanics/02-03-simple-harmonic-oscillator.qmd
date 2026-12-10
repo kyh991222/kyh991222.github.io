@@ -1,0 +1,433 @@
+---
+title: "2.3 Simple Harmonic Oscillator"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 2, Section 2.3"
+order: 203
+number-sections: false
+---
+
+Simple harmonic oscillator는 potential minimum 주변에서의 운동을 기술하는 기본적인 모형이다. 이 절에서는 Schrödinger의 wave equation을 직접 푸는 대신 operator algebra로 energy spectrum과 eigenstate를 구하고, Heisenberg picture에서 oscillator의 시간 변화를 살펴본다.
+
+## 2.3.1 Energy Eigenkets and Energy Eigenvalues
+
+1차원 harmonic oscillator의 Hamiltonian은
+
+$$
+H=\frac{p^2}{2m}+\frac12m\omega^2x^2
+$$
+
+이다. 여기서 $\omega$는 고전적인 harmonic oscillator의 angular frequency이며 $x$와 $p$는 $[x,p]=i\hbar$를 만족한다.
+
+### Creation and Annihilation Operators
+
+다음 두 연산자를 정의한다.
+
+$$
+\begin{aligned}
+a&=\sqrt{\frac{m\omega}{2\hbar}}
+\left(x+\frac{ip}{m\omega}\right),\\
+a^\dagger&=\sqrt{\frac{m\omega}{2\hbar}}
+\left(x-\frac{ip}{m\omega}\right).
+\end{aligned}
+$$
+
+$a$와 $a^\dagger$는 각각 annihilation operator와 creation operator이다. 두 연산자는 Hermitian이 아니지만 서로 Hermitian adjoint이다.
+
+Canonical commutation relation을 이용하면
+
+$$
+[a,a^\dagger]=1
+$$
+
+을 얻는다. 한편 number operator를
+
+$$
+N\equiv a^\dagger a
+$$
+
+로 정의하면
+
+$$
+\begin{aligned}
+N
+&=\frac{m\omega}{2\hbar}
+\left(x^2+\frac{p^2}{m^2\omega^2}
++\frac{i}{m\omega}[x,p]\right)\\
+&=\frac{H}{\hbar\omega}-\frac12.
+\end{aligned}
+$$
+
+따라서 Hamiltonian은
+
+$$
+\boxed{H=\hbar\omega\left(N+\frac12\right)}
+$$
+
+로 표현된다. $H$와 $N$은 동시에 대각화할 수 있으므로 number eigenket을 이용하여 energy eigenket을 구성할 수 있다.
+
+$$
+N|n\rangle=n|n\rangle,\qquad
+H|n\rangle=\hbar\omega\left(n+\frac12\right)|n\rangle.
+$$
+
+### Ladder Relations
+
+Number operator와 두 ladder operator 사이의 교환 관계는
+
+$$
+[N,a]=-a,\qquad [N,a^\dagger]=a^\dagger
+$$
+
+이다. 예를 들어
+
+$$
+[N,a]=a^\dagger[a,a]+[a^\dagger,a]a=-a.
+$$
+
+따라서
+
+$$
+\begin{aligned}
+Na|n\rangle&=(n-1)a|n\rangle,\\
+Na^\dagger|n\rangle&=(n+1)a^\dagger|n\rangle.
+\end{aligned}
+$$
+
+즉, 각각의 작용 결과가 null ket이 아니라면 $N$의 eigenvalue를 한 단위만큼 감소시키거나 증가시킨다. 이는 에너지 $\hbar\omega$에 해당하는 한 quantum의 annihilation 및 creation을 의미한다.
+
+정규화된 $|n\rangle$에 대해
+
+$$
+\|a|n\rangle\|^2=\langle n|a^\dagger a|n\rangle=n,
+$$
+
+$$
+\|a^\dagger|n\rangle\|^2
+=\langle n|aa^\dagger|n\rangle=n+1.
+$$
+
+따라서 기저의 위상을 적절히 선택하면
+
+$$
+\boxed{
+a|n\rangle=\sqrt n|n-1\rangle,\qquad
+a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle
+}
+$$
+
+이다. $n=0$에서는 첫 번째 식을 $a|0\rangle=0$으로 이해한다.
+
+### Quantization of Energy
+
+$N=a^\dagger a$는 positive semidefinite operator이다. 즉,
+
+$$
+n=\langle n|N|n\rangle=\|a|n\rangle\|^2\ge0.
+$$
+
+만약 $n$이 음이 아닌 정수가 아니라면 annihilation operator를 반복 적용하여 음의 eigenvalue를 갖는 nonzero ket을 만들 수 있다. 이는 위의 positivity와 모순된다.
+
+따라서 lowering 과정은 반드시 $n=0$에서 종료되어야 하며, 가능한 eigenvalue는
+
+$$
+n=0,1,2,\ldots
+$$
+
+이다. Energy spectrum은
+
+$$
+\boxed{E_n=\hbar\omega\left(n+\frac12\right)}
+$$
+
+이다. Ground-state energy $E_0=\hbar\omega/2$는 영이 아니며 이를 zero-point energy라 한다.
+
+Ground state에 creation operator를 반복적으로 적용하면 excited state를 구성할 수 있다.
+
+$$
+|n\rangle=\frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle.
+$$
+
+### Matrix Elements of Position and Momentum
+
+Creation 및 annihilation operator의 matrix element는
+
+$$
+\begin{aligned}
+\langle n'|a|n\rangle&=\sqrt n\,\delta_{n',n-1},\\
+\langle n'|a^\dagger|n\rangle&=\sqrt{n+1}\,\delta_{n',n+1}.
+\end{aligned}
+$$
+
+앞의 정의를 역으로 풀면
+
+$$
+x=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),\qquad
+p=i\sqrt{\frac{m\hbar\omega}{2}}(a^\dagger-a).
+$$
+
+따라서
+
+$$
+\begin{aligned}
+\langle n'|x|n\rangle
+&=\sqrt{\frac{\hbar}{2m\omega}}
+\left(\sqrt n\,\delta_{n',n-1}
++\sqrt{n+1}\,\delta_{n',n+1}\right),\\
+\langle n'|p|n\rangle
+&=i\sqrt{\frac{m\hbar\omega}{2}}
+\left(-\sqrt n\,\delta_{n',n-1}
++\sqrt{n+1}\,\delta_{n',n+1}\right).
+\end{aligned}
+$$
+
+두 연산자는 number representation에서 대각행렬이 아니다. 인접한 energy level 사이에만 nonzero matrix element를 갖는다.
+
+### Energy Eigenfunctions
+
+Ground state의 조건 $a|0\rangle=0$을 position representation에서 표현한다. 1.7절에서 얻은 momentum operator의 미분 표현을 적용하면
+
+$$
+\left(x'+x_0^2\frac{d}{dx'}\right)
+\langle x'|0\rangle=0,
+\qquad
+x_0\equiv\sqrt{\frac{\hbar}{m\omega}}.
+$$
+
+$x_0$는 oscillator의 characteristic length이다. 위 일차 미분방정식의 정규화된 해는
+
+$$
+u_0(x')=\langle x'|0\rangle
+=\frac{1}{\pi^{1/4}\sqrt{x_0}}
+\exp\left(-\frac{x'^2}{2x_0^2}\right).
+$$
+
+Excited-state wave function은 creation operator의 position representation을 반복 적용하여 얻을 수 있다.
+
+$$
+u_n(x')=
+\frac{1}{\sqrt{n!}}
+\left[
+\frac{1}{\sqrt2x_0}
+\left(x'-x_0^2\frac{d}{dx'}\right)
+\right]^n u_0(x').
+$$
+
+따라서 operator algebra를 이용하면 energy spectrum뿐 아니라 위치 공간에서의 energy eigenfunction도 구성할 수 있다.
+
+### Expectation Values and Uncertainty
+
+$x$와 $p$는 number eigenvalue를 한 단위만큼 변화시키므로 모든 number eigenstate에서
+
+$$
+\langle n|x|n\rangle=\langle n|p|n\rangle=0.
+$$
+
+한편
+
+$$
+x^2=\frac{\hbar}{2m\omega}
+(a^2+a^{\dagger 2}+a^\dagger a+aa^\dagger)
+$$
+
+이므로 number eigenstate에서의 expectation value는
+
+$$
+\langle x^2\rangle_n
+=\frac{\hbar}{m\omega}\left(n+\frac12\right).
+$$
+
+같은 방법으로
+
+$$
+\langle p^2\rangle_n
+=m\hbar\omega\left(n+\frac12\right)
+$$
+
+를 얻는다. 따라서 kinetic energy와 potential energy의 expectation value는 각각 전체 에너지의 절반이다.
+
+$$
+\left\langle\frac{p^2}{2m}\right\rangle_n
+=\left\langle\frac12m\omega^2x^2\right\rangle_n
+=\frac{E_n}{2}.
+$$
+
+두 연산자의 expectation value가 영이므로 dispersion의 곱은
+
+$$
+\langle(\Delta x)^2\rangle_n
+\langle(\Delta p)^2\rangle_n
+=\hbar^2\left(n+\frac12\right)^2.
+$$
+
+Ground state에서는
+
+$$
+\langle(\Delta x)^2\rangle_0
+\langle(\Delta p)^2\rangle_0=\frac{\hbar^2}{4}
+$$
+
+이다. Ground-state wave function은 Gaussian이며 1.7절에서 다룬 minimum uncertainty wave packet에 해당한다. Excited state의 uncertainty product는 이 하한보다 크다.
+
+## 2.3.2 Time Development of the Oscillator
+
+이제 Heisenberg picture에서 oscillator의 시간 변화를 고려한다. 이하의 $x(t)$, $p(t)$, $a(t)$ 및 $a^\dagger(t)$는 Heisenberg operator이다.
+
+### Heisenberg Equations of Motion
+
+2.2절의 운동방정식을 적용하면
+
+$$
+\frac{dx}{dt}=\frac{p}{m},\qquad
+\frac{dp}{dt}=-m\omega^2x.
+$$
+
+이는 서로 결합된 두 일차 미분방정식이다. Ladder operator를 이용하면 두 방정식을 분리할 수 있다.
+
+$$
+\begin{aligned}
+\frac{da}{dt}
+&=\sqrt{\frac{m\omega}{2\hbar}}
+\left(\frac{p}{m}-i\omega x\right)\\
+&=-i\omega a,\\
+\frac{da^\dagger}{dt}&=i\omega a^\dagger.
+\end{aligned}
+$$
+
+따라서
+
+$$
+a(t)=a(0)e^{-i\omega t},\qquad
+a^\dagger(t)=a^\dagger(0)e^{i\omega t}.
+$$
+
+이 관계는 $N(t)=a^\dagger(t)a(t)=N(0)$임을 직접 보여준다. Hamiltonian 역시 constant of the motion이다.
+
+위 결과를 위치와 운동량으로 다시 표현하면
+
+$$
+\boxed{
+\begin{aligned}
+x(t)&=x(0)\cos\omega t+\frac{p(0)}{m\omega}\sin\omega t,\\
+p(t)&=-m\omega x(0)\sin\omega t+p(0)\cos\omega t.
+\end{aligned}
+}
+$$
+
+이는 고전적인 harmonic oscillator의 해와 동일한 형태의 operator equation이다.
+
+### Baker–Hausdorff Lemma
+
+Heisenberg operator를 time-evolution operator로 직접 변환하는 방식으로도 같은 결과를 얻을 수 있다. 이를 위해 다음 Baker–Hausdorff lemma를 도입한다.
+
+$$
+\begin{aligned}
+e^{i\lambda G}Ae^{-i\lambda G}
+&=A+i\lambda[G,A]\\
+&\quad+\frac{(i\lambda)^2}{2!}[G,[G,A]]+\cdots.
+\end{aligned}
+$$
+
+위 관계에서 $G$는 Hermitian operator이고 $\lambda$는 실수이다.
+
+$G=H$, $\lambda=t/\hbar$를 선택하면
+
+$$
+x(t)=e^{iHt/\hbar}x(0)e^{-iHt/\hbar}.
+$$
+
+반복되는 commutator는
+
+$$
+[H,x(0)]=-\frac{i\hbar}{m}p(0),\qquad
+[H,p(0)]=i\hbar m\omega^2x(0)
+$$
+
+을 이용하여 계산할 수 있다. 이에 따라
+
+$$
+\begin{aligned}
+x(t)
+&=x(0)+\frac{p(0)t}{m}
+-\frac{\omega^2t^2}{2!}x(0)
+-\frac{\omega^2t^3}{3!m}p(0)+\cdots\\
+&=x(0)\cos\omega t+\frac{p(0)}{m\omega}\sin\omega t.
+\end{aligned}
+$$
+
+이 결과는 Heisenberg equation of motion을 직접 풀어 얻은 결과와 일치한다.
+
+### Stationary States and Superposition States
+
+위치와 운동량 연산자의 시간 의존성이 고전적인 oscillator와 동일한 형태를 갖는다고 해서 모든 상태에서 expectation value가 진동하는 것은 아니다.
+
+Energy eigenstate에서는
+
+$$
+\langle n|x(t)|n\rangle=\langle n|p(t)|n\rangle=0.
+$$
+
+이는 energy eigenstate가 stationary state라는 2.1절의 결과와 일치한다. $n$이 아무리 크더라도 단일 energy eigenstate에서는 위치의 expectation value가 고전적인 oscillator처럼 진동하지 않는다.
+
+반면
+
+$$
+|\alpha\rangle=c_0|0\rangle+c_1|1\rangle
+$$
+
+과 같은 superposition state에서는 인접한 energy eigenstate 사이의 matrix element가 존재하므로
+
+$$
+\langle x(t)\rangle_\alpha
+=\sqrt{\frac{\hbar}{2m\omega}}
+\left(c_0^*c_1e^{-i\omega t}+c_1^*c_0e^{i\omega t}\right)
+$$
+
+이다. 즉, 두 성분의 상대 위상에 의해 expectation value가 진동한다.
+
+### Coherent States
+
+고전적인 oscillator에 가장 가까운 상태를 구성하려면 중심이 진동하면서도 wave packet의 형태가 유지되는 superposition state가 필요하다.
+
+원서에서는 이러한 상태로 annihilation operator의 eigenstate를 도입한다.
+
+$$
+a|\lambda\rangle=\lambda|\lambda\rangle,
+$$
+
+여기서 $a$는 non-Hermitian operator이므로 eigenvalue $\lambda$는 일반적으로 복소수이다. 이 상태를 coherent state라 한다.
+
+Number eigenbasis로 전개하면
+
+$$
+|\lambda\rangle=\sum_{n=0}^\infty f(n)|n\rangle.
+$$
+
+Eigenvalue equation과 ladder relation으로부터
+
+$$
+\sqrt{n+1}f(n+1)=\lambda f(n)
+$$
+
+을 얻는다. 따라서 전체 위상을 적절히 선택하고 정규화하면
+
+$$
+|\lambda\rangle=e^{-|\lambda|^2/2}
+\sum_{n=0}^\infty\frac{\lambda^n}{\sqrt{n!}}|n\rangle.
+$$
+
+Number distribution은 평균 $\bar n=|\lambda|^2$인 Poisson distribution이다.
+
+$$
+|f(n)|^2=e^{-\bar n}\frac{\bar n^n}{n!}.
+$$
+
+Coherent state의 주요 성질은 다음과 같다.
+
+- Ground state를 phase space에서 적절히 displacement하여 구성할 수 있다.
+- 시간발전 이후에도 coherent state의 형태를 유지한다.
+- 모든 시각에서 minimum uncertainty product를 만족한다.
+
+이 성질들은 고전적인 oscillator처럼 운동하는 expectation value와 형태가 유지되는 wave packet을 동시에 구현한다. 원서에서는 coherent state의 체계적인 성질에 대한 추가 유도를 연습문제로 남긴다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 2, Section 2.3.
