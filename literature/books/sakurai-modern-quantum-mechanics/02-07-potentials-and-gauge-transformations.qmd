@@ -1,0 +1,568 @@
+---
+title: "2.7 Potentials and Gauge Transformations"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 2, Section 2.7"
+order: 207
+number-sections: false
+---
+
+고전역학에서 potential은 힘을 구성하는 데 사용되지만, 양자역학에서는 wave function의 phase에도 직접 관여한다. 이 절에서는 potential의 변화와 state ket의 변환 사이의 관계를 살펴보고, 전자기학의 gauge invariance와 이에 관련된 양자역학적 현상을 다룬다.
+
+전자기학에 관한 식에서는 원서와 동일하게 Gaussian unit system을 사용하며, $e$는 부호를 포함한 입자의 전하이다.
+
+## 2.7.1 Constant Potentials
+
+시간과 공간에 무관한 상수 $V_0$를 potential에 더하는 변환을 고려하자.
+
+$$
+\widetilde V(\mathbf x)=V(\mathbf x)+V_0.
+$$
+
+고전역학에서는 potential의 gradient가 변하지 않으므로 입자의 운동이 변하지 않는다. 양자역학에서는 Hamiltonian이 $\widetilde H=H+V_0$로 변화한다.
+
+두 Hamiltonian에 대해 동일한 초기 state ket을 선택하면
+
+$$
+\begin{aligned}
+|\widetilde\alpha,t_0;t\rangle
+&=e^{-i(H+V_0)(t-t_0)/\hbar}|\alpha,t_0\rangle\\
+&=e^{-iV_0(t-t_0)/\hbar}|\alpha,t_0;t\rangle.
+\end{aligned}
+$$
+
+따라서 두 state ket은 전체 위상만 다르다. Energy eigenvalue는 $E\rightarrow E+V_0$로 변화하지만 energy difference는 유지되므로 관측가능량의 expectation value 및 Bohr frequency는 변하지 않는다.
+
+이러한 potential과 state ket의 대응되는 변환은 gauge transformation의 간단한 예이다.
+
+공간적으로 균일하지만 시간에 의존하는 $V_0(t)$에 대해서도
+
+$$
+\widetilde\psi(\mathbf x,t)=
+\exp\left[-\frac{i}{\hbar}\int_{t_0}^t V_0(t')dt'\right]
+\psi(\mathbf x,t)
+$$
+
+이다. 이는 각 시각에서 energy scale의 기준을 다르게 선택하는 것에 해당한다.
+
+### Potential Difference and Interference
+
+Potential의 공통적인 변화와 서로 다른 경로에 작용하는 potential difference는 구분해야 한다.
+
+원서에서는 charged-particle beam을 두 부분으로 나누어 각각 금속 cage 내부를 통과하도록 하는 사고실험을 고려한다. Wave packet이 cage 안에 있는 동안에만 각 cage의 potential을 변화시키면, 내부의 전기장이 영이더라도 두 성분은 서로 다른 phase factor를 얻는다.
+
+각 경로에 대한 potential energy를 $V_1(t)$와 $V_2(t)$라 하면 상대 위상의 변화는
+
+$$
+\Delta\varphi=\varphi_1-\varphi_2
+=\frac{1}{\hbar}\int_{t_i}^{t_f}
+[V_2(t)-V_1(t)]dt
+$$
+
+이다.
+
+두 beam을 다시 중첩하면 probability에 이 상대 위상에 의존하는 interference term이 나타난다. 각 wave packet에 작용하는 힘이 영이라는 조건이 상대 위상의 변화까지 배제하는 것은 아니다.
+
+## 2.7.2 Gravity in Quantum Mechanics
+
+균일한 중력장에 놓인 입자를 고려한다. 중력질량과 관성질량이 같다면 고전적인 운동방정식은
+
+$$
+m\ddot{\mathbf x}=-m\nabla\Phi_{\mathrm{grav}},
+\qquad
+\ddot{\mathbf x}=-g\hat{\mathbf z}
+$$
+
+이다. 따라서 고전적인 자유낙하의 trajectory는 질량에 의존하지 않는다.
+
+반면 양자역학의 wave equation은
+
+$$
+i\hbar\frac{\partial\psi}{\partial t}
+=\left[-\frac{\hbar^2}{2m}\nabla^2
++m\Phi_{\mathrm{grav}}\right]\psi
+$$
+
+이다. 양변을 $m$으로 나누더라도 $\hbar/m$이라는 조합이 남는다.
+
+Path-integral formulation에서도 균일한 중력장에 대한 action은
+
+$$
+S[x(t)]
+=m\int dt\left(\frac12\dot{\mathbf x}^2-gz\right)
+$$
+
+이므로 phase factor $e^{iS/\hbar}$에 $m/\hbar$가 나타난다.
+
+Ehrenfest theorem을 적용하면
+
+$$
+\frac{d^2}{dt^2}\langle\mathbf x\rangle
+=-g\hat{\mathbf z}
+$$
+
+이므로 위치의 expectation value에 대한 운동방정식에서는 질량이 상쇄된다. 그러나 wave function의 phase에 나타나는 양자역학적 효과는 질량에 의존할 수 있다.
+
+### Gravity-Induced Quantum Interference
+
+원서에서는 neutron beam을 두 경로 $A\rightarrow B\rightarrow D$ 및 $A\rightarrow C\rightarrow D$로 나누고 다시 중첩하는 interferometer를 고려한다.
+
+두 경로가 수평면에 있을 때에는 공통적인 중력 potential을 energy scale의 기준에 흡수할 수 있다. 반면 두 경로가 이루는 평면을 각도 $\delta$만큼 회전시키면 수평에 대응하는 두 segment 사이에 높이 차이 $l_2\sin\delta$가 발생한다.
+
+중성자 질량을 $m_n$, 각 segment의 길이를 $l_1$, 통과 시간을 $T$라 하면 원서의 근사에서 두 경로 사이의 중력에 의한 상대 위상은
+
+$$
+\boxed{
+\Delta\varphi=-\frac{m_ngl_2T\sin\delta}{\hbar}
+}
+$$
+
+이다. 다른 두 segment의 contribution은 서로 상쇄된다.
+
+Wave packet의 속도를 $v$라 하면 $T=l_1/v$이다. Reduced de Broglie wavelength $\bar\lambda=\hbar/(m_nv)$를 이용하여
+
+$$
+\Delta\varphi
+=-\frac{m_n^2gl_1l_2\bar\lambda\sin\delta}{\hbar^2}
+$$
+
+로 표현할 수도 있다. 통상적인 wavelength $\lambda=2\pi\bar\lambda$를 사용하면 분모에 추가로 $2\pi$가 들어간다.
+
+원서에서 소개하는 Colella–Overhauser–Werner experiment는 interferometer의 회전 각도에 따라 neutron interference pattern이 변화하는 현상을 보여준다.
+
+이 결과는 중력 potential이 Schrödinger equation에 포함된다는 사실을 간섭을 통해 검증하는 사례이다. 질량에 대한 의존성이 존재한다고 해서 곧바로 equivalence principle이 위배되는 것은 아니다. 원서에서도 중력질량과 관성질량을 구분하면 위의 질량 제곱이 두 질량의 곱으로 대체된다고 지적한다.
+
+## 2.7.3 Gauge Transformations in Electromagnetism
+
+### Hamiltonian of a Charged Particle
+
+시간에 무관한 scalar potential $\phi(\mathbf x)$와 vector potential $\mathbf A(\mathbf x)$에 의해
+
+$$
+\mathbf E=-\nabla\phi,\qquad
+\mathbf B=\nabla\times\mathbf A
+$$
+
+가 주어진다고 하자. 전하 $e$인 입자의 Hamiltonian은
+
+$$
+H=\frac{1}{2m}\left(\mathbf p-\frac ec\mathbf A\right)^2
++e\phi
+$$
+
+이다.
+
+운동량 연산자와 vector potential은 일반적으로 교환하지 않는다. 따라서 kinetic term은
+
+$$
+\left(\mathbf p-\frac ec\mathbf A\right)^2
+=\mathbf p^2-\frac ec
+(\mathbf p\cdot\mathbf A+\mathbf A\cdot\mathbf p)
++\frac{e^2}{c^2}\mathbf A^2
+$$
+
+으로 이해해야 한다.
+
+### Canonical and Mechanical Momenta
+
+Heisenberg equation of motion을 적용하면
+
+$$
+\dot x_i=\frac{1}{i\hbar}[x_i,H]
+=\frac{1}{m}\left(p_i-\frac ec A_i\right).
+$$
+
+따라서 translation의 generator로 정의한 canonical momentum $\mathbf p$는 일반적으로 질량과 속도의 곱과 일치하지 않는다.
+
+Mechanical momentum 또는 kinematical momentum을
+
+$$
+\boxed{\boldsymbol\Pi=m\dot{\mathbf x}
+=\mathbf p-\frac ec\mathbf A}
+$$
+
+로 정의한다.
+
+Canonical momentum의 성분은 $[p_i,p_j]=0$을 만족하지만 mechanical momentum의 성분은
+
+$$
+\begin{aligned}
+[\Pi_i,\Pi_j]
+&=\frac{i\hbar e}{c}(\partial_iA_j-\partial_jA_i)\\
+&=\frac{i\hbar e}{c}\epsilon_{ijk}B_k
+\end{aligned}
+$$
+
+를 만족한다.
+
+Hamiltonian을 $H=\boldsymbol\Pi^2/(2m)+e\phi$로 표현하고 Heisenberg equation을 적용하면
+
+$$
+\boxed{
+\frac{d\boldsymbol\Pi}{dt}
+=e\left[
+\mathbf E+\frac{1}{2c}
+(\dot{\mathbf x}\times\mathbf B
+-\mathbf B\times\dot{\mathbf x})
+\right]
+}
+$$
+
+이다. 이는 Lorentz force의 quantum-mechanical operator form이다. Velocity와 magnetic field의 성분이 일반적으로 교환하지 않으므로 magnetic force term의 operator ordering을 고려해야 한다.
+
+### Wave Equation and Probability Flux
+
+Position representation에서 Schrödinger equation은
+
+$$
+i\hbar\partial_t\psi=
+\left[
+\frac{1}{2m}\left(-i\hbar\nabla-\frac ec\mathbf A\right)^2
++e\phi
+\right]\psi.
+$$
+
+제곱에 포함된 미분 연산자는 wave function뿐 아니라 $\mathbf A$에도 작용한다.
+
+이 wave equation과 그 complex conjugate로부터
+
+$$
+\partial_t\rho+\nabla\cdot\mathbf j=0,\qquad
+\rho=|\psi|^2
+$$
+
+을 얻는다. Probability flux는
+
+$$
+\boxed{
+\mathbf j=\frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)
+-\frac{e}{mc}\mathbf A|\psi|^2
+}
+$$
+
+이다.
+
+Wave function을 $\psi=\sqrt\rho e^{iS/\hbar}$로 표현하면
+
+$$
+\mathbf j=\frac{\rho}{m}
+\left(\nabla S-\frac ec\mathbf A\right)
+$$
+
+이고, 적절한 경계 조건에서
+
+$$
+\int d^3x\,\mathbf j=\frac{\langle\boldsymbol\Pi\rangle}{m}.
+$$
+
+즉, probability flux와 관련된 운동량은 canonical momentum이 아니라 mechanical momentum이다.
+
+### Electromagnetic Gauge Transformation
+
+일반적인 electromagnetic gauge transformation은
+
+$$
+\widetilde{\mathbf A}=\mathbf A+\nabla\Lambda,\qquad
+\widetilde\phi=\phi-\frac1c\partial_t\Lambda
+$$
+
+이다. 이 변환에서
+
+$$
+\mathbf E=-\nabla\phi-\frac1c\partial_t\mathbf A,\qquad
+\mathbf B=\nabla\times\mathbf A
+$$
+
+는 유지된다.
+
+이후 원서의 논의에 따라 시간에 무관한 $\Lambda(\mathbf x)$를 고려한다. 이때 $\phi$는 유지된다.
+
+예를 들어 $\mathbf B=B\hat{\mathbf z}$는 다음 두 vector potential로부터 얻을 수 있다.
+
+$$
+\mathbf A_{\mathrm{sym}}=\frac B2(-y,x,0),\qquad
+\mathbf A_{\mathrm L}=(-By,0,0).
+$$
+
+두 표현은 $\Lambda=-Bxy/2$에 해당하는 gauge transformation으로 연결된다. 동일한 electromagnetic field를 나타내지만 Hamiltonian에서 canonical momentum의 성질은 달라질 수 있다.
+
+### Transformation of State Kets
+
+Gauge transformation 이후에도 위치와 mechanical momentum의 expectation value 및 state ket의 norm이 유지되어야 한다.
+
+변환된 상태를 $|\widetilde\alpha\rangle=G|\alpha\rangle$로 놓으면 이를 보장하는 조건은
+
+$$
+G^\dagger G=1,\qquad
+G^\dagger\mathbf xG=\mathbf x,\qquad
+G^\dagger\widetilde{\boldsymbol\Pi}G=\boldsymbol\Pi
+$$
+
+이다. 여기서
+
+$$
+\widetilde{\boldsymbol\Pi}
+=\mathbf p-\frac ec(\mathbf A+\nabla\Lambda).
+$$
+
+다음 unitary operator를 고려한다.
+
+$$
+\boxed{G=\exp\left[\frac{ie}{\hbar c}\Lambda(\mathbf x)\right]}.
+$$
+
+$\Lambda(\mathbf x)$는 실수인 위치 함수이므로 $G$는 unitary이며 위치 연산자와 교환한다.
+
+또한 canonical commutation relation을 이용하면
+
+$$
+G^\dagger\mathbf pG
+=\mathbf p+\frac ec\nabla\Lambda
+$$
+
+이다. 따라서
+
+$$
+G^\dagger\widetilde{\boldsymbol\Pi}G
+=\mathbf p+\frac ec\nabla\Lambda
+-\frac ec(\mathbf A+\nabla\Lambda)
+=\boldsymbol\Pi.
+$$
+
+이에 따라 시간에 무관한 gauge transformation에서
+
+$$
+\widetilde H=GHG^\dagger
+$$
+
+이다. 원래 Schrödinger equation의 해 $|\alpha,t\rangle$에 대해 $G|\alpha,t\rangle$은 변환된 Hamiltonian에 대한 해가 된다.
+
+### Transformation of Wave Functions
+
+Position representation에서 state ket의 변환은 local phase transformation으로 표현된다.
+
+$$
+\boxed{
+\widetilde\psi(\mathbf x,t)
+=e^{ie\Lambda(\mathbf x)/(\hbar c)}
+\psi(\mathbf x,t)
+}
+$$
+
+따라서 probability density는 변하지 않지만 action의 차원을 갖는 phase function은
+
+$$
+\widetilde S=S+\frac ec\Lambda
+$$
+
+로 변화한다. Probability flux를 계산하면
+
+$$
+\nabla\widetilde S-\frac ec\widetilde{\mathbf A}
+=\nabla S-\frac ec\mathbf A
+$$
+
+이므로 $\widetilde{\mathbf j}=\mathbf j$이다.
+
+요약하면 canonical momentum의 expectation value는 gauge-dependent이지만, mechanical momentum의 expectation value 및 probability flux는 gauge-invariant이다. Gauge transformation에서 potential만 변경하고 wave function을 유지하는 것이 아니라 두 양을 일관되게 변환해야 한다.
+
+원서에서는 gauge라는 용어가 Weyl의 초기 scale transformation에서 유래했으나, 양자역학에서는 local phase transformation에 대응한다고 설명한다.
+
+## 2.7.4 The Aharonov–Bohm Effect
+
+### Bound-State Formulation
+
+Charged particle이 내반경 $\rho_a$, 외반경 $\rho_b$인 hollow cylindrical shell 내부에 구속되어 있다고 하자. 내부의 구멍을 통과하는 magnetic field가 존재하되 입자가 접근할 수 있는 영역에서는 $\mathbf B=0$이라고 가정한다.
+
+Cylinder 내부의 magnetic field가 $B\hat{\mathbf z}$라면 외부 영역에서 Stokes theorem에 의해
+
+$$
+\oint\mathbf A\cdot d\mathbf l
+=\Phi_B=\pi\rho_a^2B.
+$$
+
+이에 대응하는 vector potential은
+
+$$
+\mathbf A=\frac{B\rho_a^2}{2\rho}\hat{\boldsymbol\varphi}
+=\frac{\Phi_B}{2\pi\rho}\hat{\boldsymbol\varphi}
+$$
+
+이다.
+
+Wave equation에서 azimuthal derivative는
+
+$$
+\frac{\partial}{\partial\varphi}
+\longrightarrow
+\frac{\partial}{\partial\varphi}
+-\frac{ie\Phi_B}{2\pi\hbar c}
+$$
+
+로 대체된다.
+
+Single-valued angular wave function $e^{i\ell\varphi}$ ($\ell\in\mathbb Z$)에 대해 angular kinetic term은
+
+$$
+\left(\ell-\frac{e\Phi_B}{2\pi\hbar c}\right)^2
+$$
+
+에 의존한다. 따라서 입자가 magnetic field에 직접 접근하지 못하더라도 energy spectrum은 enclosed magnetic flux에 의존할 수 있다.
+
+### Interference Formulation
+
+원서에서는 impenetrable cylinder를 두 경로가 둘러싸는 interference experiment를 path-integral formulation으로 설명한다.
+
+Magnetic vector potential이 존재하면 classical Lagrangian은
+
+$$
+L=L^{(0)}+\frac ec\dot{\mathbf x}\cdot\mathbf A
+$$
+
+이다. 따라서 특정 경로 $\gamma$의 action은
+
+$$
+S_\gamma=S_\gamma^{(0)}
++\frac ec\int_\gamma\mathbf A\cdot d\mathbf l
+$$
+
+로 변화하며 path integral에서 해당 경로의 contribution에는
+
+$$
+\exp\left[
+\frac{ie}{\hbar c}\int_\gamma\mathbf A\cdot d\mathbf l
+\right]
+$$
+
+이 곱해진다.
+
+Magnetic field가 영인 접근 가능한 영역에서 동일한 끝점을 연결하고 동일한 winding class에 속하는 경로들은 공통적인 추가 phase factor를 얻는다.
+
+Cylinder의 위쪽과 아래쪽을 지나는 두 경로를 비교하면 magnetic flux에 의한 상대 위상은
+
+$$
+\begin{aligned}
+\Delta\varphi
+&=\frac{e}{\hbar c}
+\left(\int_{\gamma_1}\mathbf A\cdot d\mathbf l
+-\int_{\gamma_2}\mathbf A\cdot d\mathbf l\right)\\
+&=\frac{e}{\hbar c}\oint\mathbf A\cdot d\mathbf l\\
+&=\frac{e\Phi_B}{\hbar c}.
+\end{aligned}
+$$
+
+따라서 interference pattern은 flux에 따라 주기적으로 변화한다. Gaussian unit system에서 flux의 주기는
+
+$$
+\boxed{\Phi_0=\frac{2\pi\hbar c}{|e|}}
+$$
+
+이다.
+
+### Gauge Invariance and Magnetic Flux
+
+입자가 접근 가능한 영역에서 Lorentz force가 영이더라도 Aharonov–Bohm phase는 영이 아닐 수 있다.
+
+$\nabla\times\mathbf A=0$이라는 조건으로부터 vector potential을 국소적으로 제거할 수는 있지만, enclosed flux가 존재하는 multiply connected region에서는 전 영역에 걸쳐 이를 제거하는 single-valued gauge transformation을 일반적으로 구성할 수 없다.
+
+한편 observable phase difference는 gauge-dependent vector potential 자체가 아니라 closed-loop integral, 즉 magnetic flux에 의해 결정된다. 원서에서는 이러한 점을 강조하며 Aharonov–Bohm effect를 magnetic field의 접근 가능성만으로는 설명할 수 없는 quantum interference 현상으로 다룬다.
+
+## 2.7.5 Magnetic Monopole
+
+Magnetic monopole이 존재한다고 가정할 경우 quantum mechanics가 magnetic charge에 부과하는 조건을 고려한다.
+
+원점에 magnetic charge $e_M$이 있다면 Gaussian unit system에서
+
+$$
+\mathbf B=\frac{e_M}{r^2}\hat{\mathbf r}
+$$
+
+이다. 원점을 둘러싸는 구면을 통과하는 magnetic flux는
+
+$$
+\oint\mathbf B\cdot d\mathbf A=4\pi e_M
+$$
+
+이다.
+
+### Vector Potentials in Two Regions
+
+위 magnetic field는 원점을 제외한 공간에서 다음 vector potential로 표현할 수 있다.
+
+$$
+\mathbf A^{(I)}
+=\frac{e_M(1-\cos\theta)}{r\sin\theta}
+\hat{\boldsymbol\varphi}.
+$$
+
+그러나 이 표현은 negative $z$-axis에서 singular하다.
+
+원점을 둘러싸는 구면 전체에서 매끄럽게 정의된 하나의 vector potential이 존재한다면 Stokes theorem에 의해 closed surface를 통과하는 curl의 flux는 영이어야 한다. 이는 $4\pi e_M$이라는 결과와 모순된다.
+
+따라서 서로 다른 영역에서 유효한 두 vector potential을 도입한다.
+
+$$
+\begin{aligned}
+\mathbf A^{(I)}
+&=\frac{e_M(1-\cos\theta)}{r\sin\theta}
+\hat{\boldsymbol\varphi},
+&&\theta<\pi-\epsilon,\\
+\mathbf A^{(II)}
+&=-\frac{e_M(1+\cos\theta)}{r\sin\theta}
+\hat{\boldsymbol\varphi},
+&&\theta>\epsilon.
+\end{aligned}
+$$
+
+첫 번째 표현은 negative $z$-axis 주변을 제외한 영역에서, 두 번째 표현은 positive $z$-axis 주변을 제외한 영역에서 유효하다. 두 영역을 합하면 원점을 제외한 공간을 기술할 수 있다.
+
+Overlap region에서
+
+$$
+\mathbf A^{(II)}-\mathbf A^{(I)}
+=-\frac{2e_M}{r\sin\theta}\hat{\boldsymbol\varphi}
+=\nabla\Lambda
+$$
+
+이므로 국소적인 gauge function을
+
+$$
+\Lambda=-2e_M\varphi
+$$
+
+로 선택할 수 있다.
+
+### Dirac Quantization Condition
+
+전하 $e$인 입자의 wave function은 두 영역의 overlap에서 gauge transformation에 의해 연결된다.
+
+$$
+\psi^{(II)}
+=e^{-2iee_M\varphi/(\hbar c)}\psi^{(I)}.
+$$
+
+각 영역에서 wave function은 single-valued이어야 한다. 따라서 overlap region에서 $\varphi$를 $2\pi$만큼 증가시켰을 때 transition phase factor 역시 원래 값으로 되돌아와야 한다.
+
+$$
+\exp\left(-\frac{4\pi iee_M}{\hbar c}\right)=1.
+$$
+
+이로부터
+
+$$
+\boxed{\frac{2ee_M}{\hbar c}=N,\qquad N\in\mathbb Z}
+$$
+
+이라는 Dirac quantization condition을 얻는다.
+
+즉, electric charge $e$가 주어지면 magnetic charge는 $\hbar c/(2|e|)$의 정수배로 양자화되어야 한다. 반대로 nonzero magnetic charge의 존재를 가정하면 electric charge에도 quantization condition이 부과된다.
+
+이 결과는 magnetic monopole의 존재 자체를 예측하거나 증명하는 것은 아니다. Magnetic monopole이 존재한다는 가정과 wave function의 single-valuedness 및 gauge consistency로부터 얻은 조건이다.
+
+원서에서는 이와 같은 두 영역의 vector potential을 이용하는 유도법을 Wu–Yang의 접근으로 소개하며, 이후 Berry phase와 관련하여 이 문제를 다시 논의한다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 2, Section 2.7.
+
+### Note on Notation
+
+중력 유도 상대 위상에서 원서의 식 (2.337)에 등장하는 wavelength 표기는 $\hbar/p$를 사용해야 앞선 식 (2.336)과 일치한다. 본문에서는 이를 reduced de Broglie wavelength $\bar\lambda$로 명시하여 통상적인 wavelength $h/p$와 구분하였다.
