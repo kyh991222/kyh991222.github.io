@@ -1,0 +1,649 @@
+---
+title: "3.8 Addition of Angular Momenta"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.8"
+order: 308
+number-sections: false
+---
+
+여러 angular momentum을 갖는 계의 전체 회전은 각각의 자유도에 대한 회전을 함께 고려하여 기술한다. 이 절에서는 total angular momentum을 정의하고, 개별 angular momentum의 eigenbasis와 total angular momentum의 eigenbasis 사이의 change of basis를 살펴본다.
+
+## 3.8.1 Simple Examples of Angular-Momentum Addition
+
+### Orbital and Spin Angular Momenta
+
+Spin-$1/2$ 입자의 위치와 spin을 모두 고려하면 전체 ket space는 orbital space와 spin space의 direct product이다.
+
+$$
+\mathcal H=\mathcal H_{\mathrm{orb}}\otimes\mathcal H_{\mathrm{spin}}.
+$$
+
+예를 들어 position eigenket과 spin eigenket을 이용하여
+
+$$
+|\mathbf x',\pm\rangle=|\mathbf x'\rangle\otimes|\pm\rangle
+$$
+
+라는 product basis를 구성할 수 있다. 서로 다른 공간에 작용하는 연산자는 교환한다.
+
+전체 회전의 generator는
+
+$$
+\boxed{
+\mathbf J=\mathbf L\otimes I+I\otimes\mathbf S
+}
+$$
+
+이다. 이를 간단히 $\mathbf J=\mathbf L+\mathbf S$로 나타낸다.
+
+두 항이 교환하므로 finite rotation operator는
+
+$$
+\begin{aligned}
+\mathcal D(R)
+&=\exp\left(-\frac{i\phi}{\hbar}\mathbf J\cdot\hat{\mathbf n}\right)\\
+&=\exp\left(-\frac{i\phi}{\hbar}\mathbf L\cdot\hat{\mathbf n}\right)
+\otimes
+\exp\left(-\frac{i\phi}{\hbar}\mathbf S\cdot\hat{\mathbf n}\right).
+\end{aligned}
+$$
+
+Position representation에서 state ket은 two-component wave function으로 표현된다.
+
+$$
+\psi(\mathbf x')=
+\begin{pmatrix}
+\langle\mathbf x',+|\alpha\rangle\\
+\langle\mathbf x',-|\alpha\rangle
+\end{pmatrix}.
+$$
+
+각 성분의 절댓값 제곱은 해당 위치에서 각각의 spin eigenvalue를 얻을 probability density이다.
+
+Orbital과 spin의 angular momentum을 기술하는 basis로는 $L^2,S^2,L_z,S_z$의 simultaneous eigenkets를 사용할 수 있다. 또는 $L^2,S^2,J^2,J_z$의 simultaneous eigenkets를 사용할 수 있다. Angular-momentum addition의 주요 문제는 이 두 basis 사이의 관계를 구하는 것이다.
+
+### Two Spin-1/2 Particles
+
+Orbital degree of freedom을 제외한 두 spin-$1/2$ 입자의 total spin은
+
+$$
+\mathbf S=\mathbf S_1\otimes I+I\otimes\mathbf S_2
+$$
+
+이다. 각 입자의 spin operator는 angular momentum commutation relations를 만족하며 서로 다른 입자에 대한 spin operator는 교환한다.
+
+따라서 total spin도
+
+$$
+[S_i,S_j]=i\hbar\epsilon_{ijk}S_k
+$$
+
+를 만족한다.
+
+전체 spin space의 dimensionality는 $2\times2=4$이다. 이 공간에는 두 가지 basis를 선택할 수 있다.
+
+- Product basis: $S_{1z},S_{2z}$의 eigenkets인 $|++\rangle,|+-\rangle,|-+\rangle,|--\rangle$.
+- Total-spin basis: $S^2,S_z$의 eigenkets인 $|s,m\rangle$.
+
+Total-spin basis에서 $s=1$인 세 상태를 triplet, $s=0$인 한 상태를 singlet이라 한다.
+
+### Construction of Triplet and Singlet States
+
+두 spin이 모두 양의 $z$축 방향인 경우 $m=1$이므로
+
+$$
+|1,1\rangle=|++\rangle.
+$$
+
+Total-spin lowering operator는
+
+$$
+S_-=S_{1-}+S_{2-}
+$$
+
+이다. 이를 위 식에 적용하면
+
+$$
+\hbar\sqrt2|1,0\rangle
+=\hbar(|-+\rangle+|+-\rangle).
+$$
+
+따라서
+
+$$
+|1,0\rangle=\frac{|+-\rangle+|-+\rangle}{\sqrt2}.
+$$
+
+다시 lowering operator를 적용하면 $|1,-1\rangle=|--\rangle$이다.
+
+나머지 한 상태는 이 세 triplet states와 직교해야 한다. Phase convention을 선택하면
+
+$$
+|0,0\rangle=\frac{|+-\rangle-|-+\rangle}{\sqrt2}.
+$$
+
+즉, 두 basis 사이의 관계는
+
+$$
+\boxed{
+\begin{aligned}
+|1,1\rangle&=|++\rangle,\\
+|1,0\rangle&=\frac{|+-\rangle+|-+\rangle}{\sqrt2},\\
+|1,-1\rangle&=|--\rangle,\\
+|0,0\rangle&=\frac{|+-\rangle-|-+\rangle}{\sqrt2}.
+\end{aligned}
+}
+$$
+
+이다. 여기서 triplet과 singlet의 구분은 total spin의 eigenvalue에 따른 것이며 개별 입자의 spin 방향만으로 결정되지 않는다.
+
+### Change of Basis
+
+같은 결과를 $S^2$의 matrix representation을 대각화하여 얻을 수도 있다.
+
+$$
+\begin{aligned}
+S^2
+&=S_1^2+S_2^2+2\mathbf S_1\cdot\mathbf S_2\\
+&=S_1^2+S_2^2+2S_{1z}S_{2z}
++S_{1+}S_{2-}+S_{1-}S_{2+}.
+\end{aligned}
+$$
+
+Product basis에서 이는
+
+$$
+S^2\doteq\hbar^2
+\begin{pmatrix}
+2&0&0&0\\
+0&1&1&0\\
+0&1&1&0\\
+0&0&0&2
+\end{pmatrix}
+$$
+
+이다. Eigenvalue는 $2\hbar^2$와 $0$이며 각각 triplet 및 singlet에 해당한다.
+
+이 행렬을 대각화하는 unitary transformation의 matrix elements가 이 문제의 Clebsch–Gordan coefficients이다.
+
+## 3.8.2 Formal Theory of Angular-Momentum Addition
+
+서로 다른 subspace에 작용하는 두 angular momentum $\mathbf J_1,\mathbf J_2$를 고려한다.
+
+$$
+[J_{ai},J_{aj}]=i\hbar\epsilon_{ijk}J_{ak},
+\qquad a=1,2,
+$$
+
+$$
+[J_{1i},J_{2j}]=0.
+$$
+
+두 subspace를 동일한 축에 대해 동일한 각도만큼 회전시키는 infinitesimal operator를 구성하면 일차항까지
+
+$$
+\begin{aligned}
+\mathcal D_1\otimes\mathcal D_2
+&=\left(I-\frac{i\delta\phi}{\hbar}\mathbf J_1\cdot\hat{\mathbf n}\right)
+\otimes
+\left(I-\frac{i\delta\phi}{\hbar}\mathbf J_2\cdot\hat{\mathbf n}\right)\\
+&=I-\frac{i\delta\phi}{\hbar}
+(\mathbf J_1\otimes I+I\otimes\mathbf J_2)
+\cdot\hat{\mathbf n}.
+\end{aligned}
+$$
+
+따라서 전체 계의 angular momentum은
+
+$$
+\boxed{\mathbf J=\mathbf J_1\otimes I+I\otimes\mathbf J_2}
+$$
+
+이다. 이하에서는 tensor-product identity를 생략하여 $\mathbf J=\mathbf J_1+\mathbf J_2$로 쓴다.
+
+Total angular momentum은
+
+$$
+[J_i,J_j]=i\hbar\epsilon_{ijk}(J_{1k}+J_{2k})
+=i\hbar\epsilon_{ijk}J_k
+$$
+
+를 만족하므로 3.5절의 eigenvalue spectrum과 ladder relation을 그대로 적용할 수 있다.
+
+### Uncoupled and Coupled Bases
+
+개별 angular momentum의 크기 $j_1,j_2$가 주어졌을 때 두 가지 basis를 선택할 수 있다.
+
+**Option A: Uncoupled basis**
+
+$J_1^2,J_2^2,J_{1z},J_{2z}$의 simultaneous eigenkets를 선택한다.
+
+$$
+|j_1j_2;m_1m_2\rangle
+=|j_1,m_1\rangle\otimes|j_2,m_2\rangle.
+$$
+
+각 $J_a^2$의 eigenvalue는 $\hbar^2j_a(j_a+1)$이며 $J_{az}$의 eigenvalue는 $\hbar m_a$이다.
+
+**Option B: Coupled basis**
+
+$J_1^2,J_2^2,J^2,J_z$의 simultaneous eigenkets를 선택한다.
+
+$$
+|j_1j_2;jm\rangle.
+$$
+
+$J_1^2,J_2^2$의 eigenvalue는 동일하며
+
+$$
+\begin{aligned}
+J^2|j_1j_2;jm\rangle
+&=\hbar^2j(j+1)|j_1j_2;jm\rangle,\\
+J_z|j_1j_2;jm\rangle
+&=\hbar m|j_1j_2;jm\rangle.
+\end{aligned}
+$$
+
+두 basis를 구분해야 하는 이유는
+
+$$
+J^2=J_1^2+J_2^2+2J_{1z}J_{2z}
++J_{1+}J_{2-}+J_{1-}J_{2+}
+$$
+
+에 의해 일반적으로
+
+$$
+[J^2,J_{1z}]\ne0,\qquad
+[J^2,J_{2z}]\ne0
+$$
+
+이기 때문이다. 반면 $[J^2,J_z]=0$이다.
+
+### Clebsch–Gordan Coefficients
+
+Uncoupled basis의 completeness를 이용하면
+
+$$
+|j_1j_2;jm\rangle
+=\sum_{m_1,m_2}
+|j_1j_2;m_1m_2\rangle
+\langle j_1j_2;m_1m_2|j_1j_2;jm\rangle.
+$$
+
+이 transformation matrix의 elements를 Clebsch–Gordan coefficients라 한다.
+
+$$
+\boxed{
+C_{m_1m_2}^{jm}
+\equiv\langle j_1j_2;m_1m_2|j_1j_2;jm\rangle
+}
+$$
+
+이하에서는 $j_1,j_2$를 고정하여 coefficient의 표기에서 생략한다.
+
+### Selection Rules
+
+첫 번째 조건은 $J_z=J_{1z}+J_{2z}$로부터 얻어진다.
+
+$$
+\langle j_1j_2;m_1m_2|
+(J_z-J_{1z}-J_{2z})|j_1j_2;jm\rangle=0
+$$
+
+이므로
+
+$$
+\hbar(m-m_1-m_2)C_{m_1m_2}^{jm}=0.
+$$
+
+따라서 coefficient가 nonzero이기 위해서는
+
+$$
+\boxed{m=m_1+m_2}
+$$
+
+이어야 한다.
+
+두 번째 조건은 가능한 total angular momentum quantum number의 범위이다.
+
+$$
+\boxed{
+j=|j_1-j_2|,\ |j_1-j_2|+1,\ldots,j_1+j_2.
+}
+$$
+
+원서에서는 이 범위가 두 basis의 dimensionality와 일치함을 확인한다. $j_1\ge j_2$라 하면
+
+$$
+\begin{aligned}
+\sum_{j=j_1-j_2}^{j_1+j_2}(2j+1)
+&=(2j_1+1)(2j_2+1).
+\end{aligned}
+$$
+
+이는 uncoupled basis의 dimensionality와 같다. 원서에서는 범위에 대한 완전한 증명을 Appendix D로 돌린다.
+
+### Orthogonality
+
+두 basis가 orthonormal이므로 transformation matrix는 unitary이다. Clebsch–Gordan coefficients를 실수로 선택하는 통상적인 phase convention에서는 이 matrix가 orthogonal이다.
+
+따라서
+
+$$
+\sum_{j,m}
+C_{m_1m_2}^{jm}C_{m_1'm_2'}^{jm}
+=\delta_{m_1m_1'}\delta_{m_2m_2'}
+$$
+
+및
+
+$$
+\sum_{m_1,m_2}
+C_{m_1m_2}^{jm}C_{m_1m_2}^{j'm'}
+=\delta_{jj'}\delta_{mm'}
+$$
+
+이다.
+
+특히 normalization은
+
+$$
+\sum_{m_1+m_2=m}|C_{m_1m_2}^{jm}|^2=1
+$$
+
+이다.
+
+Clebsch–Gordan coefficients와 Wigner 3-j symbol 사이에는 다음 관계가 있다.
+
+$$
+C_{m_1m_2}^{jm}
+=(-1)^{j_1-j_2+m}\sqrt{2j+1}
+\begin{pmatrix}
+j_1&j_2&j\\
+m_1&m_2&-m
+\end{pmatrix}.
+$$
+
+## 3.8.3 Recursion Relations for the Clebsch–Gordan Coefficients
+
+Clebsch–Gordan coefficients는 ladder operators의 작용을 이용하여 계산할 수 있다.
+
+Coupled basis와 uncoupled basis의 expansion에
+
+$$
+J_\pm=J_{1\pm}+J_{2\pm}
+$$
+
+를 작용시킨다.
+
+좌변은
+
+$$
+J_\pm|j_1j_2;jm\rangle
+=\hbar\sqrt{(j\mp m)(j\pm m+1)}
+|j_1j_2;j,m\pm1\rangle
+$$
+
+이다. 우변에서는 $J_{1\pm}$와 $J_{2\pm}$가 각각 $m_1$과 $m_2$를 변화시킨다.
+
+양변에 $\langle j_1j_2;m_1m_2|$를 작용시키면
+
+$$
+\boxed{
+\begin{aligned}
+&\sqrt{(j\mp m)(j\pm m+1)}
+C_{m_1m_2}^{j,m\pm1}\\
+&=\sqrt{(j_1\mp m_1+1)(j_1\pm m_1)}
+C_{m_1\mp1,m_2}^{jm}\\
+&\quad+\sqrt{(j_2\mp m_2+1)(j_2\pm m_2)}
+C_{m_1,m_2\mp1}^{jm}.
+\end{aligned}
+}
+$$
+
+이것이 Clebsch–Gordan coefficients의 recursion relations이다. 위 식에서는 $m_1+m_2=m\pm1$이다.
+
+### Construction of Coefficients
+
+고정된 $j_1,j_2,j$에 대해 허용되는 $(m_1,m_2)$는
+
+$$
+|m_1|\le j_1,\qquad |m_2|\le j_2,\qquad
+|m_1+m_2|\le j
+$$
+
+를 만족한다.
+
+원서에서는 이 영역을 $m_1m_2$-plane에 나타내고, raising 및 lowering relation이 서로 인접한 세 점의 coefficient를 연결한다는 점을 이용한다.
+
+허용 영역의 경계에서는 일부 coefficient가 영이므로 하나의 coefficient를 다른 하나와 직접 연결할 수 있다. 이를 시작으로 recursion relations를 반복 적용하여 나머지 coefficient를 상대적으로 결정한다.
+
+마지막으로 normalization과 overall phase convention을 사용하면 coefficients를 결정할 수 있다.
+
+### Coupling Orbital Angular Momentum with Spin 1/2
+
+중요한 예로 $j_1=l$, $j_2=s=1/2$인 경우를 고려한다.
+
+가능한 total angular momentum은
+
+$$
+j=l+\frac12,\qquad j=l-\frac12
+$$
+
+이며 두 번째 값은 $l>0$일 때에만 존재한다.
+
+고정된 $m$에서 uncoupled basis의 가능한 두 성분은
+
+$$
+|m_l=m-\tfrac12,m_s=\tfrac12\rangle,
+\qquad
+|m_l=m+\tfrac12,m_s=-\tfrac12\rangle
+$$
+
+이다.
+
+먼저 $j=l+1/2$의 highest-weight state는
+
+$$
+|j=l+\tfrac12,m=l+\tfrac12\rangle
+=|m_l=l,m_s=\tfrac12\rangle
+$$
+
+로 선택한다.
+
+Lowering recursion에서 $m_s=1/2$인 성분을 고려하면
+
+$$
+\begin{aligned}
+&\langle m-\tfrac12,\tfrac12|l+\tfrac12,m\rangle\\
+&=\sqrt{\frac{l+m+1/2}{l+m+3/2}}
+\langle m+\tfrac12,\tfrac12|l+\tfrac12,m+1\rangle.
+\end{aligned}
+$$
+
+이를 highest-weight state까지 반복하면 중간 인자들이 상쇄되어
+
+$$
+\langle m-\tfrac12,\tfrac12|l+\tfrac12,m\rangle
+=\sqrt{\frac{l+m+1/2}{2l+1}}
+$$
+
+이다.
+
+나머지 coefficient는 normalization, orthogonality 및 phase convention으로부터 결정할 수 있다.
+
+$$
+A=\sqrt{\frac{l+m+1/2}{2l+1}},\qquad
+B=\sqrt{\frac{l-m+1/2}{2l+1}}
+$$
+
+로 놓으면
+
+$$
+\boxed{
+\begin{aligned}
+|l+\tfrac12,m\rangle
+&=A|m-\tfrac12,+\tfrac12\rangle
++B|m+\tfrac12,-\tfrac12\rangle,\\
+|l-\tfrac12,m\rangle
+&=-B|m-\tfrac12,+\tfrac12\rangle
++A|m+\tfrac12,-\tfrac12\rangle.
+\end{aligned}
+}
+$$
+
+경계에서 존재하지 않는 uncoupled state는 해당 coefficient가 영인 것으로 이해한다.
+
+### Spin-Angular Functions
+
+3.6절의 spherical harmonics와 3.2절의 two-component spinor를 이용하면 위 coupled states의 angular dependence를 다음과 같이 표현할 수 있다.
+
+$$
+\boxed{
+\mathcal Y_l^{j=l\pm1/2,m}(\theta,\phi)
+=\frac1{\sqrt{2l+1}}
+\begin{pmatrix}
+\pm\sqrt{l\pm m+1/2}\,Y_l^{m-1/2}(\theta,\phi)\\
+\sqrt{l\mp m+1/2}\,Y_l^{m+1/2}(\theta,\phi)
+\end{pmatrix}
+}
+$$
+
+여기서 위쪽과 아래쪽 부호는 각각 $j=l+1/2$와 $j=l-1/2$에 대응한다.
+
+이 spin-angular functions는 $L^2,S^2,J^2,J_z$의 simultaneous eigenfunctions이다.
+
+또한
+
+$$
+J^2=L^2+S^2+2\mathbf L\cdot\mathbf S
+$$
+
+이므로
+
+$$
+\mathbf L\cdot\mathbf S=\frac12(J^2-L^2-S^2).
+$$
+
+따라서 이 연산자의 eigenvalue는
+
+$$
+\begin{aligned}
+\frac{\hbar^2}{2}
+[j(j+1)-l(l+1)-s(s+1)]
+&=
+\begin{cases}
+\hbar^2l/2,&j=l+1/2,\\
+-\hbar^2(l+1)/2,&j=l-1/2.
+\end{cases}
+\end{aligned}
+$$
+
+이다. 이는 spin–orbit interaction을 고려할 때 유용한 결과이다.
+
+## 3.8.4 Clebsch–Gordan Coefficients and Rotation Matrices
+
+Angular-momentum addition은 rotation operator의 representation을 결합하는 문제로도 이해할 수 있다.
+
+### Decomposition of a Product Representation
+
+Uncoupled basis에서 전체 회전의 matrix representation은
+
+$$
+D^{(j_1)}(R)\otimes D^{(j_2)}(R)
+$$
+
+이다. Coupled basis로 변환하면 서로 다른 $j$에 해당하는 irreducible representation들의 block-diagonal form을 얻는다.
+
+$$
+\boxed{
+D^{(j_1)}\otimes D^{(j_2)}
+\simeq
+\bigoplus_{j=|j_1-j_2|}^{j_1+j_2}D^{(j)}
+}
+$$
+
+여기서 $\simeq$는 Clebsch–Gordan transformation을 통해 연결되는 equivalent representation임을 나타낸다.
+
+예를 들어 두 spin-$1/2$ representation의 product는
+
+$$
+D^{(1/2)}\otimes D^{(1/2)}
+\simeq D^{(1)}\oplus D^{(0)}
+$$
+
+이다. 이는 앞서 구한 triplet과 singlet의 분해에 해당한다.
+
+### Clebsch–Gordan Series
+
+Uncoupled basis에서 rotation operator의 matrix element는 두 rotation matrices의 product이다.
+
+$$
+\begin{aligned}
+&\langle j_1j_2;m_1m_2|\mathcal D(R)
+|j_1j_2;m_1'm_2'\rangle\\
+&=D_{m_1m_1'}^{(j_1)}(R)
+D_{m_2m_2'}^{(j_2)}(R).
+\end{aligned}
+$$
+
+동일한 matrix element에서 coupled basis의 completeness를 양쪽에 삽입한다. Rotation operator는 $j$를 변화시키지 않으므로
+
+$$
+\boxed{
+D_{m_1m_1'}^{(j_1)}(R)D_{m_2m_2'}^{(j_2)}(R)
+=\sum_{j,m,m'}
+C_{m_1m_2}^{jm}
+C_{m_1'm_2'}^{jm'}
+D_{mm'}^{(j)}(R)
+}
+$$
+
+이다. Coefficients가 실수인 convention을 사용하였다.
+
+이를 Clebsch–Gordan series라 한다. 두 rotation matrices의 product를 total angular momentum에 해당하는 rotation matrices의 linear combination으로 표현한 것이다.
+
+### Application to Spherical Harmonics
+
+3.6절에서 spherical harmonics와 rotation matrix 사이의 관계를 얻었다.
+
+$$
+Y_l^m(\theta,\phi)
+=\sqrt{\frac{2l+1}{4\pi}}
+D_{m0}^{(l)*}(\phi,\theta,0).
+$$
+
+Clebsch–Gordan series에서 $j_1=l_1$, $j_2=l_2$, $m_1'=m_2'=0$으로 놓고 complex conjugation을 취하면
+
+$$
+\begin{aligned}
+Y_{l_1}^{m_1}Y_{l_2}^{m_2}
+&=\sum_{l,m}
+\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\\
+&\quad\times
+\langle l_1l_2;00|l_1l_2;l0\rangle
+\langle l_1l_2;m_1m_2|l_1l_2;lm\rangle
+Y_l^m.
+\end{aligned}
+$$
+
+양변에 $Y_l^{m*}$를 곱하고 solid angle에 대해 적분하면 spherical harmonics의 orthogonality에 의해
+
+$$
+\boxed{
+\begin{aligned}
+&\int d\Omega\,Y_l^{m*}Y_{l_1}^{m_1}Y_{l_2}^{m_2}\\
+&=\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\\
+&\quad\times\langle l_1l_2;00|l_1l_2;l0\rangle
+\langle l_1l_2;m_1m_2|l_1l_2;lm\rangle.
+\end{aligned}
+}
+$$
+
+첫 번째 Clebsch–Gordan coefficient와 square-root factor는 $m_1,m_2,m$에 의존하지 않는다. Orientation에 대한 dependence는 두 번째 coefficient에 포함된다.
+
+이는 3.11절에서 다룰 Wigner–Eckart theorem의 구체적인 사례이며 atomic 및 nuclear spectroscopy에서 multipole matrix elements를 계산하는 데 사용된다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.8.
