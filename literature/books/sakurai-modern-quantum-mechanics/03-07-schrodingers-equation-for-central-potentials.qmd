@@ -1,0 +1,596 @@
+---
+title: "3.7 Schrödinger's Equation for Central Potentials"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.7"
+order: 307
+number-sections: false
+---
+
+앞 절에서는 orbital angular momentum의 eigenfunction인 spherical harmonics를 구하였다. 이 절에서는 spherically symmetric potential에 대한 Schrödinger equation을 radial equation으로 환원하고, 대표적인 central potential의 energy spectrum을 구한다.
+
+Central potential problem의 Hamiltonian은
+
+$$
+H=\frac{\mathbf p^2}{2M}+V(r),\qquad r=|\mathbf x|
+$$
+
+이다. 질량과 magnetic quantum number $m$을 구분하기 위해 입자의 질량을 $M$으로 나타낸다.
+
+Spherical symmetry에 의해
+
+$$
+[L_i,\mathbf p^2]=[L_i,\mathbf x^2]=0
+$$
+
+이며, 따라서
+
+$$
+[L_i,H]=[L^2,H]=0.
+$$
+
+즉, orbital angular momentum은 constant of the motion이다.
+
+## 3.7.1 The Radial Equation
+
+Hamiltonian, $L^2$ 및 $L_z$의 simultaneous eigenket을 $|E,l,m\rangle$으로 나타내면
+
+$$
+\begin{aligned}
+H|E,l,m\rangle&=E|E,l,m\rangle,\\
+L^2|E,l,m\rangle&=\hbar^2l(l+1)|E,l,m\rangle,\\
+L_z|E,l,m\rangle&=\hbar m|E,l,m\rangle.
+\end{aligned}
+$$
+
+Position-space eigenfunction은 radial part와 angular part로 분리된다.
+
+$$
+\psi_{Elm}(\mathbf x)=R_{El}(r)Y_l^m(\theta,\phi).
+$$
+
+3.6절에서 구한 kinetic-energy operator의 spherical-coordinate representation을 이용하면
+
+$$
+\boxed{
+\left[
+-\frac{\hbar^2}{2Mr^2}\frac{d}{dr}
+\left(r^2\frac{d}{dr}\right)
++\frac{\hbar^2l(l+1)}{2Mr^2}
++V(r)
+\right]R_{El}(r)=ER_{El}(r)
+}
+$$
+
+을 얻는다. 이를 radial equation이라 한다.
+
+### Effective Potential
+
+Reduced radial wave function을
+
+$$
+u_{El}(r)=rR_{El}(r)
+$$
+
+로 정의하면 radial equation은
+
+$$
+\boxed{
+-\frac{\hbar^2}{2M}\frac{d^2u_{El}}{dr^2}
++V_{\mathrm{eff}}(r)u_{El}(r)=Eu_{El}(r)
+}
+$$
+
+로 단순화된다. 여기서
+
+$$
+V_{\mathrm{eff}}(r)=V(r)+\frac{\hbar^2l(l+1)}{2Mr^2}.
+$$
+
+Spherical harmonics가 정규화되어 있으므로 bound state의 normalization condition은
+
+$$
+\int_0^\infty dr\,r^2|R_{El}(r)|^2
+=\int_0^\infty dr\,|u_{El}(r)|^2=1
+$$
+
+이다.
+
+따라서 radial problem은 반직선 $r\ge0$에서 effective potential을 갖는 1차원 문제와 유사하다. Effective potential의 두 번째 항은 angular momentum barrier이다. $l>0$이고 원점에서 $V(r)$의 singularity가 충분히 약하면 이 항이 원점 부근에서 지배적이다.
+
+### Behavior near the Origin
+
+Potential이
+
+$$
+\lim_{r\to0}r^2V(r)=0
+$$
+
+을 만족한다고 가정한다. 원점 부근의 leading-order radial equation은
+
+$$
+u_{El}''(r)\simeq\frac{l(l+1)}{r^2}u_{El}(r)
+$$
+
+이다.
+
+Power-law solution을 대입하면 두 독립적인 해의 leading behavior는
+
+$$
+u_{El}(r)\sim Ar^{l+1}+Br^{-l}
+$$
+
+이다.
+
+$B\ne0$이면 $R_{El}\sim r^{-l-1}$이며, $l\ge1$에서는 원점 부근에서 정규화할 수 없다. $l=0$의 경우 $R\sim1/r$은 원점 부근에서 적분 가능하지만
+
+$$
+\nabla^2\frac1r=-4\pi\delta^{(3)}(\mathbf x)
+$$
+
+이므로 원점에 별도의 point interaction이 없는 일반적인 central potential의 regular solution으로 허용되지 않는다.
+
+따라서
+
+$$
+\boxed{
+u_{El}(r)\sim r^{l+1},\qquad R_{El}(r)\sim r^l
+\quad(r\to0)
+}
+$$
+
+이다. $l=0$인 s-state는 원점에서 nonzero amplitude를 가질 수 있지만 $l>0$인 상태의 amplitude는 원점에서 영으로 감소한다.
+
+### Behavior at Large Distances
+
+$V(r)\to0$인 potential에서 $E<0$인 bound state를 고려한다. 충분히 큰 $r$에서는
+
+$$
+u_{El}''(r)\simeq\kappa^2u_{El}(r),\qquad
+\kappa=\frac{\sqrt{-2ME}}{\hbar}.
+$$
+
+정규화 가능한 해의 leading exponential behavior는 $e^{-\kappa r}$이다.
+
+Dimensionless variable $\rho=\kappa r$를 도입하고 원점과 무한대에서의 주요 거동을 분리하면
+
+$$
+u_{El}(\rho)=\rho^{l+1}e^{-\rho}w(\rho)
+$$
+
+로 놓을 수 있다. 이를 radial equation에 대입하면
+
+$$
+\boxed{
+w''+2\left(\frac{l+1}{\rho}-1\right)w'
++\left(\frac{V(\rho/\kappa)}{E}
+-\frac{2(l+1)}{\rho}\right)w=0
+}
+$$
+
+이다. 이후 구체적인 potential에 대해 $w(\rho)$를 결정한다.
+
+## 3.7.2 The Free Particle and Infinite Spherical Well
+
+### Free Particle
+
+$V(r)=0$인 경우 energy와 dimensionless radial coordinate를
+
+$$
+E=\frac{\hbar^2k^2}{2M},\qquad \rho=kr
+$$
+
+로 정의하면 radial equation은
+
+$$
+R''+\frac2\rho R'
++\left(1-\frac{l(l+1)}{\rho^2}\right)R=0
+$$
+
+이다.
+
+두 독립적인 해는 spherical Bessel functions $j_l$과 $n_l$이다.
+
+$$
+\begin{aligned}
+j_l(\rho)&=(-\rho)^l
+\left(\frac1\rho\frac{d}{d\rho}\right)^l
+\frac{\sin\rho}{\rho},\\
+n_l(\rho)&=-(-\rho)^l
+\left(\frac1\rho\frac{d}{d\rho}\right)^l
+\frac{\cos\rho}{\rho}.
+\end{aligned}
+$$
+
+원점 부근에서
+
+$$
+j_l(\rho)\propto\rho^l,\qquad
+n_l(\rho)\propto\rho^{-l-1}
+$$
+
+이므로 원점을 포함하는 free-particle problem에서는 regular solution인 $j_l$을 선택한다. 원점이 물리적으로 제외되는 scattering problem에서는 $n_l$도 사용할 수 있다.
+
+Spherical Bessel function과 Legendre polynomial 사이에는
+
+$$
+j_l(z)=\frac1{2i^l}\int_{-1}^{1}ds\,e^{izs}P_l(s)
+$$
+
+라는 관계가 있다.
+
+낮은 차수의 spherical Bessel functions는
+
+$$
+\begin{aligned}
+j_0(\rho)&=\frac{\sin\rho}{\rho},\\
+j_1(\rho)&=\frac{\sin\rho}{\rho^2}
+-\frac{\cos\rho}{\rho},\\
+j_2(\rho)&=\left(\frac3{\rho^3}-\frac1\rho\right)
+\sin\rho-\frac{3\cos\rho}{\rho^2}
+\end{aligned}
+$$
+
+이다.
+
+### Infinite Spherical Well
+
+반경 $a$인 infinite spherical well은
+
+$$
+V(r)=
+\begin{cases}
+0,&0\le r<a,\\
+\infty,&r\ge a
+\end{cases}
+$$
+
+로 표현된다.
+
+Well 내부의 radial solution은 $R_{El}(r)\propto j_l(kr)$이다. 경계에서 wave function이 영이어야 하므로
+
+$$
+\boxed{j_l(ka)=0}
+$$
+
+이라는 quantization condition이 추가된다.
+
+$j_l$의 $q$번째 양의 zero를 $z_{lq}$라 하면 energy eigenvalue는
+
+$$
+E_{lq}=\frac{\hbar^2z_{lq}^2}{2Ma^2}
+$$
+
+이다.
+
+$l=0$에서는 $j_0(\rho)=\sin\rho/\rho$이므로 $z_{0q}=q\pi$ ($q=1,2,\ldots$)이다.
+
+원서에 제시된 $l=1$의 첫 세 zero는 약 $4.49,7.73,10.90$이며, $l=2$에서는 약 $5.76,9.10,12.32$이다.
+
+Energy는 $m$에 의존하지 않으므로 각 $(l,q)$에 대해 $2l+1$개의 angular momentum states가 degenerate하다. 반면 서로 다른 $l$ 사이의 degeneracy는 spherical symmetry에 의해 보장되지 않는다.
+
+## 3.7.3 The Isotropic Harmonic Oscillator
+
+3차원 isotropic harmonic oscillator의 Hamiltonian은
+
+$$
+H=\frac{\mathbf p^2}{2M}+\frac12M\omega^2r^2
+$$
+
+이다.
+
+Dimensionless energy $\lambda$와 radial coordinate $\rho$를
+
+$$
+E=\frac12\hbar\omega\lambda,\qquad
+r=\sqrt{\frac{\hbar}{M\omega}}\rho
+$$
+
+로 정의하면 reduced radial equation은
+
+$$
+u''-\frac{l(l+1)}{\rho^2}u
++(\lambda-\rho^2)u=0
+$$
+
+이다.
+
+### Series Solution
+
+이 potential은 무한대에서 영으로 감소하지 않는다. 원점에서의 power-law behavior와 무한대에서의 Gaussian behavior를 분리하여
+
+$$
+u(\rho)=\rho^{l+1}e^{-\rho^2/2}f(\rho)
+$$
+
+로 놓는다. 이를 대입하면
+
+$$
+\rho f''+2(l+1-\rho^2)f'
++[\lambda-(2l+3)]\rho f=0.
+$$
+
+Power-series expansion
+
+$$
+f(\rho)=\sum_{n=0}^\infty a_n\rho^n
+$$
+
+을 대입하고 각 차수의 계수를 비교하면
+
+$$
+a_1=0,\qquad
+\boxed{
+a_{n+2}=
+\frac{2n+2l+3-\lambda}
+{(n+2)(n+2l+3)}a_n
+}
+$$
+
+을 얻는다. 따라서 모든 odd-power coefficient는 영이다.
+
+Series가 종료되지 않으면 큰 $n$에 대해 $a_{n+2}/a_n\sim2/n$이므로 $f(\rho)$에는 $e^{\rho^2}$의 증가하는 exponential behavior가 나타난다. 이는 $e^{-\rho^2/2}$로 상쇄할 수 없으므로 normalization condition을 만족하지 않는다.
+
+따라서 series는 어떤 짝수 차수 $n=2q$에서 종료되어야 한다.
+
+$$
+4q+2l+3-\lambda=0.
+$$
+
+### Energy Spectrum and Degeneracy
+
+Energy eigenvalue는
+
+$$
+\boxed{
+E_{ql}=\hbar\omega\left(2q+l+\frac32\right)
+=\hbar\omega\left(N+\frac32\right)
+}
+$$
+
+이다. 여기서
+
+$$
+q,l=0,1,2,\ldots,\qquad N=2q+l.
+$$
+
+$q$는 양의 radial coordinate에서 radial wave function이 갖는 node의 수이다.
+
+Infinite spherical well과 달리 서로 다른 $l$을 갖는 상태도 동일한 $N$에 속할 수 있다. 주어진 $N$에서 가능한 $l$은
+
+$$
+l=N,N-2,\ldots,
+\begin{cases}
+0,&N\text{ even},\\
+1,&N\text{ odd}.
+\end{cases}
+$$
+
+이다. 예를 들어 $N=1$에서는 $l=1$인 세 상태가, $N=2$에서는 $l=2$인 다섯 상태와 $l=0$인 한 상태가 존재한다.
+
+Spherical harmonics의 parity는 $(-1)^l$이므로 동일한 $N$의 모든 상태는 동일한 parity $(-1)^N$을 갖는다.
+
+원서에서는 isotropic harmonic oscillator와 spherical well의 energy spectrum을 nuclear shell model의 출발점으로 비교한다. 실제 핵의 level structure를 기술하려면 finite potential 및 spin–orbit interaction 등을 추가로 고려해야 한다.
+
+### Cartesian Representation
+
+동일한 Hamiltonian은 독립적인 세 개의 1차원 harmonic oscillators로도 분리할 수 있다.
+
+$$
+H=H_x+H_y+H_z,\qquad
+H_i=\hbar\omega\left(a_i^\dagger a_i+\frac12\right).
+$$
+
+2.3절의 결과를 각 방향에 적용하면
+
+$$
+E_{n_xn_yn_z}
+=\hbar\omega\left(n_x+n_y+n_z+\frac32\right).
+$$
+
+따라서 Cartesian basis에서의 total excitation number는
+
+$$
+N=n_x+n_y+n_z
+$$
+
+이다.
+
+고정된 $N$에 대해 세 nonnegative integers의 합이 $N$인 경우의 수는
+
+$$
+g_N=\frac{(N+1)(N+2)}2
+$$
+
+이다. 이는 spherical basis에서 가능한 $l$들에 대해 $2l+1$을 합한 결과와 같다.
+
+두 basis는 동일한 Hamiltonian의 eigenstates를 서로 다른 commuting observables로 분류한 것이다.
+
+## 3.7.4 The Coulomb Potential
+
+Gaussian unit system에서 원자번호 $Z$인 nucleus와 하나의 전자 사이의 Coulomb potential은
+
+$$
+V(r)=-\frac{Ze^2}{r}
+$$
+
+이다.
+
+이 potential은 $r^2V(r)\to0$ ($r\to0$) 및 $V(r)\to0$ ($r\to\infty$) 조건을 만족한다. 따라서 3.7.1절에서 도입한
+
+$$
+u(\rho)=\rho^{l+1}e^{-\rho}w(\rho),
+\qquad
+\rho=\kappa r,\quad
+\kappa=\frac{\sqrt{-2ME}}{\hbar}
+$$
+
+를 사용할 수 있다.
+
+### Confluent Hypergeometric Equation
+
+Dimensionless parameter를
+
+$$
+\rho_0=\frac{2MZe^2}{\hbar^2\kappa}
+=\sqrt{\frac{2M}{-E}}\frac{Ze^2}{\hbar}
+$$
+
+로 정의하면 radial equation은
+
+$$
+\rho w''+2(l+1-\rho)w'
++[\rho_0-2(l+1)]w=0
+$$
+
+이다.
+
+변수 및 parameter를
+
+$$
+x=2\rho,\qquad
+c=2(l+1),\qquad
+a=l+1-\frac{\rho_0}{2}
+$$
+
+로 놓으면
+
+$$
+\boxed{xF''+(c-x)F'-aF=0}
+$$
+
+이라는 Kummer equation을 얻는다.
+
+원점에서 regular한 해는 confluent hypergeometric function
+
+$$
+F(a;c;x)
+=1+\frac ac\frac{x}{1!}
++\frac{a(a+1)}{c(c+1)}\frac{x^2}{2!}
++\cdots
+$$
+
+이다. 따라서
+
+$$
+w(\rho)=F\left(
+l+1-\frac{\rho_0}{2};\,2(l+1);\,2\rho
+\right).
+$$
+
+일반적인 $a$에 대해서 이 함수의 증가하는 asymptotic contribution은 $e^{2\rho}$에 비례하는 exponential factor를 포함한다. 따라서 $u(\rho)$의 normalization을 위해 series가 종료되어야 한다.
+
+Series의 numerator가 영이 되는 조건은 어떤 nonnegative integer $N$에 대해
+
+$$
+a+N=0
+$$
+
+인 것이다. 이에 따라
+
+$$
+\rho_0=2(N+l+1)
+$$
+
+을 얻는다.
+
+### Energy Spectrum
+
+Principal quantum number를
+
+$$
+n=N+l+1
+$$
+
+로 정의하면
+
+$$
+n=1,2,3,\ldots,\qquad
+l=0,1,\ldots,n-1.
+$$
+
+Quantization condition은 $\rho_0=2n$이므로
+
+$$
+\sqrt{\frac{2M}{-E}}\frac{Ze^2}{\hbar}=2n.
+$$
+
+따라서 Coulomb potential의 bound-state energy eigenvalue는
+
+$$
+\boxed{
+E_n=-\frac{MZ^2e^4}{2\hbar^2n^2}
+=-\frac12Mc^2\frac{Z^2\alpha^2}{n^2}
+}
+$$
+
+이다. 여기서 두 번째 식의 $c$는 빛의 속도이며 $\alpha=e^2/(\hbar c)$는 fine-structure constant이다.
+
+전자 질량을 사용하고 nucleus의 recoil을 무시하면
+
+$$
+E_n\simeq-13.6\,\mathrm{eV}\frac{Z^2}{n^2}.
+$$
+
+Bohr model에서는 principal quantum number와 angular momentum 사이에 특정한 대응 관계를 가정하였으나, 양자역학에서는 주어진 $n$에 대해 여러 $l$이 허용된다. 특히 ground state $n=1$에서는 $l=0$만이 가능하다.
+
+### Bohr Radius and Radial Wave Functions
+
+Bohr radius를
+
+$$
+a_0=\frac{\hbar^2}{Me^2}
+=\frac{\hbar}{Mc\alpha}
+$$
+
+로 정의하면
+
+$$
+\kappa^{-1}=\frac{na_0}{Z}.
+$$
+
+전자 질량에 대해 원서에서 제시한 $a_0$의 값은 약 $0.53\,\mathrm{\mathring A}$이다.
+
+정규화된 eigenfunction은
+
+$$
+\psi_{nlm}(\mathbf x)
+=R_{nl}(r)Y_l^m(\theta,\phi)
+$$
+
+이며 radial part는
+
+$$
+\begin{aligned}
+R_{nl}(r)
+&=\frac1{(2l+1)!}
+\left(\frac{2Zr}{na_0}\right)^l
+e^{-Zr/(na_0)}\\
+&\quad\times
+\sqrt{\left(\frac{2Z}{na_0}\right)^3
+\frac{(n+l)!}{2n(n-l-1)!}}\\
+&\quad\times F\left(
+-n+l+1;\,2l+2;\,\frac{2Zr}{na_0}
+\right).
+\end{aligned}
+$$
+
+$l=0$인 radial wave function은 원점에서 nonzero 값을 가질 수 있다. 주어진 $n,l$에 대해 radial node의 수는 $n-l-1$이다.
+
+### Degeneracy of the Coulomb Spectrum
+
+Energy eigenvalue는 $n$에만 의존하며 $l,m$에는 의존하지 않는다. 따라서 spin을 제외하면 주어진 principal quantum number의 degeneracy는
+
+$$
+\boxed{
+g_n=\sum_{l=0}^{n-1}(2l+1)=n^2
+}
+$$
+
+이다.
+
+Spherical symmetry는 같은 $l$에서 서로 다른 $m$을 갖는 상태들의 degeneracy를 설명한다. 그러나 서로 다른 $l$ 사이의 degeneracy까지 일반적으로 보장하는 것은 아니다.
+
+Coulomb potential에서 나타나는 추가적인 degeneracy는 해당 potential의 별도의 symmetry와 관련된다. 원서에서는 이를 Chapter 4에서 다시 다룬다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.7.
