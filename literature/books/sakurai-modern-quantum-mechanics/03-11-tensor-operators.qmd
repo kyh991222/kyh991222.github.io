@@ -1,0 +1,654 @@
+---
+title: "3.11 Tensor Operators"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.11"
+order: 311
+number-sections: false
+---
+
+지금까지 position, momentum 및 angular momentum을 vector operator로 다루어 왔다. 이 절에서는 회전에 대한 transformation property를 이용하여 vector operator를 정의하고, 이를 일반적인 tensor operator로 확장한다. 마지막으로 angular momentum eigenstates 사이의 tensor matrix elements에 적용되는 Wigner–Eckart theorem을 살펴본다.
+
+## 3.11.1 Vector Operator
+
+고전적인 vector의 성분은 rotation $R$에 대해
+
+$$
+V_i\longrightarrow\sum_jR_{ij}V_j
+$$
+
+로 변환된다.
+
+양자역학에서 state ket의 active rotation은
+
+$$
+|\alpha\rangle\longrightarrow\mathcal D(R)|\alpha\rangle
+$$
+
+로 주어진다. Vector operator의 expectation value가 고전적인 vector와 동일하게 변환하도록 요구하면
+
+$$
+\langle\alpha|\mathcal D^\dagger(R)V_i\mathcal D(R)|\alpha\rangle
+=\sum_jR_{ij}\langle\alpha|V_j|\alpha\rangle.
+$$
+
+이 관계는 임의의 state ket에 대해 성립해야 하므로 vector operator의 transformation law는
+
+$$
+\boxed{
+\mathcal D^\dagger(R)V_i\mathcal D(R)
+=\sum_jR_{ij}V_j
+}
+$$
+
+이다.
+
+### Infinitesimal Rotation
+
+회전축 $\hat{\mathbf n}$과 infinitesimal rotation angle $\epsilon$에 대해
+
+$$
+\mathcal D(R)=I-\frac{i\epsilon}{\hbar}
+\mathbf J\cdot\hat{\mathbf n}+O(\epsilon^2).
+$$
+
+따라서
+
+$$
+\mathcal D^\dagger(R)V_i\mathcal D(R)
+=V_i+\frac{\epsilon}{i\hbar}
+[V_i,\mathbf J\cdot\hat{\mathbf n}]
++O(\epsilon^2).
+$$
+
+특히 $z$축에 대한 rotation matrix는 일차항까지
+
+$$
+R_z(\epsilon)=
+\begin{pmatrix}
+1&-\epsilon&0\\
+\epsilon&1&0\\
+0&0&1
+\end{pmatrix}
+$$
+
+이므로
+
+$$
+\begin{aligned}
+[V_x,J_z]&=-i\hbar V_y,\\
+[V_y,J_z]&=i\hbar V_x,\\
+[V_z,J_z]&=0.
+\end{aligned}
+$$
+
+다른 회전축에 대해서도 같은 방법을 적용하면
+
+$$
+\boxed{
+[V_i,J_j]=i\hbar\epsilon_{ijk}V_k
+}
+$$
+
+를 얻는다. 또는 commutator의 순서를 바꾸어
+
+$$
+[J_i,V_j]=i\hbar\epsilon_{ijk}V_k
+$$
+
+로 쓸 수 있다.
+
+이 commutation relation을 vector operator의 정의로 사용할 수 있다. Finite rotation에 대한 변환은 infinitesimal generator와 nested commutators를 이용하여 복원할 수 있기 때문이다.
+
+Angular momentum commutation relations 자체는 $\mathbf V=\mathbf J$인 특수한 경우이다. Orbital angular momentum에 대해서는 position과 momentum도 각각
+
+$$
+[L_i,x_j]=i\hbar\epsilon_{ijk}x_k,\qquad
+[L_i,p_j]=i\hbar\epsilon_{ijk}p_k
+$$
+
+를 만족한다.
+
+따라서 어떤 operator가 vector operator인지는 단순히 세 개의 성분을 갖는다는 사실이 아니라 회전에 대한 transformation property로 결정된다.
+
+## 3.11.2 Cartesian Tensors Versus Irreducible Tensors
+
+### Cartesian Tensor
+
+Vector의 transformation law를 여러 index를 갖는 operator로 일반화하면 rank-$n$ Cartesian tensor의 transformation law는
+
+$$
+\mathcal D^\dagger(R)T_{i_1\cdots i_n}\mathcal D(R)
+=\sum_{j_1,\ldots,j_n}
+R_{i_1j_1}\cdots R_{i_nj_n}T_{j_1\cdots j_n}
+$$
+
+이다.
+
+두 vector operators $\mathbf U,\mathbf V$의 성분을 곱하여 rank-2 Cartesian tensor를 구성할 수 있다.
+
+$$
+T_{ij}=U_iV_j.
+$$
+
+이 tensor는 일반적으로 아홉 개의 성분을 갖는다. 그러나 회전에 대해 서로 다른 transformation properties를 갖는 세 부분으로 분해할 수 있다.
+
+$$
+\boxed{
+\begin{aligned}
+U_iV_j
+&=\frac{\mathbf U\cdot\mathbf V}{3}\delta_{ij}\\
+&\quad+\frac12(U_iV_j-U_jV_i)\\
+&\quad+\left[
+\frac12(U_iV_j+U_jV_i)
+-\frac{\mathbf U\cdot\mathbf V}{3}\delta_{ij}
+\right].
+\end{aligned}
+}
+$$
+
+첫 번째 항은 scalar part이며 하나의 독립적인 성분을 갖는다. 두 번째 항은 antisymmetric part이며 $\mathbf U\times\mathbf V$의 세 성분과 대응한다. 마지막 항은 symmetric traceless part이며 다섯 개의 독립적인 성분을 갖는다.
+
+$$
+3\times3=1+3+5.
+$$
+
+각 부분의 dimensionality는 각각 angular momentum quantum number $k=0,1,2$에 대한 $2k+1$과 일치한다. 이는 rank-1 representation 두 개의 direct product가
+
+$$
+D^{(1)}\otimes D^{(1)}
+\simeq D^{(0)}\oplus D^{(1)}\oplus D^{(2)}
+$$
+
+로 분해된다는 3.8절의 결과와 대응한다.
+
+Cartesian tensor의 rank는 index의 개수를 나타낸다. 반면 irreducible spherical tensor의 rank는 해당 tensor가 회전에 대해 따르는 irreducible representation을 지정한다.
+
+### Spherical Harmonics and Spherical Components
+
+3.6절에서 spherical harmonics와 rotation matrices 사이의 관계를 살펴보았다.
+
+Rank-1 spherical tensor의 성분을 구성하는 방법은 $l=1$ spherical harmonics에서 direction vector의 Cartesian components를 vector operator의 components로 대체하는 것이다.
+
+공통 normalization factor $\sqrt{3/(4\pi)}$를 제외하면 vector operator $\mathbf V$의 spherical components는
+
+$$
+\boxed{
+V_0=V_z,\qquad
+V_{\pm1}=\mp\frac{V_x\pm iV_y}{\sqrt2}
+}
+$$
+
+이다.
+
+이는 기존 Cartesian components의 linear combination이며, 세 개의 새로운 독립적인 물리량을 도입하는 것이 아니다.
+
+Rank-2 tensor에 대해서도 예를 들어 $(V_x\pm iV_y)^2$를 $q=\pm2$인 spherical component의 구성에 사용할 수 있다.
+
+다만 spherical tensor가 반드시 하나의 vector operator에 대한 spherical harmonic의 형태를 가져야 하는 것은 아니다. 서로 다른 두 vector operators의 product인 $(U_x+iU_y)(V_x+iV_y)$도 rank-2 spherical tensor의 $q=2$ 성분이 될 수 있다.
+
+### Definition of Irreducible Spherical Tensor Operators
+
+3.6절의 direction eigenket은
+
+$$
+|\hat{\mathbf n}'\rangle=\mathcal D(R)|\hat{\mathbf n}\rangle
+$$
+
+로 변환된다. 따라서 spherical harmonics는
+
+$$
+\begin{aligned}
+Y_l^m(\hat{\mathbf n}')
+&=\langle\hat{\mathbf n}|\mathcal D^\dagger(R)|l,m\rangle\\
+&=\sum_{m'}Y_l^{m'}(\hat{\mathbf n})
+D_{m'm}^{(l)}(R^{-1})\\
+&=\sum_{m'}D_{mm'}^{(l)*}(R)
+Y_l^{m'}(\hat{\mathbf n})
+\end{aligned}
+$$
+
+로 변환된다.
+
+이 transformation property에 착안하여 원서에서는 rank-$k$ irreducible spherical tensor operator를 $2k+1$개의 성분 $T_q^{(k)}$ ($q=-k,\ldots,k$)으로 구성되는 operator로 정의한다.
+
+$$
+\boxed{
+\mathcal D^\dagger(R)T_q^{(k)}\mathcal D(R)
+=\sum_{q'=-k}^kD_{qq'}^{(k)*}(R)T_{q'}^{(k)}
+}
+$$
+
+역으로
+
+$$
+\boxed{
+\mathcal D(R)T_q^{(k)}\mathcal D^\dagger(R)
+=\sum_{q'=-k}^kT_{q'}^{(k)}D_{q'q}^{(k)}(R)
+}
+$$
+
+이다.
+
+두 번째 식에서 spherical tensor의 components가 angular momentum eigenkets $|k,q\rangle$와 동일한 representation에 따라 변환됨을 확인할 수 있다.
+
+### Commutation Relations
+
+Infinitesimal rotation에 대해 두 번째 transformation law를 전개하면
+
+$$
+[\mathbf J\cdot\hat{\mathbf n},T_q^{(k)}]
+=\sum_{q'}T_{q'}^{(k)}
+\langle k,q'|\mathbf J\cdot\hat{\mathbf n}|k,q\rangle.
+$$
+
+3.5절에서 얻은 angular momentum matrix elements를 이용하면
+
+$$
+\boxed{
+[J_z,T_q^{(k)}]=\hbar qT_q^{(k)}
+}
+$$
+
+및
+
+$$
+\boxed{
+[J_\pm,T_q^{(k)}]
+=\hbar\sqrt{(k\mp q)(k\pm q+1)}
+T_{q\pm1}^{(k)}
+}
+$$
+
+이다.
+
+이는 spherical tensor operator의 대안적인 정의로 사용할 수 있다. Angular momentum eigenket에 대한 $J_z,J_\pm$의 작용과 spherical tensor operator에 대한 commutator의 구조가 동일하다는 점이 중요하다.
+
+특히 rank-0 spherical tensor $T_0^{(0)}$는 모든 angular momentum components와 교환하며 회전에 대해 invariant하다.
+
+## 3.11.3 Product of Tensors
+
+두 spherical tensors의 product 역시 일반적으로 reducible하다. 3.8절의 angular momentum addition과 동일한 Clebsch–Gordan transformation을 이용하면 이를 irreducible spherical tensors로 분해할 수 있다.
+
+### Product of Two Vector Operators
+
+두 vector operators의 spherical components를 $U_q,V_q$로 나타내자. 두 rank-1 tensors를 결합하여 $k=0,1,2$인 tensors를 구성할 수 있다.
+
+Rank-0 tensor는
+
+$$
+T_0^{(0)}
+=\frac{U_{+1}V_{-1}+U_{-1}V_{+1}-U_0V_0}{\sqrt3}
+=-\frac{\mathbf U\cdot\mathbf V}{\sqrt3}.
+$$
+
+Rank-1 tensor는
+
+$$
+T_q^{(1)}=\frac{(\mathbf U\times\mathbf V)_q}{i\sqrt2}.
+$$
+
+Rank-2 tensor의 components는
+
+$$
+\begin{aligned}
+T_{\pm2}^{(2)}&=U_{\pm1}V_{\pm1},\\
+T_{\pm1}^{(2)}&=\frac{U_{\pm1}V_0+U_0V_{\pm1}}{\sqrt2},\\
+T_0^{(2)}
+&=\frac{U_{+1}V_{-1}+2U_0V_0+U_{-1}V_{+1}}
+{\sqrt6}.
+\end{aligned}
+$$
+
+예를 들어 $\mathbf U=\mathbf V=\mathbf x$이면
+
+$$
+T_0^{(2)}=\frac{3z^2-r^2}{\sqrt6}
+$$
+
+이며, 이는 $r^2Y_2^0(\theta,\phi)$에 비례한다.
+
+### Coupling of Two Irreducible Tensors
+
+Rank-$k_1$ spherical tensor $X_{q_1}^{(k_1)}$와 rank-$k_2$ spherical tensor $Z_{q_2}^{(k_2)}$를 고려한다.
+
+원서의 Theorem 5에 따르면
+
+$$
+\boxed{
+T_q^{(k)}
+=\sum_{q_1,q_2}
+\langle k_1k_2;q_1q_2|k_1k_2;kq\rangle
+X_{q_1}^{(k_1)}Z_{q_2}^{(k_2)}
+}
+$$
+
+로 정의된 operator는 rank-$k$ irreducible spherical tensor이다.
+
+Clebsch–Gordan coefficients에 의해 가능한 rank는
+
+$$
+k=|k_1-k_2|,\ldots,k_1+k_2
+$$
+
+이며 nonzero contribution에 대해
+
+$$
+q=q_1+q_2
+$$
+
+이다.
+
+### Proof Using Rotation Matrices
+
+간단히
+
+$$
+C_{q_1q_2}^{kq}
+=\langle k_1k_2;q_1q_2|k_1k_2;kq\rangle
+$$
+
+로 표기한다.
+
+각 tensor의 rotation property를 적용하면
+
+$$
+\begin{aligned}
+\mathcal D T_q^{(k)}\mathcal D^\dagger
+&=\sum_{q_1,q_2}C_{q_1q_2}^{kq}
+(\mathcal D X_{q_1}^{(k_1)}\mathcal D^\dagger)
+(\mathcal D Z_{q_2}^{(k_2)}\mathcal D^\dagger)\\
+&=\sum_{q_1,q_2,q_1',q_2'}
+C_{q_1q_2}^{kq}
+D_{q_1'q_1}^{(k_1)}(R)
+D_{q_2'q_2}^{(k_2)}(R)
+X_{q_1'}^{(k_1)}Z_{q_2'}^{(k_2)}.
+\end{aligned}
+$$
+
+3.8절의 Clebsch–Gordan series를 사용하면 rotation matrices의 product는
+
+$$
+D_{q_1'q_1}^{(k_1)}D_{q_2'q_2}^{(k_2)}
+=\sum_{K,Q',Q}
+C_{q_1'q_2'}^{KQ'}
+C_{q_1q_2}^{KQ}D_{Q'Q}^{(K)}
+$$
+
+로 전개된다. 여기서는 Clebsch–Gordan coefficients가 실수인 phase convention을 사용하였다.
+
+Orthogonality relation
+
+$$
+\sum_{q_1,q_2}C_{q_1q_2}^{kq}C_{q_1q_2}^{KQ}
+=\delta_{kK}\delta_{qQ}
+$$
+
+을 적용하면
+
+$$
+\begin{aligned}
+\mathcal D T_q^{(k)}\mathcal D^\dagger
+&=\sum_{Q',q_1',q_2'}
+C_{q_1'q_2'}^{kQ'}
+D_{Q'q}^{(k)}(R)
+X_{q_1'}^{(k_1)}Z_{q_2'}^{(k_2)}\\
+&=\sum_{Q'}T_{Q'}^{(k)}D_{Q'q}^{(k)}(R).
+\end{aligned}
+$$
+
+이는 rank-$k$ spherical tensor의 defining transformation law와 동일하다.
+
+따라서 tensor operators의 product를 결합하는 과정은 두 angular momentum eigenstates를 결합하는 과정과 동일한 representation-theoretic 구조를 갖는다. 단, 전자는 operator product에 대한 구성이고 후자는 state space의 tensor product에 대한 구성이라는 차이가 있다.
+
+## 3.11.4 Matrix Elements of Tensor Operators; the Wigner–Eckart Theorem
+
+Angular momentum eigenstates 사이의 tensor operator matrix element는
+
+$$
+\langle\alpha',j',m'|T_q^{(k)}|\alpha,j,m\rangle
+$$
+
+의 형태를 갖는다. 여기서 $\alpha,\alpha'$는 angular momentum quantum numbers 이외에 상태를 구분하는 labels이다.
+
+이러한 matrix element를 직접 계산하려면 구체적인 wave function 및 operator에 관한 정보가 필요하다. 그러나 matrix element의 일부 성질은 rotation symmetry만으로 결정할 수 있다.
+
+### Magnetic Quantum Number Selection Rule
+
+Spherical tensor의 commutation relation
+
+$$
+[J_z,T_q^{(k)}]=\hbar qT_q^{(k)}
+$$
+
+을 angular momentum eigenstates 사이에 삽입하면
+
+$$
+\begin{aligned}
+&\langle\alpha',j',m'|[J_z,T_q^{(k)}]
+|\alpha,j,m\rangle\\
+&=\hbar(m'-m)
+\langle\alpha',j',m'|T_q^{(k)}|\alpha,j,m\rangle\\
+&=\hbar q
+\langle\alpha',j',m'|T_q^{(k)}|\alpha,j,m\rangle.
+\end{aligned}
+$$
+
+따라서 matrix element가 nonzero이기 위한 조건은
+
+$$
+\boxed{m'=m+q}
+$$
+
+이다.
+
+즉, rank-$k$ spherical tensor의 $q$ component는 magnetic quantum number를 $q$만큼 변화시키는 matrix element만을 갖는다.
+
+### Wigner–Eckart Theorem
+
+원서에서 사용하는 convention에 따른 Wigner–Eckart theorem은 다음과 같다.
+
+$$
+\boxed{
+\langle\alpha',j',m'|T_q^{(k)}|\alpha,j,m\rangle
+=
+\langle jk;mq|jk;j'm'\rangle
+\frac{\langle\alpha'j'\Vert T^{(k)}\Vert\alpha j\rangle}
+{\sqrt{2j'+1}}
+}
+$$
+
+Double-bar matrix element
+
+$$
+\langle\alpha'j'\Vert T^{(k)}\Vert\alpha j\rangle
+$$
+
+는 reduced matrix element라 하며 $m,m',q$에 의존하지 않는다.
+
+위 theorem은 matrix element를 두 부분으로 분리한다.
+
+- Clebsch–Gordan coefficient는 angular momentum quantum numbers와 orientation에 대한 dependence를 결정한다.
+- Reduced matrix element는 tensor operator 자체와 $\alpha,\alpha',j,j'$에 관한 정보를 포함한다.
+
+따라서 고정된 $\alpha,\alpha',j,j',k$에 대해 nonzero Clebsch–Gordan coefficient를 갖는 한 matrix element를 알면 나머지 magnetic quantum numbers에 해당하는 matrix elements를 결정할 수 있다.
+
+### Proof by Recursion Relations
+
+Tensor operator의 ladder commutator는
+
+$$
+[J_\pm,T_q^{(k)}]
+=\hbar\sqrt{(k\mp q)(k\pm q+1)}T_{q\pm1}^{(k)}.
+$$
+
+이를 angular momentum eigenstates 사이에 삽입한다.
+
+편의를 위해
+
+$$
+M_{m'mq}
+=\langle\alpha',j',m'|T_q^{(k)}|\alpha,j,m\rangle
+$$
+
+로 나타낸다.
+
+$J_\pm$가 bra 및 ket에 각각 작용하는 결과를 정리하고 $\hbar$를 소거하면
+
+$$
+\begin{aligned}
+&\sqrt{(j'\pm m')(j'\mp m'+1)}
+M_{m'\mp1,m,q}\\
+&=\sqrt{(j\mp m)(j\pm m+1)}
+M_{m',m\pm1,q}\\
+&\quad+\sqrt{(k\mp q)(k\pm q+1)}
+M_{m',m,q\pm1}.
+\end{aligned}
+$$
+
+이는 3.8.3절의 Clebsch–Gordan recursion relations에서
+
+$$
+(j_1,m_1)\longrightarrow(j,m),\qquad
+(j_2,m_2)\longrightarrow(k,q)
+$$
+
+및 total angular momentum을 $(j',m')$로 대응시켰을 때와 동일한 구조를 갖는다.
+
+고정된 $j,k,j'$에 대한 angular momentum coupling에서 해당 representation은 한 번씩 나타난다. 따라서 selection rule과 recursion relations를 만족하는 matrix elements는 대응되는 Clebsch–Gordan coefficients에 공통 factor를 곱한 형태로 결정된다.
+
+$$
+M_{m'mq}
+=C_{\alpha'j',\alpha j}^{(k)}
+\langle jk;mq|jk;j'm'\rangle.
+$$
+
+원서에서는 이 공통 factor를
+
+$$
+C_{\alpha'j',\alpha j}^{(k)}
+=\frac{\langle\alpha'j'\Vert T^{(k)}\Vert\alpha j\rangle}
+{\sqrt{2j'+1}}
+$$
+
+로 정의한다.
+
+Reduced matrix element에는 다른 normalization convention도 존재하므로 문헌의 식을 비교할 때 prefactor를 함께 확인해야 한다.
+
+### Selection Rules
+
+Clebsch–Gordan coefficient의 nonvanishing condition으로부터
+
+$$
+\boxed{
+m'=m+q,\qquad
+|j-k|\le j'\le j+k
+}
+$$
+
+를 얻는다.
+
+이는 rotation symmetry에 의해 부과되는 necessary conditions이다. 이 조건을 만족하더라도 reduced matrix element가 영이거나 다른 symmetry가 추가적인 제약을 부과할 수 있다.
+
+### Example 1: Scalar Operator
+
+Scalar operator $S=T_0^{(0)}$는 rank-0 tensor이다.
+
+Angular momentum addition에서 $k=0$이면 $j'=j$, $m'=m$만 가능하므로
+
+$$
+\langle\alpha',j',m'|S|\alpha,j,m\rangle
+=\delta_{j'j}\delta_{m'm}
+\frac{\langle\alpha'j'\Vert S\Vert\alpha j\rangle}
+{\sqrt{2j'+1}}.
+$$
+
+따라서 scalar operator는 $j,m$을 변화시키지 않으며, 동일한 $j$에 대한 matrix element는 $m$에 의존하지 않는다. 다른 quantum numbers $\alpha$는 변화할 수 있다.
+
+### Example 2: Vector Operator
+
+Vector operator는 rank-1 spherical tensor이다. 따라서 $k=1$이고 $q=-1,0,1$이다.
+
+Wigner–Eckart theorem에 의해
+
+$$
+\boxed{
+\Delta m=0,\pm1,\qquad
+\Delta j=0,\pm1
+}
+$$
+
+이라는 selection rules를 얻는다. 다만 triangular condition에 의해 $j=0\to j'=0$인 matrix element는 영이다.
+
+이는 radiation theory에서 dipole matrix elements에 적용되는 angular momentum selection rules의 기초이다.
+
+### Projection Theorem
+
+Vector operator에 대해 initial 및 final total angular momentum quantum number가 동일한 경우 Wigner–Eckart theorem은 특히 간단해진다.
+
+Angular momentum operator $\mathbf J$ 자체도 vector operator이므로 동일한 $j,m,m',q$에 대한 $\mathbf V$ 및 $\mathbf J$의 matrix elements에는 동일한 Clebsch–Gordan coefficient가 등장한다.
+
+Spherical components를
+
+$$
+J_0=J_z,\qquad
+J_{\pm1}=\mp\frac{J_\pm}{\sqrt2}
+$$
+
+로 정의한다.
+
+$j>0$인 경우 projection theorem은
+
+$$
+\boxed{
+\langle\alpha',j,m'|V_q|\alpha,j,m\rangle
+=
+\frac{\langle\alpha',j,m|\mathbf J\cdot\mathbf V
+|\alpha,j,m\rangle}
+{\hbar^2j(j+1)}
+\langle j,m'|J_q|j,m\rangle
+}
+$$
+
+이다. 우변의 scalar matrix element는 $m$에 의존하지 않는다.
+
+이를 보이기 위해
+
+$$
+\mathbf J\cdot\mathbf V
+=J_0V_0-J_{+1}V_{-1}-J_{-1}V_{+1}
+$$
+
+를 고려한다.
+
+Wigner–Eckart theorem을 각 $V_q$ matrix element에 적용하면
+
+$$
+\langle\alpha',j,m|\mathbf J\cdot\mathbf V|\alpha,j,m\rangle
+=c_j\langle\alpha'j\Vert V\Vert\alpha j\rangle
+$$
+
+로 쓸 수 있다. 여기서 $c_j$는 vector operator의 구체적인 형태 및 $\alpha,\alpha'$에 의존하지 않으며, $\mathbf J\cdot\mathbf V$가 scalar이므로 $m$에도 의존하지 않는다.
+
+동일한 식을 $\mathbf V=\mathbf J$, $\alpha'=\alpha$인 경우에 적용하면
+
+$$
+\hbar^2j(j+1)
+=c_j\langle\alpha j\Vert J\Vert\alpha j\rangle.
+$$
+
+따라서
+
+$$
+\frac{\langle\alpha'j\Vert V\Vert\alpha j\rangle}
+{\langle\alpha j\Vert J\Vert\alpha j\rangle}
+=
+\frac{\langle\alpha',j,m|\mathbf J\cdot\mathbf V|\alpha,j,m\rangle}
+{\hbar^2j(j+1)}.
+$$
+
+이를 Wigner–Eckart theorem에 대입하면 projection theorem을 얻는다.
+
+이는 고정된 $j$ subspace 사이에서 vector operator의 matrix elements를 angular momentum operator의 matrix elements로 표현할 수 있음을 의미한다. $j=0$인 경우에는 vector operator의 동일-$j$ matrix elements가 selection rule에 의해 영이므로 위의 분수 표현을 사용하지 않는다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.11.
