@@ -1,0 +1,261 @@
+---
+title: "1.2 Kets, Bras, and Operators"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 1, Section 1.2"
+order: 2
+number-sections: false
+---
+
+Stern–Gerlach 실험으로부터 도입한 복소벡터 공간을 바탕으로 양자역학의 수학적 형식을 정립한다. 이를 위해 Dirac이 도입한 bra-ket notation을 사용한다.
+
+- **Ket space (§1.2.1):** 물리적 상태의 벡터 표현
+- **Bra space (§1.2.2):** 쌍대 공간과 내적
+- **Operators (§1.2.3):** 연산자의 작용과 Hermitian adjoint
+- **Multiplication (§1.2.4):** Ket, bra, operator 사이의 곱셈
+- **Associative axiom (§1.2.5):** 결합법칙의 일반화
+
+## 1.2.1 Ket Space
+
+양자역학에서 물리적 상태는 복소벡터 공간의 **state vector**로 표현된다. 이러한 벡터를 ket이라 하며, $|\alpha\rangle$로 표기한다.
+
+상태 공간의 차원은 고려하는 물리계에 따라 결정된다. 가령 spin-$1/2$ 계의 스핀 상태는 2차원 복소벡터 공간에서 기술된다. 위치나 운동량과 같이 연속적인 스펙트럼을 갖는 물리량을 고려할 때에는 무한차원 공간을 다루게 된다. 양자역학의 상태 공간은 일반적으로 **Hilbert space**로 정식화된다.
+
+양자역학에서는 다음을 공리로 설정한다.
+
+- State ket은 해당 물리적 상태에 관한 완전한 정보를 담고 있다.
+- 영이 아닌 임의의 복소수 $c$에 대하여 $|\alpha\rangle$와 $c|\alpha\rangle$는 동일한 물리적 상태를 나타낸다.
+
+즉, 벡터 공간에서 ket의 방향만이 물리적 의미를 갖는다. (수학적으로는 vector보다 ray라는 표현이 적절하다.)
+
+관측가능량(observable)은 ket space에서 작용하는 연산자로 표현된다. 연산자 $A$에 대하여
+
+$$
+A|a'\rangle=a'|a'\rangle
+$$
+
+을 만족하는 영이 아닌 $|a'\rangle$와 $a'$을 각각 eigenket과 eigenvalue라 한다. Eigenket에 대응하는 물리적 상태를 eigenstate라 한다.
+
+::: {.example}
+**Example — Spin-1/2 system**
+
+Spin-$1/2$ 계에서 $S_z$의 eigenket은
+
+$$
+S_z|S_z;\pm\rangle
+=\pm\frac{\hbar}{2}|S_z;\pm\rangle
+$$
+
+를 만족한다. 마찬가지로 $S_x$의 eigenket은
+
+$$
+S_x|S_x;\pm\rangle
+=\pm\frac{\hbar}{2}|S_x;\pm\rangle
+$$
+
+를 만족한다.
+:::
+
+$N$차원 ket space를 생성하는 $N$개의 eigenket $\{|a'\rangle\}$에 대하여 임의의 ket은
+
+$$
+|\alpha\rangle
+=\sum_{a'}c_{a'}|a'\rangle,
+\qquad c_{a'}\in\mathbb C
+$$
+
+로 전개할 수 있다. 이러한 전개의 유일성은 1.3절에서 다룬다.
+
+## 1.2.2 Bra Space and Inner Products
+
+Ket space에 대응하는 쌍대 공간(dual space)을 **bra space**라 한다. 각 ket에는 대응하는 bra가 존재하며, 이 대응은 반선형(antilinear)이다.
+
+$$
+|\alpha\rangle\longleftrightarrow\langle\alpha|
+$$
+
+$$
+\begin{aligned}
+&c_\alpha|\alpha\rangle+c_\beta|\beta\rangle\\
+&\quad\longleftrightarrow
+c_\alpha^*\langle\alpha|+c_\beta^*\langle\beta|
+\end{aligned}
+$$
+
+Bra와 ket의 곱으로 정의되는 내적(inner product) $\langle\beta|\alpha\rangle$은 일반적으로 복소수이며, 다음 두 성질을 공리로 설정한다.
+
+**Hermitian symmetry**
+
+$$
+\langle\beta|\alpha\rangle
+=\langle\alpha|\beta\rangle^*
+$$
+
+**Positive definiteness**
+
+$$
+\langle\alpha|\alpha\rangle\geq0
+$$
+
+등호는 null ket에 대해서만 성립한다. 양의 정부호성은 양자역학의 확률적 해석을 위한 기반이 된다.
+
+내적을 통해 직교성(orthogonality)과 norm을 정의할 수 있다.
+
+$$
+\begin{aligned}
+\text{Orthogonality:}\quad&
+\langle\alpha|\beta\rangle=0,\\[4pt]
+\text{Norm:}\quad&
+\||\alpha\rangle\|
+=\sqrt{\langle\alpha|\alpha\rangle}.
+\end{aligned}
+$$
+
+Ket의 방향만이 물리적 의미를 가지므로, 일반성을 잃지 않고 state ket을 정규화할 수 있다.
+
+$$
+\langle\alpha|\alpha\rangle=1
+$$
+
+연속적인 스펙트럼을 갖는 관측가능량의 eigenket에 대해서는 다른 정규화 방식이 적용되며, 이는 1.6절에서 다룬다.
+
+## 1.2.3 Operators
+
+관측가능량을 나타내는 연산자뿐만 아니라 ket space에서 작용하는 일반적인 연산자를 고려한다.
+
+원서에서는 관측가능량을 나타내는 연산자를 $A,B,\ldots$, 일반적인 연산자를 $X,Y,\ldots$로 표기한다.
+
+연산자는 ket에 대해서는 왼쪽에서, bra에 대해서는 오른쪽에서 작용한다.
+
+$$
+X|\alpha\rangle,\qquad
+\langle\alpha|X
+$$
+
+일반적으로 이 두 결과는 서로 쌍대 관계에 있지 않다. 연산자가 작용한 ket에 대응하는 bra를 통해 **Hermitian adjoint** $X^\dagger$를 정의한다.
+
+$$
+X|\alpha\rangle
+\longleftrightarrow
+\langle\alpha|X^\dagger
+$$
+
+특히
+
+$$
+X^\dagger=X
+$$
+
+를 만족하는 연산자를 Hermitian operator라 한다.
+
+이후 다루는 연산자는 기본적으로 선형 연산자이며, 4장에서 다룰 time-reversal operator는 예외이다.
+
+## 1.2.4 Multiplication
+
+Ket, bra, operator 사이의 곱셈은 피연산자의 종류와 순서에 따라 서로 다른 수학적 대상을 생성한다.
+
+| Multiplication | Result |
+|---|---|
+| $\langle\beta\vert\alpha\rangle$ | Complex number (Inner product) |
+| $\vert\beta\rangle\langle\alpha\vert$ | Operator (Outer product) |
+| $X\vert\alpha\rangle$ | Ket |
+| $\langle\alpha\vert X$ | Bra |
+| $XY$ | Operator |
+
+연산자 사이의 곱셈은 일반적으로 교환법칙을 만족하지 않지만 결합법칙을 만족한다.
+
+$$
+XY\neq YX
+\quad\text{(in general)}
+$$
+
+$$
+(XY)Z=X(YZ)
+$$
+
+곱의 Hermitian adjoint를 취하면 연산자의 순서가 반전된다.
+
+$$
+(XY)^\dagger=Y^\dagger X^\dagger
+$$
+
+한편, 동일한 벡터 공간을 고려할 때 다음 곱셈은 정의되지 않는다.
+
+$$
+\begin{gathered}
+|\alpha\rangle X,\qquad
+X\langle\alpha|,\\
+|\alpha\rangle|\beta\rangle,\qquad
+\langle\alpha|\langle\beta|
+\end{gathered}
+$$
+
+서로 다른 벡터 공간에 속하는 ket 사이의 tensor product는 이와 구분된다.
+
+## 1.2.5 The Associative Axiom
+
+Dirac은 결합법칙을 연산자 사이의 곱셈뿐만 아니라 ket, bra, operator 사이의 모든 허용된 곱셈으로 확장한다. 이를 **associative axiom of multiplication**이라 한다.
+
+이 공리를 통해 outer product의 연산자적 성질과 연산자를 포함하는 내적의 성질을 확립할 수 있다.
+
+### Outer product as an operator
+
+결합법칙에 의해
+
+$$
+\begin{aligned}
+\bigl(|\beta\rangle\langle\alpha|\bigr)
+|\gamma\rangle
+&=
+|\beta\rangle
+\bigl(\langle\alpha|\gamma\rangle\bigr)\\
+&=
+\langle\alpha|\gamma\rangle|\beta\rangle
+\end{aligned}
+$$
+
+가 성립한다.
+
+Outer product $|\beta\rangle\langle\alpha|$는 임의의 ket을 $|\beta\rangle$에 비례하는 ket으로 사상하므로 연산자로 해석할 수 있다.
+
+그 Hermitian adjoint는
+
+$$
+\bigl(|\beta\rangle\langle\alpha|\bigr)^\dagger
+=
+|\alpha\rangle\langle\beta|
+$$
+
+이다.
+
+### Inner product with an operator
+
+결합법칙에 의해
+
+$$
+\langle\beta|\bigl(X|\alpha\rangle\bigr)
+=
+\bigl(\langle\beta|X\bigr)|\alpha\rangle
+$$
+
+이므로 양변을 $\langle\beta|X|\alpha\rangle$로 표기할 수 있다.
+
+쌍대 관계와 내적의 Hermitian symmetry를 적용하면
+
+$$
+\langle\beta|X|\alpha\rangle
+=
+\langle\alpha|X^\dagger|\beta\rangle^*
+$$
+
+를 얻는다. 특히 $X$가 Hermitian operator이면
+
+$$
+\langle\beta|X|\alpha\rangle
+=
+\langle\alpha|X|\beta\rangle^*
+$$
+
+가 성립한다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 1, Section 1.2.
