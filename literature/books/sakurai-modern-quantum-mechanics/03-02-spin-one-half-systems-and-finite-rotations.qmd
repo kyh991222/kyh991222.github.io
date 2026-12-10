@@ -1,0 +1,360 @@
+---
+title: "3.2 Spin 1/2 Systems and Finite Rotations"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.2"
+order: 302
+number-sections: false
+---
+
+앞 절에서는 angular momentum을 회전의 generator로 정의하였다. 이 절에서는 spin-$1/2$ system에 finite rotation을 적용하여 state ket과 spin expectation value의 변환을 비교하고, Pauli two-component formalism을 도입한다.
+
+## 3.2.1 Rotation Operator for Spin 1/2
+
+Nontrivial angular-momentum commutation relations를 구현하는 가장 낮은 차원의 ket space는 2차원이다. Spin-$1/2$ system에서 $S_z$의 eigenket을 $|+\rangle$, $|-\rangle$로 나타내면
+
+$$
+\begin{aligned}
+S_x&=\frac{\hbar}{2}(|+\rangle\langle-|+|-\rangle\langle+|),\\
+S_y&=\frac{i\hbar}{2}(-|+\rangle\langle-|+|-\rangle\langle+|),\\
+S_z&=\frac{\hbar}{2}(|+\rangle\langle+|-|-\rangle\langle-|).
+\end{aligned}
+$$
+
+이 연산자들은 $[S_i,S_j]=i\hbar\epsilon_{ijk}S_k$를 만족한다.
+
+### Rotation of Expectation Values
+
+$z$축에 대한 rotation operator는
+
+$$
+\mathcal D_z(\phi)=e^{-iS_z\phi/\hbar}
+$$
+
+이다. 3.1절에서 구한 결과를 적용하면
+
+$$
+\begin{aligned}
+\langle S_x\rangle_R&=\langle S_x\rangle\cos\phi-\langle S_y\rangle\sin\phi,\\
+\langle S_y\rangle_R&=\langle S_x\rangle\sin\phi+\langle S_y\rangle\cos\phi,\\
+\langle S_z\rangle_R&=\langle S_z\rangle.
+\end{aligned}
+$$
+
+따라서 spin expectation value는 공간의 벡터와 동일하게 변환된다.
+
+$$
+\langle S_i\rangle_R=\sum_j R_{ij}\langle S_j\rangle.
+$$
+
+이는 spin-$1/2$에 한정된 성질이 아니라 angular momentum commutation relations로부터 얻어지는 일반적인 결과이다.
+
+### Rotation of State Kets
+
+임의의 spin state를
+
+$$
+|\alpha\rangle=c_+|+\rangle+c_-|-\rangle
+$$
+
+로 놓자. $S_z$의 eigenvalue가 $\pm\hbar/2$이므로
+
+$$
+\mathcal D_z(\phi)|\alpha\rangle
+=e^{-i\phi/2}c_+|+\rangle+e^{i\phi/2}c_-|-\rangle.
+$$
+
+여기서 rotation angle의 절반이 phase에 나타난다는 점에 주목한다.
+
+$$
+\boxed{
+\mathcal D_z(2\pi)|\alpha\rangle=-|\alpha\rangle,\qquad
+\mathcal D_z(4\pi)|\alpha\rangle=|\alpha\rangle
+}
+$$
+
+즉, $2\pi$ 회전에서 spin expectation value는 원래 값으로 되돌아오지만 state ket에는 minus sign이 나타난다. 동일한 부호의 ket으로 돌아오려면 $4\pi$ 회전이 필요하다.
+
+전체 위상은 단일 상태의 expectation value에 영향을 주지 않는다. 그러나 회전된 성분과 회전되지 않은 성분을 coherent하게 중첩하면 이 부호는 상대 위상의 변화로 나타날 수 있다.
+
+## 3.2.2 Spin Precession Revisited
+
+2.1절의 spin precession을 rotation operator의 관점에서 다시 살펴본다.
+
+원서와 동일하게 Gaussian unit system에서 전자의 전하를 $e<0$이라 하고 $\mathbf B=B\hat{\mathbf z}$를 고려하면
+
+$$
+H=-\frac{e}{m_ec}\mathbf S\cdot\mathbf B
+=\omega S_z,\qquad
+\omega=\frac{|e|B}{m_ec}.
+$$
+
+Time-evolution operator는
+
+$$
+\mathcal U(t,0)
+=e^{-iHt/\hbar}
+=e^{-iS_z\omega t/\hbar}
+=\mathcal D_z(\omega t)
+$$
+
+이다.
+
+따라서 spin precession은 time evolution에 의해 spin state가 $z$축에 대해 각도 $\omega t$만큼 회전하는 것으로 이해할 수 있다.
+
+$$
+\begin{aligned}
+\langle S_x\rangle_t
+&=\langle S_x\rangle_0\cos\omega t-\langle S_y\rangle_0\sin\omega t,\\
+\langle S_y\rangle_t
+&=\langle S_x\rangle_0\sin\omega t+\langle S_y\rangle_0\cos\omega t,\\
+\langle S_z\rangle_t&=\langle S_z\rangle_0.
+\end{aligned}
+$$
+
+원서에서는 muon의 spin precession과 decay electron의 방향 분포를 이용한 실험을 이 시간발전의 사례로 소개한다.
+
+State ket 자체는
+
+$$
+|\alpha,t\rangle
+=c_+e^{-i\omega t/2}|+\rangle+c_-e^{i\omega t/2}|-\rangle
+$$
+
+로 변화한다. 따라서
+
+$$
+\tau_{\mathrm{precession}}=\frac{2\pi}{\omega},
+\qquad
+\tau_{\mathrm{state\ ket}}=\frac{4\pi}{\omega}.
+$$
+
+두 번째 주기는 전체 위상까지 포함한 ket의 반복 주기를 뜻한다. 첫 번째 주기는 spin expectation value가 실제로 진동하는 초기 상태에 대한 것이다.
+
+## 3.2.3 Neutron Interferometry Experiment to Study 2π Rotations
+
+$2\pi$ 회전에서 나타나는 minus sign을 검출하기 위해서는 전체 위상이 아니라 상대 위상을 측정해야 한다.
+
+원서에서 소개하는 neutron interferometer에서는 neutron beam을 두 경로 $A$와 $B$로 분리한다. 경로 $A$에는 magnetic field를 가하지 않고, 경로 $B$에서는 일정한 시간 $T$ 동안 magnetic field에 의해 spin을 회전시킨다.
+
+Magnetic field 방향의 spin eigenstate가 입사한다고 하면 경로 $B$의 amplitude는
+
+$$
+c_2=c_2^{(0)}e^{\mp i\omega T/2}
+$$
+
+로 변화한다. 경로 $A$의 amplitude를 $c_1$이라 하면 재결합 이후의 intensity는
+
+$$
+\begin{aligned}
+I&\propto|c_1+c_2|^2\\
+&=|c_1|^2+|c_2^{(0)}|^2+
+2|c_1c_2^{(0)}|\cos(\delta\mp\omega T/2)
+\end{aligned}
+$$
+
+이다. 여기서 $\delta=\arg c_2^{(0)}-\arg c_1$이다.
+
+즉, $\omega T=2\pi$이면 회전된 경로의 amplitude에 minus sign이 나타나 interference term의 부호가 반전된다. 원래 interference pattern으로 돌아오기 위해서는 $\omega T$가 $4\pi$만큼 변화해야 한다.
+
+원서의 neutron magnetic moment convention에서 $\omega=g_neB/(m_pc)$이므로 magnetic field의 fringe period는
+
+$$
+|\Delta B|=\frac{4\pi m_pc}{|g_ne|T}
+$$
+
+이다. 원서에 소개된 Rauch 등의 실험과 Werner 등의 실험은 이러한 $4\pi$ 주기의 예측을 지지한다.
+
+## 3.2.4 Pauli Two-Component Formalism
+
+Spin-$1/2$ ket space에서 $S_z$ eigenbasis를 선택하면 state ket의 matrix representation을 두 성분으로 나타낼 수 있다.
+
+$$
+\chi_+=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\chi_-=\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
+임의의 state ket과 bra에 대응하는 표현은
+
+$$
+\chi=\begin{pmatrix}c_+\\c_-\end{pmatrix},\qquad
+\chi^\dagger=(c_+^*,c_-^*)
+$$
+
+이다. 이와 같은 column matrix를 two-component spinor라 한다.
+
+### Pauli Matrices
+
+Spin operator의 matrix representation은
+
+$$
+S_i\doteq\frac{\hbar}{2}\sigma_i
+$$
+
+이다. 여기서 $\doteq$는 선택한 basis에서의 matrix representation을 의미하며, Pauli matrices는
+
+$$
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+$$
+
+이다.
+
+따라서 expectation value는
+
+$$
+\langle S_i\rangle=\frac{\hbar}{2}\chi^\dagger\sigma_i\chi
+$$
+
+로 계산할 수 있다.
+
+Pauli matrices는 Hermitian이고 traceless이며 determinant가 $-1$이다. 또한
+
+$$
+\sigma_i^2=I,\qquad
+\{\sigma_i,\sigma_j\}=2\delta_{ij}I,\qquad
+[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k.
+$$
+
+Commutator와 anticommutator를 결합하면
+
+$$
+\boxed{\sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k}
+$$
+
+이다.
+
+### Products of Pauli Matrices
+
+3차원 벡터 $\mathbf a$에 대해
+
+$$
+\boldsymbol\sigma\cdot\mathbf a
+=\begin{pmatrix}
+a_z&a_x-ia_y\\
+a_x+ia_y&-a_z
+\end{pmatrix}
+$$
+
+로 정의한다.
+
+성분들이 서로 교환하는 두 벡터 $\mathbf a,\mathbf b$에 대해
+
+$$
+\begin{aligned}
+(\boldsymbol\sigma\cdot\mathbf a)
+(\boldsymbol\sigma\cdot\mathbf b)
+&=\sum_{ij}a_ib_j\sigma_i\sigma_j\\
+&=(\mathbf a\cdot\mathbf b)I+
+i\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b).
+\end{aligned}
+$$
+
+특히 실수 벡터 $\mathbf a$에 대해
+
+$$
+(\boldsymbol\sigma\cdot\mathbf a)^2=|\mathbf a|^2I
+$$
+
+이다. 이 관계를 이용하면 rotation operator의 exponential을 간단하게 계산할 수 있다.
+
+## 3.2.5 Rotations in the Two-Component Formalism
+
+단위벡터 $\hat{\mathbf n}$을 회전축으로 하는 spin-$1/2$ rotation operator의 matrix representation은
+
+$$
+D(\hat{\mathbf n},\phi)
+=\exp\left(-\frac{i\phi}{2}\boldsymbol\sigma\cdot\hat{\mathbf n}\right)
+$$
+
+이다.
+
+$(\boldsymbol\sigma\cdot\hat{\mathbf n})^2=I$이므로 exponential series에서 짝수 차수와 홀수 차수를 분리하면
+
+$$
+\boxed{
+D(\hat{\mathbf n},\phi)
+=I\cos\frac{\phi}{2}
+-i(\boldsymbol\sigma\cdot\hat{\mathbf n})\sin\frac{\phi}{2}
+}
+$$
+
+이다.
+
+이를 명시적으로 쓰면 $C=\cos(\phi/2)$, $s=\sin(\phi/2)$에 대해
+
+$$
+D(\hat{\mathbf n},\phi)=
+\begin{pmatrix}
+C-in_zs&(-in_x-n_y)s\\
+(-in_x+n_y)s&C+in_zs
+\end{pmatrix}.
+$$
+
+Active rotation에서 spinor는 $\chi_R=D\chi$로 변환된다. 고정된 basis에서 Pauli matrices 자체는 유지되며, bilinear form은
+
+$$
+\chi_R^\dagger\sigma_i\chi_R
+=\sum_jR_{ij}\chi^\dagger\sigma_j\chi
+$$
+
+로 변환된다. 따라서 두 성분의 spinor와 세 성분의 spin expectation value는 서로 다른 transformation law를 따른다.
+
+또한 임의의 축에 대해
+
+$$
+D(\hat{\mathbf n},2\pi)=-I,\qquad
+D(\hat{\mathbf n},4\pi)=I
+$$
+
+이다.
+
+### Construction of an Eigenspinor
+
+단위벡터 $\hat{\mathbf n}$의 polar angle을 $\beta$, azimuthal angle을 $\alpha$라 하자.
+
+$$
+\hat{\mathbf n}=(\sin\beta\cos\alpha,\sin\beta\sin\alpha,\cos\beta).
+$$
+
+다음 eigenvalue equation을 만족하는 spinor를 구성한다.
+
+$$
+(\boldsymbol\sigma\cdot\hat{\mathbf n})\chi=\chi.
+$$
+
+이를 직접 대각화할 수도 있지만, 원서에서는 $z$축 방향의 spin-up state를 회전시키는 방법을 이용한다. 먼저 $y$축에 대해 $\beta$만큼 회전하고 이어서 $z$축에 대해 $\alpha$만큼 회전한다.
+
+$$
+\begin{aligned}
+\chi_{\hat{\mathbf n},+}
+&=D_z(\alpha)D_y(\beta)\chi_+\\
+&=\begin{pmatrix}e^{-i\alpha/2}&0\\0&e^{i\alpha/2}\end{pmatrix}
+\begin{pmatrix}
+\cos(\beta/2)&-\sin(\beta/2)\\
+\sin(\beta/2)&\cos(\beta/2)
+\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}\\
+&=\begin{pmatrix}
+e^{-i\alpha/2}\cos(\beta/2)\\
+e^{i\alpha/2}\sin(\beta/2)
+\end{pmatrix}.
+\end{aligned}
+$$
+
+전체 위상을 제거하면 동일한 물리적 상태를
+
+$$
+\chi_{\hat{\mathbf n},+}\sim
+\begin{pmatrix}
+\cos(\beta/2)\\
+e^{i\alpha}\sin(\beta/2)
+\end{pmatrix}
+$$
+
+로 나타낼 수 있다.
+
+이 결과는 spinor의 half-angle dependence를 명확하게 보여준다. 공간 회전과 spinor 회전 사이의 관계는 다음 절에서 $SO(3)$와 $SU(2)$를 이용하여 보다 체계적으로 다룬다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.2.
