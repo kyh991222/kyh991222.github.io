@@ -1,0 +1,404 @@
+---
+title: "3.3 SO(3), SU(2), and Euler Rotations"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 3, Section 3.3"
+order: 303
+number-sections: false
+---
+
+앞의 두 절에서는 3차원 공간의 rotation matrix와 spin-$1/2$ state에 작용하는 rotation operator를 각각 도입하였다. 이 절에서는 두 종류의 행렬이 이루는 group의 성질과 그 사이의 관계를 살펴보고, 임의의 회전을 세 개의 Euler angle로 표현한다.
+
+## 3.3.1 Orthogonal Group
+
+3차원 공간에서 임의의 회전은 회전축 $\hat{\mathbf n}$과 회전각 $\phi$로 지정할 수 있다. 회전축의 방향을 정하기 위해 두 개의 독립적인 실수가 필요하므로 하나의 회전은 세 개의 parameter에 의해 결정된다.
+
+그러나 서로 다른 축에 대한 finite rotation은 일반적으로 교환하지 않으므로 $\phi\hat{\mathbf n}$을 벡터처럼 더하여 회전의 합성을 표현할 수 없다. 따라서 group properties를 논의할 때에는 matrix representation이 편리하다.
+
+### Orthogonality and Independent Parameters
+
+3차원 공간의 rotation matrix $R$은
+
+$$
+R^TR=RR^T=I
+$$
+
+를 만족하는 실수 $3\times3$ matrix이다.
+
+일반적인 실수 $3\times3$ matrix에는 아홉 개의 실수 성분이 존재한다. 그러나 $R^TR$은 대칭행렬이므로 orthogonality condition으로부터 여섯 개의 독립적인 제약이 주어진다.
+
+따라서 독립적인 연속 parameter의 수는
+
+$$
+9-6=3
+$$
+
+이다. 이는 회전축과 회전각을 사용했을 때의 결과와 일치한다.
+
+### Group Properties
+
+직교행렬에 대한 matrix multiplication은 다음 group properties를 만족한다.
+
+1. Closure: $R_1$과 $R_2$가 직교행렬이면
+
+   $$
+   (R_1R_2)(R_1R_2)^T
+   =R_1R_2R_2^TR_1^T=I
+   $$
+
+   이므로 $R_1R_2$ 역시 직교행렬이다.
+
+2. Associativity:
+
+   $$
+   R_1(R_2R_3)=(R_1R_2)R_3.
+   $$
+
+3. Identity:
+
+   $$
+   RI=IR=R.
+   $$
+
+4. Inverse:
+
+   $$
+   RR^{-1}=R^{-1}R=I,\qquad R^{-1}=R^T.
+   $$
+
+Orthogonality condition으로부터 $(\det R)^2=1$이므로 직교행렬의 determinant는 $+1$ 또는 $-1$이다.
+
+원서에서는 공간 반전 등을 포함하지 않고 proper rotation만을 고려한다. 따라서 $\det R=1$이라는 조건을 추가한다.
+
+$$
+\boxed{
+SO(3)=
+\{R\in\mathbb R^{3\times3}\mid R^TR=I,\ \det R=1\}
+}
+$$
+
+이를 special orthogonal group이라 한다. Determinant가 $-1$인 직교행렬까지 포함하는 group은 $O(3)$이다.
+
+## 3.3.2 Unitary Unimodular Group
+
+3.2절에서 spin-$1/2$ system의 회전은 다음 $2\times2$ matrix로 표현되었다.
+
+$$
+D(\hat{\mathbf n},\phi)
+=\exp\left(-\frac{i\phi}{2}
+\boldsymbol\sigma\cdot\hat{\mathbf n}\right).
+$$
+
+이 matrix는 unitary이며 spinor의 norm을 보존한다. 또한 determinant가 1이다. 이러한 두 조건을 만족하는 matrix들의 group을 고려한다.
+
+### Cayley–Klein Parameters
+
+가장 일반적인 $2\times2$ unitary unimodular matrix는
+
+$$
+\boxed{
+U(a,b)=
+\begin{pmatrix}
+a&b\\
+-b^*&a^*
+\end{pmatrix},
+\qquad |a|^2+|b|^2=1
+}
+$$
+
+의 형태로 표현된다. 두 복소수 $a,b$를 Cayley–Klein parameters라 한다.
+
+실제로
+
+$$
+U^\dagger U=
+\begin{pmatrix}
+a^*&-b\\
+b^*&a
+\end{pmatrix}
+\begin{pmatrix}
+a&b\\
+-b^*&a^*
+\end{pmatrix}
+=(|a|^2+|b|^2)I=I
+$$
+
+이고,
+
+$$
+\det U=|a|^2+|b|^2=1.
+$$
+
+두 복소수는 총 네 개의 실수 성분을 가지며 하나의 실수 constraint를 만족하므로 독립적인 연속 parameter는 세 개이다.
+
+3.2절의 rotation matrix와 비교하면
+
+$$
+\begin{aligned}
+\operatorname{Re}a&=\cos\frac{\phi}{2},\\
+\operatorname{Im}a&=-n_z\sin\frac{\phi}{2},\\
+\operatorname{Re}b&=-n_y\sin\frac{\phi}{2},\\
+\operatorname{Im}b&=-n_x\sin\frac{\phi}{2}.
+\end{aligned}
+$$
+
+$\hat{\mathbf n}$은 단위벡터이므로 $|a|^2+|b|^2=1$이다. 반대로 이 constraint를 만족하는 임의의 $a,b$는 위와 같은 축과 회전각을 이용하여 표현할 수 있다.
+
+### Group Properties of SU(2)
+
+두 unitary unimodular matrix를 곱하면
+
+$$
+U(a_1,b_1)U(a_2,b_2)
+=U(a_1a_2-b_1b_2^*,\,
+a_1b_2+a_2^*b_1)
+$$
+
+이다. 결과 역시 unitary이고 determinant가 1이므로 closure가 성립한다.
+
+Identity는 $U(1,0)=I$이며 inverse는
+
+$$
+U^{-1}(a,b)=U^\dagger(a,b)=U(a^*,-b)
+$$
+
+이다. Associativity는 matrix multiplication의 성질로부터 성립한다.
+
+따라서 이 matrix들은 special unitary group
+
+$$
+\boxed{
+SU(2)=
+\{U\in\mathbb C^{2\times2}\mid U^\dagger U=I,\ \det U=1\}
+}
+$$
+
+을 이룬다.
+
+Determinant에 대한 제약이 없는 $2\times2$ unitary matrix들의 group은 $U(2)$이다. 그 원소는 실수 $\gamma$에 대해
+
+$$
+U_{\mathrm{general}}=e^{i\gamma}U(a,b)
+$$
+
+로 표현할 수 있으며 네 개의 독립적인 연속 parameter를 갖는다. 따라서 $SU(2)$는 $U(2)$의 subgroup이다.
+
+### Relation Between SO(3) and SU(2)
+
+$SO(3)$와 $SU(2)$는 모두 세 개의 독립적인 연속 parameter를 갖고 회전을 표현한다. 그러나 두 group 사이에는 one-to-one correspondence가 성립하지 않는다.
+
+3.2절에서 확인한 바와 같이 공간 벡터에 대한 회전은
+
+$$
+R(\hat{\mathbf n},2\pi)
+=R(\hat{\mathbf n},4\pi)=I_3
+$$
+
+이지만 spinor에 대한 회전은
+
+$$
+D(\hat{\mathbf n},2\pi)=-I_2,\qquad
+D(\hat{\mathbf n},4\pi)=I_2
+$$
+
+이다.
+
+보다 일반적으로 $U(a,b)$와 $U(-a,-b)=-U(a,b)$는 동일한 공간 회전에 대응한다. 이는 spin expectation value의 변환이
+
+$$
+\chi^\dagger U^\dagger\sigma_iU\chi
+=\sum_jR_{ij}\chi^\dagger\sigma_j\chi
+$$
+
+로 주어지며 $U\rightarrow-U$에서도 변하지 않는다는 사실과 일치한다.
+
+따라서 $SU(2)$의 두 원소 $U,-U$가 $SO(3)$의 하나의 원소 $R$에 대응한다.
+
+$$
+SU(2)\longrightarrow SO(3)
+\qquad\text{(two-to-one correspondence)}.
+$$
+
+두 group은 전역적으로 isomorphic하지 않지만 locally isomorphic하다. 앞 절에서 나타난 spinor의 $4\pi$ 주기는 이러한 group structure의 차이를 보여준다.
+
+## 3.3.3 Euler Rotations
+
+Axis–angle representation이나 Cayley–Klein parameters 외에도 세 개의 Euler angle을 사용하여 임의의 3차원 회전을 표현할 수 있다.
+
+원서에서는 active rotation을 사용하며, 회전하는 물리계에 고정된 body axes와 공간에 고정된 space-fixed axes를 구분한다.
+
+### Rotations about Body-Fixed Axes
+
+초기에 body axes와 space-fixed axes가 일치한다고 하자. Euler rotation은 다음 세 단계로 구성된다.
+
+1. 초기 $z$축에 대해 각도 $\alpha$만큼 회전한다. 회전된 body $y$축을 $y'$축이라 한다.
+2. 새로운 body $y'$축에 대해 각도 $\beta$만큼 회전한다. 회전된 body $z$축을 $z'$축이라 한다.
+3. 새로운 body $z'$축에 대해 각도 $\gamma$만큼 회전한다.
+
+따라서 합성된 rotation matrix는
+
+$$
+R(\alpha,\beta,\gamma)
+=R_{z'}(\gamma)R_{y'}(\beta)R_z(\alpha)
+$$
+
+이다.
+
+이때 두 번째와 세 번째 회전축은 앞선 회전에 의해 변경된 body-fixed axis이다.
+
+### Equivalent Rotations about Space-Fixed Axes
+
+Quantum-mechanical rotation operator는 space-fixed axes에 대한 angular momentum components를 이용하여 표현하는 것이 편리하다.
+
+Body $y'$축은 초기 $y$축을 $z$축에 대해 $\alpha$만큼 회전시킨 방향이다. 따라서 해당 축을 중심으로 하는 회전은 conjugation을 이용하여
+
+$$
+R_{y'}(\beta)
+=R_z(\alpha)R_y(\beta)R_z^{-1}(\alpha)
+$$
+
+로 표현할 수 있다.
+
+우변을 오른쪽부터 적용하면 먼저 $y'$축을 초기 $y$축 방향으로 되돌리고, 그 축을 중심으로 회전한 뒤 다시 원래의 $y'$축 방향으로 복원하는 것이다.
+
+마찬가지로 $z'$축에 대한 회전은
+
+$$
+R_{z'}(\gamma)
+=R_{y'}(\beta)R_z(\gamma)R_{y'}^{-1}(\beta)
+$$
+
+이다.
+
+이를 Euler rotation의 정의에 대입하면
+
+$$
+\begin{aligned}
+R(\alpha,\beta,\gamma)
+&=R_{z'}(\gamma)R_{y'}(\beta)R_z(\alpha)\\
+&=R_{y'}(\beta)R_z(\gamma)R_z(\alpha)\\
+&=R_z(\alpha)R_y(\beta)
+R_z^{-1}(\alpha)R_z(\gamma)R_z(\alpha)\\
+&=R_z(\alpha)R_y(\beta)R_z(\gamma).
+\end{aligned}
+$$
+
+따라서
+
+$$
+\boxed{
+R(\alpha,\beta,\gamma)
+=R_z(\alpha)R_y(\beta)R_z(\gamma)
+}
+$$
+
+이다. 우변의 세 회전은 모두 space-fixed axes에 대한 회전이다.
+
+Body-fixed axes에서는 $\alpha,\beta,\gamma$의 순서로 회전하지만, 위 space-fixed matrix product는 오른쪽부터 적용되므로 $\gamma,\beta,\alpha$의 순서이다. 두 표현은 동일한 최종 orientation을 나타낸다.
+
+### Quantum-Mechanical Euler Rotation Operator
+
+공간 회전에 대응하는 ket space의 rotation operator는
+
+$$
+\begin{aligned}
+\mathcal D(\alpha,\beta,\gamma)
+&=\mathcal D_z(\alpha)
+\mathcal D_y(\beta)
+\mathcal D_z(\gamma)\\
+&=e^{-iJ_z\alpha/\hbar}
+e^{-iJ_y\beta/\hbar}
+e^{-iJ_z\gamma/\hbar}
+\end{aligned}
+$$
+
+이다.
+
+Spin-$1/2$ system에서 $J_i=S_i$이며 $S_i\doteq\hbar\sigma_i/2$이므로
+
+$$
+D^{(1/2)}(\alpha,\beta,\gamma)
+=e^{-i\sigma_z\alpha/2}
+e^{-i\sigma_y\beta/2}
+e^{-i\sigma_z\gamma/2}.
+$$
+
+3.2절의 결과로부터 각 matrix는
+
+$$
+D_z^{(1/2)}(\alpha)=
+\begin{pmatrix}
+e^{-i\alpha/2}&0\\
+0&e^{i\alpha/2}
+\end{pmatrix}
+$$
+
+및
+
+$$
+D_y^{(1/2)}(\beta)=
+\begin{pmatrix}
+\cos(\beta/2)&-\sin(\beta/2)\\
+\sin(\beta/2)&\cos(\beta/2)
+\end{pmatrix}
+$$
+
+이다.
+
+따라서 세 matrix를 곱하면
+
+$$
+\boxed{
+D^{(1/2)}(\alpha,\beta,\gamma)=
+\begin{pmatrix}
+e^{-i(\alpha+\gamma)/2}\cos(\beta/2)
+&
+-e^{-i(\alpha-\gamma)/2}\sin(\beta/2)
+\\
+e^{i(\alpha-\gamma)/2}\sin(\beta/2)
+&
+e^{i(\alpha+\gamma)/2}\cos(\beta/2)
+\end{pmatrix}
+}
+$$
+
+를 얻는다.
+
+이는 unitary unimodular form이며 Cayley–Klein parameters는
+
+$$
+a=e^{-i(\alpha+\gamma)/2}\cos\frac{\beta}{2},
+\qquad
+b=-e^{-i(\alpha-\gamma)/2}\sin\frac{\beta}{2}
+$$
+
+이다. 반대로 일반적인 $SU(2)$ matrix 역시 이러한 Euler angle form으로 표현할 수 있다.
+
+### Choice of the Middle Rotation Axis
+
+원서에서는 중간 회전축으로 $x$축 대신 $y$축을 사용하는 $z$–$y$–$z$ convention을 선택한다.
+
+$S_z$ eigenbasis에서 $z$축에 대한 rotation matrix는 대각행렬이다. 따라서 Euler rotation의 matrix product에서 서로 다른 spin components를 직접 혼합하는 것은 중간 회전이다.
+
+$y$축에 대한 rotation matrix는 위에서 본 것처럼 모든 matrix element가 실수이다. 반면 동일한 convention에서 $x$축에 대한 rotation matrix는 off-diagonal elements에 허수 인자를 포함한다.
+
+이러한 이유로 원서는 이후 angular momentum의 rotation matrix를 다룰 때에도 $z$–$y$–$z$ convention을 유지한다. 이는 다른 Euler angle convention이 물리적으로 잘못되었다는 의미는 아니다.
+
+### Angular-Momentum Representation
+
+Spin-$1/2$ system의 Euler rotation matrix는 $j=1/2$에 해당하는 irreducible representation이다. 그 matrix elements를
+
+$$
+D_{m'm}^{(1/2)}(\alpha,\beta,\gamma)
+=\left\langle \frac12,m'\left|
+e^{-iJ_z\alpha/\hbar}
+e^{-iJ_y\beta/\hbar}
+e^{-iJ_z\gamma/\hbar}
+\right|\frac12,m\right\rangle
+$$
+
+로 정의한다. 여기서 $m,m'=\pm1/2$이다.
+
+동일한 rotation operator를 더 높은 angular momentum quantum number $j$를 갖는 ket space에서 표현할 수도 있다. 원서에서는 일반적인 $j$에 대한 angular momentum eigenket과 matrix representation을 3.5절에서 다룬다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 3, Section 3.3.
