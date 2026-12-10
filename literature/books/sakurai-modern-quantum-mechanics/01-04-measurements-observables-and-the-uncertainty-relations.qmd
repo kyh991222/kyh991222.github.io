@@ -1,0 +1,323 @@
+---
+title: "1.4 Measurements, Observables, and the Uncertainty Relations"
+description: "Sakurai, Modern Quantum Mechanics — Chapter 1, Section 1.4"
+order: 4
+number-sections: false
+---
+
+앞 절에서 확립한 eigenbasis와 projection operator를 이용하여 측정의 공리를 정식화한다. 관측가능량 사이의 교환 관계가 측정에 어떤 의미를 갖는지 살펴보고, 이를 바탕으로 일반적인 uncertainty relation을 유도한다.
+
+## 1.4.1 Measurements
+
+측정 이전의 정규화된 상태를 $|\alpha\rangle$이라 하자. 관측가능량 $A$의 eigenket이 비축퇴라고 가정하면 측정 이전의 상태는
+
+$$
+|\alpha\rangle=\sum_{a'}|a'\rangle\langle a'|\alpha\rangle
+$$
+
+로 전개된다. $A$를 측정하면 계는 $A$의 eigenstate 중 하나로 변화한다.
+
+$$
+|\alpha\rangle\xrightarrow{A\text{ measurement}}|a'\rangle.
+$$
+
+측정값은 해당 eigenstate에 대응하는 eigenvalue $a'$이다. 어느 eigenstate로 변화할지는 일반적으로 측정 이전에 확정되지 않으며, 그 확률은 다음과 같이 주어진다.
+
+$$
+P(a')=|\langle a'|\alpha\rangle|^2.
+$$
+
+이는 내적의 절댓값 제곱에 확률이라는 물리적 의미를 부여하는 양자역학의 기본 공리(postulate)이다. Completeness relation과 상태의 정규화에 의해 $\sum_{a'}P(a')=1$이다.
+
+확률을 실험적으로 확인하려면 동일한 상태로 준비된 여러 계의 집합이 필요하다. 모든 구성원이 동일한 ket으로 기술되는 ensemble을 pure ensemble이라 한다. 이미 $A$의 eigenstate에 있는 계에 대해 즉시 같은 측정을 반복하면 같은 결과를 얻는다. 서로 직교하는 eigenket은 측정의 관점에서 상호 배타적인 결과에 대응한다.
+
+### Expectation Value
+
+상태 $|\alpha\rangle$에 대한 $A$의 expectation value를
+
+$$
+\langle A\rangle_\alpha\equiv\langle\alpha|A|\alpha\rangle
+$$
+
+로 정의한다. Spectral decomposition을 이용하면
+
+$$
+\langle A\rangle_\alpha
+=\sum_{a'}a'|\langle a'|\alpha\rangle|^2
+$$
+
+이므로 이는 동일하게 준비된 ensemble에서 얻는 측정값의 평균에 해당한다.
+
+Expectation value와 eigenvalue는 구분해야 한다. 예를 들어 spin-$1/2$ 계에서 $S_z$의 측정값은 $\pm\hbar/2$ 중 하나이지만, expectation value는 그 사이의 임의의 실수가 될 수 있다.
+
+### Selective Measurement
+
+특정 측정 결과를 갖는 계만 선택하고 나머지를 제거하는 과정을 selective measurement 또는 filtration이라 한다. Stern–Gerlach 실험에서 한쪽 빔을 차단하는 과정이 그 예이다.
+
+수학적으로는 projection operator $\Lambda_{a'}=|a'\rangle\langle a'|$의 작용으로 표현된다.
+
+$$
+\Lambda_{a'}|\alpha\rangle
+=|a'\rangle\langle a'|\alpha\rangle.
+$$
+
+이 ket의 norm의 제곱은 선택 확률이며, 선택된 계의 정규화된 상태는 $|a'\rangle$과 전체 위상을 제외하고 동일하다.
+
+## 1.4.2 Spin 1/2 Systems, Once Again
+
+1.1절에서 편광과의 유추를 통해 도입한 스핀 상태를 이번에는 순차적인 Stern–Gerlach 실험과 측정 공리로부터 구성한다. $S_z$의 eigenket을 $|\pm\rangle$으로 표기한다.
+
+$S_x$의 양의 eigenstate에 대해 $S_z$를 측정하면 두 결과의 확률이 각각 $1/2$이다. 따라서 두 전개 계수의 크기는 $1/\sqrt2$이다. 전체 위상의 임의성과 두 eigenket의 직교성을 이용하면
+
+$$
+|S_x;\pm\rangle
+=\frac{|+\rangle\pm e^{i\delta_1}|-\rangle}{\sqrt2}.
+$$
+
+같은 논리를 $S_y$에 적용하면
+
+$$
+|S_y;\pm\rangle
+=\frac{|+\rangle\pm e^{i\delta_2}|-\rangle}{\sqrt2}.
+$$
+
+$S_x$ 측정에 이어 $S_y$를 측정하는 경우에도 각 결과가 동일한 확률을 가져야 한다. 예를 들어
+
+$$
+|\langle S_y;\pm|S_x;+\rangle|^2
+=\frac14|1\pm e^{i(\delta_1-\delta_2)}|^2
+=\frac12.
+$$
+
+따라서 두 위상 사이의 관계는
+
+$$
+\delta_2-\delta_1=\pm\frac{\pi}{2}
+\quad(\mathrm{mod}\ 2\pi)
+$$
+
+이다. 이는 $S_x$와 $S_y$의 matrix element를 동시에 모두 실수로 선택할 수 없다는 것을 보여준다. 복소수의 도입은 단순히 계산상의 편의를 위한 것이 아니다.
+
+기저의 상대 위상에 대한 convention으로 $\delta_1=0$을 선택하고 오른손 좌표계에 대응하도록 $\delta_2=\pi/2$를 취하면
+
+$$
+\begin{aligned}
+|S_x;\pm\rangle&=\frac{|+\rangle\pm|-\rangle}{\sqrt2},\\
+|S_y;\pm\rangle&=\frac{|+\rangle\pm i|-\rangle}{\sqrt2}.
+\end{aligned}
+$$
+
+Spectral decomposition으로부터
+
+$$
+\begin{aligned}
+S_x&=\frac{\hbar}{2}(|+\rangle\langle-|+|-\rangle\langle+|),\\
+S_y&=\frac{\hbar}{2}(-i|+\rangle\langle-|+i|-\rangle\langle+|).
+\end{aligned}
+$$
+
+따라서 앞 절의 raising 및 lowering operator는
+
+$$
+S_\pm=S_x\pm iS_y
+$$
+
+로 표현된다.
+
+### Commutation and Anticommutation Relations
+
+Commutator와 anticommutator를 각각
+
+$$
+[A,B]\equiv AB-BA,\qquad
+\{A,B\}\equiv AB+BA
+$$
+
+로 정의한다. 위에서 얻은 스핀 연산자들은
+
+$$
+[S_i,S_j]=i\hbar\varepsilon_{ijk}S_k
+$$
+
+및
+
+$$
+\{S_i,S_j\}=\frac{\hbar^2}{2}\delta_{ij}\,1
+$$
+
+을 만족한다. 여기서 $\varepsilon_{ijk}$는 Levi-Civita symbol이며 반복된 지표에 대해서는 합을 취한다.
+
+첫 번째 관계는 일반적인 angular momentum에도 적용되지만 두 번째 관계는 spin-$1/2$ 표현의 성질이다.
+
+스핀 크기의 제곱에 대응하는 연산자를 정의하면
+
+$$
+\mathbf S^2\equiv S_x^2+S_y^2+S_z^2
+=\frac34\hbar^2\,1.
+$$
+
+따라서 $[\mathbf S^2,S_i]=0$이다. 이 교환 관계는 일반적인 angular momentum에 대해서도 성립하며 Chapter 3에서 다시 다룬다.
+
+## 1.4.3 Compatible Observables
+
+두 관측가능량 $A$, $B$가
+
+$$
+[A,B]=0
+$$
+
+을 만족하면 compatible observables라 한다. 그렇지 않으면 incompatible observables라 한다.
+
+$A$의 eigenbasis에서 위 관계를 표현하면
+
+$$
+0=\langle a''|[A,B]|a'\rangle
+=(a''-a')\langle a''|B|a'\rangle.
+$$
+
+따라서 서로 다른 $A$의 eigenvalue를 연결하는 $B$의 matrix element는 영이다. $A$의 eigenvalue가 비축퇴라면 $B$ 역시 이 기저에서 대각행렬로 표현된다.
+
+$$
+B|a'\rangle=\langle a'|B|a'\rangle|a'\rangle.
+$$
+
+즉, $A$의 각 eigenket은 동시에 $B$의 eigenket이다.
+
+### Degeneracy and Simultaneous Eigenkets
+
+서로 선형독립인 둘 이상의 eigenket이 동일한 eigenvalue를 가질 때 degeneracy가 존재한다고 한다. 이때 eigenvalue 하나만으로는 eigenket을 완전히 지정할 수 없다.
+
+$A$와 $B$가 교환한다면 $B$는 $A$의 각 eigenspace를 보존한다. 따라서 각 eigenspace 내부에서 $B$를 대각화함으로써 $A$와 $B$의 simultaneous eigenket을 구성할 수 있다.
+
+$$
+\begin{aligned}
+A|a',b'\rangle&=a'|a',b'\rangle,\\
+B|a',b'\rangle&=b'|a',b'\rangle.
+\end{aligned}
+$$
+
+두 eigenvalue만으로도 상태가 구분되지 않는다면 다른 commuting observable을 추가할 수 있다. 예를 들어 서로 교환하는 연산자의 eigenvalue를 collective index $K'=(a',b',c',\ldots)$로 나타내어 $|K'\rangle$이라는 기저를 구성한다. 기저를 완전히 지정할 수 있다면 orthonormality와 completeness는
+
+$$
+\langle K''|K'\rangle=\delta_{K''K'},\qquad
+\sum_{K'}|K'\rangle\langle K'|=1
+$$
+
+로 표현된다.
+
+### Sequential Measurements
+
+Compatibility는 측정의 관점에서도 의미를 갖는다. $A$를 측정하여 $a'$를 얻은 후 $B$를 측정하고 다시 $A$를 측정한다고 하자.
+
+$A$가 축퇴되어 있더라도 첫 번째 측정 이후의 상태는 해당 eigenspace에 속한다.
+
+$$
+|\psi\rangle=\sum_i c_i|a',b^{(i)}\rangle.
+$$
+
+$B$의 측정은 이 eigenspace 내부에서 상태를 선택하므로 마지막 $A$ 측정 역시 $a'$를 준다. 즉, $B$에 대한 측정은 앞서 확정한 $A$의 측정값을 훼손하지 않는다(측정 사이의 시간발전을 무시한다).
+
+## 1.4.4 Incompatible Observables
+
+Incompatible observables는 완전한 simultaneous eigenbasis를 가질 수 없다. 만일 그러한 기저가 존재한다면 모든 기저 ket에 대해
+
+$$
+AB|a',b'\rangle=BA|a',b'\rangle
+=a'b'|a',b'\rangle
+$$
+
+가 성립하여 $[A,B]=0$이 되기 때문이다.
+
+다만 일부 simultaneous eigenket의 존재까지 배제되는 것은 아니다. 예를 들어 orbital angular momentum에서 $l=0$인 상태는 서로 교환하지 않는 $L_x$와 $L_z$에 대해 모두 eigenvalue 0을 갖는다.
+
+### Probabilities and Probability Amplitudes
+
+초기 상태 $|a'\rangle$에 대해 관측가능량 $B$, $C$를 순차적으로 측정하는 경우를 고려한다. 각각의 selective measurement를 통과할 확률을 곱하면 특정 $b'$를 거쳐 $c'$를 얻는 확률은
+
+$$
+|\langle c'|b'\rangle|^2|\langle b'|a'\rangle|^2.
+$$
+
+각 $b'$ 경로를 구분하여 실제 측정한 뒤 결과를 합산하면
+
+$$
+P_{\mathrm{measured}}(c')
+=\sum_{b'}|\langle c'|b'\rangle|^2|\langle b'|a'\rangle|^2.
+$$
+
+반면 중간의 $B$ 측정을 수행하지 않으면
+
+$$
+\begin{aligned}
+P_{\mathrm{unmeasured}}(c')
+&=|\langle c'|a'\rangle|^2\\
+&=\left|\sum_{b'}\langle c'|b'\rangle
+\langle b'|a'\rangle\right|^2.
+\end{aligned}
+$$
+
+두 번째 식에서는 서로 다른 $b'$ 성분 사이의 간섭항이 발생하므로 두 확률은 일반적으로 다르다.
+
+중요한 차이는 확률을 합산하는지, probability amplitude를 합산하는지에 있다. 상태를 $B$의 eigenbasis로 전개하는 수학적 과정은 실제로 $B$를 측정하는 물리적 과정과 동일하지 않다.
+
+비축퇴인 경우 $[A,B]=0$ 또는 $[B,C]=0$이면 두 확률이 동일해지는 충분조건이 된다.
+
+## 1.4.5 The Uncertainty Relation
+
+어떤 상태에 대한 관측가능량 $A$의 편차 연산자를
+
+$$
+\Delta A\equiv A-\langle A\rangle\,1
+$$
+
+로 정의한다. Dispersion(variance)은
+
+$$
+\langle(\Delta A)^2\rangle
+=\langle A^2\rangle-\langle A\rangle^2
+$$
+
+이며, 해당 상태가 $A$의 eigenstate인 경우 영이다. 예를 들어 $|S_z;+\rangle$에서 $S_z$의 dispersion은 영인 반면 $S_x$의 dispersion은 $\hbar^2/4$이다.
+
+원서에서 $\Delta A$는 표준편차가 아니라 연산자 자체를 의미한다는 점에 유의한다.
+
+### Derivation
+
+정규화된 상태 $|\psi\rangle$에 대해 $\Delta A|\psi\rangle$ 및 $\Delta B|\psi\rangle$을 고려한다. 두 ket에 Schwarz inequality를 적용하면
+
+$$
+\langle(\Delta A)^2\rangle\langle(\Delta B)^2\rangle
+\ge|\langle\Delta A\Delta B\rangle|^2.
+$$
+
+우변의 연산자 곱을 분해하면
+
+$$
+\Delta A\Delta B
+=\frac12[A,B]+\frac12\{\Delta A,\Delta B\}.
+$$
+
+Hermitian operator의 expectation value는 실수이고 anti-Hermitian operator의 expectation value는 순허수이다. $A$와 $B$가 Hermitian이므로 commutator는 anti-Hermitian이고 anticommutator는 Hermitian이다.
+
+따라서
+
+$$
+|\langle\Delta A\Delta B\rangle|^2
+=\frac14|\langle[A,B]\rangle|^2+
+\frac14|\langle\{\Delta A,\Delta B\}\rangle|^2.
+$$
+
+두 번째 항은 음이 아니므로 이를 생략하여 다음의 일반적인 uncertainty relation을 얻는다.
+
+$$
+\boxed{
+\langle(\Delta A)^2\rangle\langle(\Delta B)^2\rangle
+\ge\frac14|\langle[A,B]\rangle|^2
+}
+$$
+
+이는 특정한 측정 장치의 정밀도를 가정하여 얻은 결과가 아니라 상태 공간의 내적 구조와 관측가능량의 연산자 대수로부터 유도된 관계이다. 우변의 expectation value는 상태에 의존하므로 $[A,B]\ne0$인 경우에도 모든 상태에서 양의 하한을 갖는 것은 아니다. 위치와 운동량에 대한 구체적인 적용은 1.6절에서 다룬다.
+
+## Reference {.unnumbered}
+
+Sakurai, *Modern Quantum Mechanics*, Chapter 1, Section 1.4.
